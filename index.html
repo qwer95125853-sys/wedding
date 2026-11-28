@@ -360,10 +360,24 @@ let sx=0;$('#lb').addEventListener('touchstart',e=>sx=e.touches[0].clientX);
 $('#lb').addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)step(dx<0?1:-1)});
 
 /* 지도 앱 연결 */
-$('#lnNaver').href='https://map.naver.com/p/search/'+encodeURIComponent('GL웨딩컨벤션 창원');
-$('#lnKakao').href='https://place.map.kakao.com/1577523676';
+/* 식장 좌표 (카카오맵 GL웨딩컨벤션 위치로 확인) */
+const LAT=35.236485, LNG=128.702587, PLACE='GL웨딩컨벤션', ADDR='경상남도 창원시 의창구 용동로84번길 17';
+const isMobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+function openApp(appUrl, webUrl, msg){
+  let left=false; const onHide=()=>{left=true};
+  document.addEventListener('visibilitychange',onHide,{once:true});
+  location.href=appUrl;
+  setTimeout(()=>{ if(!left && !document.hidden){ if(webUrl) location.href=webUrl; else toast(msg); } },1500);
+}
+const naverWeb='https://map.naver.com/p/search/'+encodeURIComponent(ADDR);
+$('#lnNaver').href=naverWeb;
+$('#lnNaver').addEventListener('click',e=>{ if(!isMobile) return; e.preventDefault();
+  openApp(`nmap://place?lat=${LAT}&lng=${LNG}&name=${encodeURIComponent(PLACE)}&appname=${encodeURIComponent(location.hostname)}`, naverWeb); });
+$('#lnKakao').href='https://map.kakao.com/link/map/1577523676';
 $('#lnTmap').href='#';
-$('#lnTmap').addEventListener('click',e=>{e.preventDefault();location.href='tmap://search?name='+encodeURIComponent('GL웨딩컨벤션');setTimeout(()=>toast('티맵 앱이 설치되어 있어야 열려요'),1500)});
+$('#lnTmap').addEventListener('click',e=>{ e.preventDefault();
+  if(!isMobile){ toast('티맵은 휴대폰에서 열 수 있어요'); return; }
+  openApp(`tmap://route?goalname=${encodeURIComponent(PLACE)}&goalx=${LNG}&goaly=${LAT}`, null, '티맵 앱이 설치되어 있어야 열려요'); });
 
 /* 계좌 */
 $('#accounts').innerHTML=Object.entries(CONFIG.accounts).map(([side,list])=>`
