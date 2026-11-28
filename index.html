@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>조정환 ♥ 황영애 결혼합니다</title>
+<meta name="description" content="2027년 4월 10일 토요일, GL컨벤션">
+<meta property="og:title" content="조정환 ♥ 황영애 결혼합니다">
+<meta property="og:description" content="2027년 4월 10일 토요일 오후 5시 30분 · 창원 GL컨벤션 가든홀">
+<meta property="og:image" content="images/cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Serif+KR:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ffffff; --ink:#1a1a1a; --sub:#6b6b6b; --line:#e6e6e6; --soft:#f6f6f4; --accent:#b5543f;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{background:#ecebe8;color:var(--ink);font-family:'Noto Serif KR',serif;font-weight:300;line-height:1.8;font-size:15px;word-break:keep-all}
+  .wrap{max-width:440px;margin:0 auto;background:var(--bg);overflow:hidden}
+  section{padding:72px 28px;text-align:center;border-top:1px solid var(--line)}
+  .en{font-family:'Cormorant Garamond',serif;letter-spacing:.25em;font-size:13px;color:var(--sub);text-transform:uppercase}
+  h2{font-weight:400;font-size:20px;margin:8px 0 36px;letter-spacing:.05em}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  .btn{display:inline-block;border:1px solid var(--ink);padding:9px 20px;font-size:13px;letter-spacing:.05em;text-decoration:none;color:var(--ink);background:#fff}
+  .btn:active{background:var(--ink);color:#fff}
+
+  /* cover */
+  .cover{padding:0;border:0;position:relative}
+  .cover .photo{aspect-ratio:3/4;background:var(--soft) center/cover no-repeat;display:flex;align-items:center;justify-content:center;color:#b9b9b6;font-size:13px}
+  .cover .text{padding:40px 28px 56px}
+  .cover .date-en{font-family:'Cormorant Garamond',serif;font-size:30px;letter-spacing:.12em;font-weight:400}
+  .cover .names{margin-top:18px;font-size:18px;letter-spacing:.2em}
+  .cover .names span{font-family:'Cormorant Garamond',serif;font-style:italic;margin:0 10px;color:var(--sub)}
+  .cover .meta{margin-top:14px;color:var(--sub);font-size:14px}
+
+  /* greeting */
+  .greeting p{margin-bottom:22px}
+  .parents{margin-top:44px;display:grid;gap:10px;font-size:15px}
+  .parents .who{color:var(--sub);font-size:13px;margin:0 6px}
+  .parents b{font-weight:600;font-size:16px}
+
+  /* calendar */
+  .cal{max-width:300px;margin:0 auto;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0}
+  .cal table{width:100%;border-collapse:collapse;font-family:'Cormorant Garamond',serif;font-size:16px}
+  .cal th{font-weight:500;font-size:12px;color:var(--sub);padding-bottom:10px}
+  .cal td{height:38px}
+  .cal .sun{color:var(--accent)}
+  .cal .day{display:inline-flex;width:32px;height:32px;border-radius:50%;align-items:center;justify-content:center;background:var(--ink);color:#fff}
+  .dday{margin-top:30px;display:flex;justify-content:center;gap:14px}
+  .dday div{min-width:56px}
+  .dday b{display:block;font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:500}
+  .dday small{font-size:11px;color:var(--sub);letter-spacing:.15em;font-family:'Cormorant Garamond',serif}
+  .dday-msg{margin-top:22px;font-size:14px;color:var(--sub)}
+  .dday-msg em{font-style:normal;color:var(--accent);font-weight:600}
+
+  /* gallery */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+  .grid button{aspect-ratio:1;background:var(--soft) center/cover no-repeat;display:flex;align-items:center;justify-content:center;color:#c2c2bf;font-size:12px}
+  .lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:50}
+  .lightbox.on{display:flex}
+  .lightbox img{max-width:100%;max-height:86vh}
+  .lightbox .x{position:absolute;top:14px;right:18px;color:#fff;font-size:28px}
+  .lightbox .nav{position:absolute;top:50%;transform:translateY(-50%);color:#fff;font-size:34px;padding:16px}
+  .lightbox .prev{left:0}.lightbox .next{right:0}
+
+  /* location */
+  .venue b{font-size:17px;font-weight:600}
+  .venue p{color:var(--sub);font-size:14px;margin-top:4px}
+  .map{margin:26px -28px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .map img{width:100%;display:block}
+  .maplinks{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line);margin:0 -28px}
+  .maplinks a{padding:13px 0;font-size:13px;color:var(--ink);text-decoration:none}
+  .maplinks a+a{border-left:1px solid var(--line)}
+  .info{text-align:left;margin-top:36px}
+  .info h3{font-size:15px;font-weight:600;margin:0 0 8px}
+  .info div{margin-bottom:28px;font-size:14px;color:#333}
+  .info ul{list-style:none}
+  .info li{position:relative;padding-left:12px;margin-bottom:4px}
+  .info li:before{content:'';position:absolute;left:0;top:11px;width:4px;height:1px;background:var(--sub)}
+  .info .tag{display:inline-block;font-size:12px;color:var(--sub);margin-right:4px}
+
+  /* account */
+  .acc{border:1px solid var(--line);margin-bottom:12px;text-align:left}
+  .acc>button{width:100%;padding:15px 18px;display:flex;justify-content:space-between;font-size:15px}
+  .acc>button:after{content:'＋';color:var(--sub)}
+  .acc.open>button:after{content:'－'}
+  .acc .body{display:none;border-top:1px solid var(--line);background:var(--soft)}
+  .acc.open .body{display:block}
+  .row{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;font-size:14px}
+  .row+.row{border-top:1px solid var(--line)}
+  .row .r{font-size:12px;color:var(--sub)}
+  .row .num{display:block;margin-top:2px}
+  .row .btns{display:flex;gap:6px;flex-shrink:0}
+  .row .btns .btn{padding:6px 10px;font-size:12px}
+
+  /* rsvp + guestbook */
+  .form{text-align:left;display:grid;gap:10px}
+  .form input,.form textarea,.form select{width:100%;font:inherit;font-size:14px;padding:11px 12px;border:1px solid var(--line);background:#fff;border-radius:0;color:var(--ink)}
+  .form textarea{height:90px;resize:none}
+  .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .seg button{border:1px solid var(--line);padding:10px;font-size:14px;background:#fff}
+  .seg button.on{border-color:var(--ink);background:var(--ink);color:#fff}
+  .form .submit{border:1px solid var(--ink);padding:12px;background:var(--ink);color:#fff;font-size:14px}
+  .notes{margin-top:28px;text-align:left;display:grid;gap:10px}
+  .note{border-bottom:1px solid var(--line);padding:10px 2px}
+  .note .n{font-weight:600;font-size:14px}
+  .note .d{font-size:11px;color:var(--sub);margin-left:6px}
+  .note p{font-size:14px;margin-top:4px;white-space:pre-wrap}
+  .pending{font-size:12px;color:var(--sub);margin-top:14px}
+
+  /* footer */
+  footer{padding:56px 28px 72px;text-align:center;border-top:1px solid var(--line)}
+  footer .share{display:flex;gap:8px;justify-content:center}
+  footer p{margin-top:36px;font-family:'Cormorant Garamond',serif;letter-spacing:.2em;font-size:12px;color:var(--sub)}
+
+  .music{position:fixed;top:14px;right:max(14px,calc(50% - 206px));z-index:40;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.85);border:1px solid var(--line);display:none;align-items:center;justify-content:center;font-size:15px}
+  .music.ready{display:flex}
+  .toast{position:fixed;left:50%;bottom:40px;transform:translateX(-50%);background:rgba(0,0,0,.82);color:#fff;font-size:13px;padding:10px 18px;border-radius:20px;opacity:0;transition:.25s;pointer-events:none;z-index:60}
+  .toast.on{opacity:1}
+
+  .fade{opacity:0;transform:translateY(18px);transition:opacity .9s,transform .9s}
+  .fade.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- 표지 -->
+  <section class="cover">
+    <div class="photo" id="coverPhoto">메인 사진 자리</div>
+    <div class="text">
+      <div class="date-en">2027. 04. 10 · 5:30 PM</div>
+      <div class="names">조정환<span>and</span>황영애</div>
+      <div class="meta"><span class="t-date"></span><br>GL컨벤션 가든홀</div>
+    </div>
+  </section>
+
+  <!-- 인사말 -->
+  <section class="greeting fade">
+    <div class="en">Invitation</div>
+    <h2>소중한 분들을 초대합니다</h2>
+    <p>서로 다른 길을 걸어온 두 사람이<br>이제 같은 곳을 바라보며<br>한 길을 함께 걸어가려 합니다.</p>
+    <p>저희의 새로운 시작을<br>가까이에서 축복해 주시면<br>더없는 기쁨으로 간직하겠습니다.</p>
+    <div class="parents">
+      <div>조용훈 · 조현옥<span class="who">의 아들</span><b>정환</b></div>
+      <div>황병모 · 이한숙<span class="who">의 딸</span><b>영애</b></div>
+    </div>
+  </section>
+
+  <!-- 날짜 -->
+  <section class="fade">
+    <div class="en">Wedding Day</div>
+    <h2 class="t-date"></h2>
+    <div class="cal"><table id="cal"></table></div>
+    <div class="dday" id="countdown"></div>
+    <div class="dday-msg" id="ddayMsg"></div>
+  </section>
+
+  <!-- 갤러리 -->
+  <section class="fade">
+    <div class="en">Gallery</div>
+    <h2>우리의 순간</h2>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <!-- 오시는 길 -->
+  <section class="fade">
+    <div class="en">Location</div>
+    <h2>오시는 길</h2>
+    <div class="venue">
+      <b>GL컨벤션 가든홀</b>
+      <p>경남 창원시 의창구 용동로 84번길 17</p>
+      <div style="margin-top:14px"><button class="btn" data-copy="경남 창원시 의창구 용동로 84번길 17">주소 복사</button></div>
+    </div>
+    <div class="map"><img src="images/map.png" alt="GL컨벤션 약도"></div>
+    <div class="maplinks">
+      <a id="lnNaver" target="_blank" rel="noopener">네이버지도</a>
+      <a id="lnKakao" target="_blank" rel="noopener">카카오맵</a>
+      <a id="lnTmap" target="_blank" rel="noopener">티맵</a>
+    </div>
+    <div class="info">
+      <div>
+        <h3>기차</h3>
+        <ul><li>창원중앙역 하차 → 도보 10분 또는 셔틀버스</li></ul>
+      </div>
+      <div>
+        <h3>버스</h3>
+        <ul>
+          <li><span class="tag">한마음병원 후문 방면</span><br>150, 156, 214, 215, 220, 221, 222</li>
+          <li><span class="tag">SM비즈타운 창원중앙역 방면</span><br>156, 214, 215, 3005</li>
+          <li><span class="tag">SM비즈타운 국립창원대 방면</span><br>150, 156, 214, 215, 220, 221, 222, 3004, 3005</li>
+        </ul>
+      </div>
+      <div>
+        <h3>주차 <span class="tag">2시간 무료, 이후 유료</span></h3>
+        <ul>
+          <li>건물 내 지하 주차장 · 더케이 중앙역 주차장<br><span class="tag">웨딩홀 B1층, 1층에서 주차 등록</span></li>
+          <li>미래리움 1·2 주차장 (B3층)<br><span class="tag">주차권 지급</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>셔틀버스 <span class="tag">15분 간격 운행</span></h3>
+        <ul>
+          <li>경상남도의회 입구 비석 앞</li>
+          <li>창원중앙역 건너편 국립창원대학교 계단 앞</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 계좌 -->
+  <section class="fade">
+    <div class="en">Account</div>
+    <h2>마음 전하실 곳</h2>
+    <p style="font-size:14px;color:var(--sub);margin:-16px 0 28px">참석이 어려우신 분들을 위해 기재했습니다.<br>너그러운 마음으로 양해 부탁드립니다.</p>
+    <div id="accounts"></div>
+  </section>
+
+  <!-- 참석 여부 -->
+  <section class="fade">
+    <div class="en">R.S.V.P.</div>
+    <h2>참석 여부 전달</h2>
+    <p style="font-size:14px;color:var(--sub);margin:-16px 0 24px">원활한 예식 준비를 위해<br>참석 여부를 미리 알려주시면 감사하겠습니다.</p>
+    <form class="form" id="rsvpForm">
+      <div class="seg" data-name="side"><button type="button" data-v="신랑측" class="on">신랑측</button><button type="button" data-v="신부측">신부측</button></div>
+      <div class="seg" data-name="attend"><button type="button" data-v="참석" class="on">참석할게요</button><button type="button" data-v="불참">못 가요</button></div>
+      <input name="name" placeholder="성함" required maxlength="20">
+      <select name="count"><option value="1">본인 포함 1명</option><option value="2">2명</option><option value="3">3명</option><option value="4">4명</option><option value="5">5명 이상</option></select>
+      <div class="seg" data-name="meal"><button type="button" data-v="식사함" class="on">식사 예정</button><button type="button" data-v="식사안함">식사 안 함</button></div>
+      <button class="submit">참석 여부 보내기</button>
+    </form>
+  </section>
+
+  <!-- 방명록 -->
+  <section class="fade">
+    <div class="en">Guestbook</div>
+    <h2>축하 한마디</h2>
+    <form class="form" id="gbForm">
+      <input name="name" placeholder="이름" required maxlength="20">
+      <textarea name="msg" placeholder="두 사람에게 축하의 말을 남겨주세요" required maxlength="300"></textarea>
+      <button class="submit">남기기</button>
+    </form>
+    <div class="notes" id="notes"></div>
+  </section>
+
+  <footer>
+    <div class="share">
+      <button class="btn" id="shareBtn">공유하기</button>
+      <button class="btn" data-copy-url>링크 복사</button>
+    </div>
+    <p>JUNGHWAN &amp; YOUNGAE</p>
+  </footer>
+</div>
+
+<button class="music" id="musicBtn" aria-label="배경음악 켜기/끄기">♪</button>
+<audio id="bgm" src="music/bgm.mp3" loop preload="auto"></audio>
+<div class="lightbox" id="lb"><button class="x" id="lbX">×</button><button class="nav prev" id="lbP">‹</button><img id="lbImg" alt=""><button class="nav next" id="lbN">›</button></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===== 여기 값만 바꾸면 전체에 반영돼요 ===== */
+const CONFIG = {
+  date: '2027-04-10T17:30:00+09:00',   // 예식 날짜·시간
+  timeText: '오후 5시 30분',
+  venue: 'GL컨벤션',
+  address: '경남 창원시 의창구 용동로 84번길 17',
+  photos: 9,                            // images/gallery/1.jpg ~ 9.jpg
+  accounts: {
+    '신랑측': [
+      ['신랑', '조정환', '농협', '356-0021-9811-93'],
+      ['신랑 아버지', '조용훈', '농협', '865-12-412921'],
+      ['신랑 어머니', '조현옥', '농협', '851-02-186496'],
+    ],
+    '신부측': [
+      ['신부', '황영애', '토스뱅크', '1000-2249-1066'],
+      ['신부 아버지', '황병모', '하나은행', '046-19-48295-1'],
+      ['신부 어머니', '이한숙', '농협', '790-0310-577-765'],
+    ],
+  },
+  saveUrl: 'https://script.google.com/macros/s/AKfycbxwHca7IWIhkEnAPY52ZFp7L6MLZXode0g6_highCIEA2hqAmXB8FS6h880Ex9YT-c/exec', // 구글 시트 '청첩장 참석여부·방명록'
+};
+/* ========================================= */
+
+const $ = s => document.querySelector(s);
+const wd = new Date(CONFIG.date);
+const DOW = ['일','월','화','수','목','금','토'];
+const dateText = `${wd.getFullYear()}년 ${wd.getMonth()+1}월 ${wd.getDate()}일 ${DOW[wd.getDay()]}요일${CONFIG.timeText ? ' ' + CONFIG.timeText : ''}`;
+document.querySelectorAll('.t-date').forEach(e => e.textContent = dateText);
+
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),1600)}
+async function copy(text){
+  try{await navigator.clipboard.writeText(text)}catch(e){const a=document.createElement('textarea');a.value=text;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}
+  toast('복사되었습니다');
+}
+document.addEventListener('click', e => {
+  const c = e.target.closest('[data-copy]'); if (c) copy(c.dataset.copy);
+  if (e.target.closest('[data-copy-url]')) copy(location.href);
+});
+
+/* 달력 */
+(function(){
+  const y=wd.getFullYear(), m=wd.getMonth(), first=new Date(y,m,1).getDay(), last=new Date(y,m+1,0).getDate();
+  let h='<tr>'+DOW.map((d,i)=>`<th class="${i==0?'sun':''}">${d}</th>`).join('')+'</tr><tr>';
+  for(let i=0;i<first;i++) h+='<td></td>';
+  for(let d=1;d<=last;d++){
+    const dow=(first+d-1)%7;
+    h+=`<td class="${dow==0?'sun':''}">${d==wd.getDate()?`<span class="day">${d}</span>`:d}</td>`;
+    if(dow==6 && d<last) h+='</tr><tr>';
+  }
+  $('#cal').innerHTML=h+'</tr>';
+})();
+
+/* 디데이 */
+function tick(){
+  const diff=wd-new Date();
+  const s=Math.max(0,Math.floor(diff/1000));
+  const parts=[[Math.floor(s/86400),'DAYS'],[Math.floor(s%86400/3600),'HOUR'],[Math.floor(s%3600/60),'MIN'],[s%60,'SEC']];
+  $('#countdown').innerHTML=parts.map(([v,l])=>`<div><b>${String(v).padStart(2,'0')}</b><small>${l}</small></div>`).join('');
+  const days=Math.ceil(diff/86400000);
+  $('#ddayMsg').innerHTML = days>0 ? `정환 ♥ 영애의 결혼식이 <em>${days}일</em> 남았습니다.` : days==0 ? '오늘, 두 사람이 <em>결혼합니다</em>.' : '두 사람이 <em>함께한 지</em> ' + (-days) + '일째입니다.';
+}
+tick(); setInterval(tick,1000);
+
+/* 사진 (파일이 있으면 자동으로 들어가요) */
+const photos=[];
+function loadImg(src){return new Promise(r=>{const i=new Image();i.onload=()=>r(src);i.onerror=()=>r(null);i.src=src})}
+(async()=>{
+  const cov=await loadImg('images/cover.jpg');
+  if(cov){const p=$('#coverPhoto');p.style.backgroundImage=`url(${cov})`;p.textContent=''}
+  const grid=$('#grid');
+  for(let i=1;i<=CONFIG.photos;i++){
+    const b=document.createElement('button');b.textContent='사진 '+i;grid.appendChild(b);
+    loadImg(`images/gallery/${i}.jpg`).then(src=>{ if(src){b.textContent='';b.style.backgroundImage=`url(${src})`;photos[i-1]=src;b.onclick=()=>openLb(i-1)} });
+  }
+})();
+let cur=0;
+function openLb(i){cur=i;$('#lbImg').src=photos[i];$('#lb').classList.add('on')}
+function step(d){const list=photos.map((p,i)=>p?i:-1).filter(i=>i>=0);let k=list.indexOf(cur)+d;k=(k+list.length)%list.length;openLb(list[k])}
+$('#lbX').onclick=()=>$('#lb').classList.remove('on');
+$('#lbP').onclick=()=>step(-1);$('#lbN').onclick=()=>step(1);
+let sx=0;$('#lb').addEventListener('touchstart',e=>sx=e.touches[0].clientX);
+$('#lb').addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)step(dx<0?1:-1)});
+
+/* 지도 앱 연결 */
+$('#lnNaver').href='https://map.naver.com/p/search/'+encodeURIComponent('창원 '+CONFIG.venue);
+$('#lnKakao').href='https://map.kakao.com/link/search/'+encodeURIComponent('창원 '+CONFIG.venue);
+$('#lnTmap').href='#';
+$('#lnTmap').addEventListener('click',e=>{e.preventDefault();location.href='tmap://search?name='+encodeURIComponent('창원 '+CONFIG.venue);setTimeout(()=>toast('티맵 앱이 설치되어 있어야 열려요'),1500)});
+
+/* 계좌 */
+$('#accounts').innerHTML=Object.entries(CONFIG.accounts).map(([side,list])=>`
+  <div class="acc"><button>${side} 계좌번호</button><div class="body">
+  ${list.map(([role,name,bank,num])=>`<div class="row"><div><span class="r">${role}</span> ${name}<span class="num">${bank} ${num}</span></div>
+    <div class="btns"><button class="btn" data-copy="${bank} ${num}">복사</button></div></div>`).join('')}
+  </div></div>`).join('');
+document.querySelectorAll('.acc>button').forEach(b=>b.onclick=()=>b.parentElement.classList.toggle('open'));
+
+/* 참석 여부 · 방명록 */
+document.querySelectorAll('.seg').forEach(s=>s.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;s.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))}));
+const segVal=(f,n)=>f.querySelector(`.seg[data-name="${n}"] .on`).dataset.v;
+async function send(type,data){
+  if(!CONFIG.saveUrl){toast('준비 중이에요. 곧 열릴게요!');return false}
+  try{await fetch(CONFIG.saveUrl,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({type,...data})});return true}
+  catch(e){toast('전송에 실패했어요. 다시 시도해 주세요');return false}
+}
+$('#rsvpForm').onsubmit=async e=>{
+  e.preventDefault();const f=e.target;
+  const ok=await send('rsvp',{side:segVal(f,'side'),attend:segVal(f,'attend'),name:f.name.value.trim(),count:f.count.value,meal:segVal(f,'meal')});
+  if(ok){f.reset();toast('전달되었습니다. 감사합니다!')}
+};
+function renderNotes(list){
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  $('#notes').innerHTML=list.map(n=>`<div class="note"><span class="n">${esc(n.name)}</span><span class="d">${esc(n.date||'')}</span><p>${esc(n.msg)}</p></div>`).join('');
+}
+async function loadNotes(){
+  if(!CONFIG.saveUrl) return;
+  try{const r=await fetch(CONFIG.saveUrl+'?type=guestbook');renderNotes(await r.json())}catch(e){}
+}
+loadNotes();
+$('#gbForm').onsubmit=async e=>{
+  e.preventDefault();const f=e.target;const d={name:f.name.value.trim(),msg:f.msg.value.trim()};
+  if(await send('guestbook',d)){f.reset();toast('축하 메시지가 등록되었어요');setTimeout(loadNotes,1500)}
+};
+
+/* 공유 */
+$('#shareBtn').onclick=async()=>{
+  if(navigator.share){try{await navigator.share({title:document.title,text:dateText+' · '+CONFIG.venue,url:location.href})}catch(e){}}
+  else copy(location.href);
+};
+
+/* 배경음악 */
+const bgm=$('#bgm'),mb=$('#musicBtn');
+bgm.addEventListener('canplay',()=>mb.classList.add('ready'),{once:true});
+mb.onclick=()=>{ if(bgm.paused){bgm.play();mb.textContent='❚❚'} else {bgm.pause();mb.textContent='♪'} };
+document.addEventListener('touchstart',function first(){ if(mb.classList.contains('ready')&&bgm.paused){bgm.play().then(()=>mb.textContent='❚❚').catch(()=>{})} document.removeEventListener('touchstart',first)},{once:true});
+
+/* 스크롤 효과 */
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll('.fade').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
