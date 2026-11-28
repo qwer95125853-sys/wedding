@@ -44,7 +44,7 @@
 
   /* calendar */
   .cal{max-width:300px;margin:0 auto;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0}
-  .cal table{width:100%;border-collapse:collapse;font-family:'Cormorant Garamond',serif;font-size:16px}
+  .cal table{width:100%;table-layout:fixed;border-collapse:collapse;font-family:'Cormorant Garamond',serif;font-size:16px}
   .cal th{font-weight:500;font-size:12px;color:var(--sub);padding-bottom:10px}
   .cal td{height:38px}
   .cal .sun{color:var(--accent)}
@@ -154,7 +154,7 @@
   <!-- 날짜 -->
   <section class="fade">
     <div class="en">Wedding Day</div>
-    <h2 class="t-date"></h2>
+    <h2 id="dateH2"></h2>
     <div class="cal"><table id="cal"></table></div>
     <div class="dday" id="countdown"></div>
     <div class="dday-msg" id="ddayMsg"></div>
@@ -290,6 +290,7 @@ const wd = new Date(CONFIG.date);
 const DOW = ['일','월','화','수','목','금','토'];
 const dateText = `${wd.getFullYear()}년 ${wd.getMonth()+1}월 ${wd.getDate()}일 ${DOW[wd.getDay()]}요일${CONFIG.timeText ? ' ' + CONFIG.timeText : ''}`;
 document.querySelectorAll('.t-date').forEach(e => e.textContent = dateText);
+$('#dateH2').innerHTML = `${wd.getFullYear()}년 ${wd.getMonth()+1}월 ${wd.getDate()}일 ${DOW[wd.getDay()]}요일` + (CONFIG.timeText ? `<br><small style="font-size:15px;color:var(--sub)">${CONFIG.timeText}</small>` : '');
 
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),1600)}
 async function copy(text){
