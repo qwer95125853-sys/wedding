@@ -104,7 +104,7 @@
   .tel{display:inline-block;margin-top:6px;font-size:14px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
   .maplinks{display:grid;grid-template-columns:repeat(3,1fr);margin:14px -6px 0;gap:6px}
   .maplinks a{padding:11px 0;font-size:13px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--soft)}
-  .info{text-align:left;margin-top:40px}
+  .info{text-align:left;margin-top:36px;margin-bottom:12px}
   .info h3{font-size:15px;font-weight:700;margin:0 0 8px}
   .info div{margin-bottom:28px;font-size:14px;color:var(--ink)}
   .info ul{list-style:none}
@@ -271,21 +271,6 @@
       <a class="tel" href="tel:055-266-6668">Tel. 055-266-6668</a>
       <div style="margin-top:14px"><button class="btn" data-copy="경남 창원시 의창구 용동로 84번길 17">주소 복사</button></div>
     </div>
-    <div class="map"><div id="daumRoughmapContainer1795871468677" class="root_daum_roughmap root_daum_roughmap_landing"></div></div>
-    <script charset="UTF-8" class="daum_roughmap_loader_script" src="https://t1.kakaocdn.net/kakaomapweb/roughmap/loader/prod/roughmapLoader.js"></script>
-    <script charset="UTF-8">
-      new daum.roughmap.Lander({
-        "timestamp": "1795871468677",
-        "key": "5ssrskncsg4",
-        "mapWidth": String(Math.min(document.documentElement.clientWidth, 440) - 44),
-        "mapHeight": "210"
-      }).render();
-    </script>
-    <div class="maplinks">
-      <a id="lnNaver" target="_blank" rel="noopener">네이버지도</a>
-      <a id="lnKakao" target="_blank" rel="noopener">카카오맵</a>
-      <a id="lnTmap" target="_blank" rel="noopener">티맵</a>
-    </div>
     <div class="info">
       <div>
         <h3>기차</h3>
@@ -313,6 +298,21 @@
           <li>미래리움 1·2 주차장 (B3층)<br><span class="tag">주차권 지급</span></li>
         </ul>
       </div>
+    </div>
+    <div class="map"><div id="daumRoughmapContainer1795871468677" class="root_daum_roughmap root_daum_roughmap_landing"></div></div>
+    <script charset="UTF-8" class="daum_roughmap_loader_script" src="https://t1.kakaocdn.net/kakaomapweb/roughmap/loader/prod/roughmapLoader.js"></script>
+    <script charset="UTF-8">
+      new daum.roughmap.Lander({
+        "timestamp": "1795871468677",
+        "key": "5ssrskncsg4",
+        "mapWidth": String(Math.min(document.documentElement.clientWidth, 440) - 44),
+        "mapHeight": "210"
+      }).render();
+    </script>
+    <div class="maplinks">
+      <a id="lnNaver" target="_blank" rel="noopener">네이버지도</a>
+      <a id="lnKakao" target="_blank" rel="noopener">카카오맵</a>
+      <a id="lnTmap" target="_blank" rel="noopener">티맵</a>
     </div>
   </section>
 
