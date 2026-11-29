@@ -23,8 +23,8 @@
     background-color:var(--blue);
     background-image:
       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-      repeating-linear-gradient(0deg, rgba(255,255,255,.035) 0 1px, transparent 1px 3px),
-      repeating-linear-gradient(90deg, rgba(0,0,0,.035) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(0deg, rgba(255,255,255,.018) 0 1px, transparent 1px 4px),
+      repeating-linear-gradient(90deg, rgba(0,0,0,.018) 0 1px, transparent 1px 4px),
       radial-gradient(120% 70% at 50% 0%, rgba(255,255,255,.08), transparent 60%);}
   section{padding:76px 28px;text-align:center;position:relative}
   section+section:before,footer:before{content:'';position:absolute;top:0;left:50%;width:46px;height:1px;background:var(--line);transform:translateX(-50%)}
@@ -33,7 +33,7 @@
   button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .btn{display:inline-block;border:1px solid var(--line);padding:9px 20px;font-size:13px;letter-spacing:.08em;text-decoration:none;color:var(--ink);background:rgba(251,248,242,.06)}
   .btn:active{background:var(--ink);color:var(--blue-d)}
-  .en,.cover .date-en,.cal table,.dday b,.tel{font-variant-numeric:lining-nums}
+  .en,.cover .date-en,.cover .time-en,.cover .no,.cal table,.dday b,.tel{font-variant-numeric:lining-nums}
 
   /* cover */
   .cover{padding:26px 20px 64px}
@@ -162,7 +162,7 @@
     <div class="kicker">A Wedding Invitation</div>
     <div class="stage">
       <div class="script s1">Junghwan</div>
-      <div class="stamp"><div class="photo" id="coverPhoto">Photo</div></div>
+      <div class="stamp"><div class="photo" id="coverPhoto"></div></div>
       <div class="no">N&deg;0410</div>
       <div class="script s2">&amp; Youngae</div>
     </div>
