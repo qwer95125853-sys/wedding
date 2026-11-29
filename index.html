@@ -9,57 +9,82 @@
 <meta property="og:description" content="2027년 4월 10일 토요일 오후 5시 30분 · 창원 GL컨벤션 가든홀">
 <meta property="og:image" content="images/cover.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Serif+KR:wght@300;400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Pinyon+Script&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#ffffff; --ink:#1a1a1a; --sub:#6b6b6b; --line:#e6e6e6; --soft:#f6f6f4; --accent:#b5543f;
+    --blue:#8497ad; --blue-d:#6f8399; --ink:#fbf8f2; --sub:rgba(251,248,242,.74); --line:rgba(251,248,242,.32);
+    --soft:rgba(251,248,242,.08); --paper:#ece5d8; --accent:#f6d9cf;
+    --script:'Pinyon Script',cursive; --serif-en:'Cormorant Garamond',serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{-webkit-text-size-adjust:100%}
-  body{background:#ecebe8;color:var(--ink);font-family:'Noto Serif KR',serif;font-weight:300;line-height:1.8;font-size:15px;word-break:keep-all}
-  .wrap{max-width:440px;margin:0 auto;background:var(--bg);overflow:hidden}
-  section{padding:72px 28px;text-align:center;border-top:1px solid var(--line)}
-  .en{font-family:'Cormorant Garamond',serif;letter-spacing:.25em;font-size:13px;color:var(--sub);text-transform:uppercase}
-  h2{font-weight:400;font-size:20px;margin:8px 0 36px;letter-spacing:.05em}
+  body{background:#5f7187;color:var(--ink);font-family:'Gowun Batang',serif;line-height:1.85;font-size:15px;word-break:keep-all}
+  .wrap{max-width:440px;margin:0 auto;overflow:hidden;position:relative;
+    background-color:var(--blue);
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+      repeating-linear-gradient(0deg, rgba(255,255,255,.035) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(90deg, rgba(0,0,0,.035) 0 1px, transparent 1px 3px),
+      radial-gradient(120% 70% at 50% 0%, rgba(255,255,255,.08), transparent 60%);}
+  section{padding:76px 28px;text-align:center;position:relative}
+  section+section:before,footer:before{content:'';position:absolute;top:0;left:50%;width:46px;height:1px;background:var(--line);transform:translateX(-50%)}
+  .en{font-family:var(--script);font-size:34px;line-height:1.1;color:var(--ink);font-weight:400}
+  h2{font-weight:400;font-size:17px;margin:12px 0 36px;letter-spacing:.12em;color:var(--sub)}
   button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-  .btn{display:inline-block;border:1px solid var(--ink);padding:9px 20px;font-size:13px;letter-spacing:.05em;text-decoration:none;color:var(--ink);background:#fff}
-  .btn:active{background:var(--ink);color:#fff}
+  .btn{display:inline-block;border:1px solid var(--line);padding:9px 20px;font-size:13px;letter-spacing:.08em;text-decoration:none;color:var(--ink);background:rgba(251,248,242,.06)}
+  .btn:active{background:var(--ink);color:var(--blue-d)}
+  .en,.cover .date-en,.cal table,.dday b,.tel{font-variant-numeric:lining-nums}
 
   /* cover */
-  .cover{padding:0;border:0;position:relative}
-  .cover .photo{aspect-ratio:3/4;background:var(--soft) center/cover no-repeat;display:flex;align-items:center;justify-content:center;color:#b9b9b6;font-size:13px}
-  .cover .text{padding:40px 28px 56px}
-  .cover .date-en{font-family:'Cormorant Garamond',serif;font-size:30px;letter-spacing:.12em;font-weight:400}
-  .en,.cover .date-en,.cover .time-en,.cal table,.dday b{font-variant-numeric:lining-nums}
-  .cover .time-en{font-family:'Cormorant Garamond',serif;font-size:14px;letter-spacing:.25em;color:var(--sub);margin-top:4px}
-  .cover .names{margin-top:18px;font-size:18px;letter-spacing:.2em}
-  .cover .names span{font-family:'Cormorant Garamond',serif;font-style:italic;margin:0 10px;color:var(--sub)}
-  .cover .meta{margin-top:14px;color:var(--sub);font-size:14px}
+  .cover{padding:26px 20px 64px}
+  .cover .corners{display:flex;justify-content:space-between;font-family:var(--script);font-size:15px;color:var(--sub)}
+  .cover .kicker{margin-top:22px;font-family:var(--serif-en);font-style:italic;font-size:13px;letter-spacing:.32em;text-transform:uppercase;color:var(--ink)}
+  .cover .stage{position:relative;margin:26px auto 0;width:100%}
+  .cover .script{font-family:var(--script);font-weight:400;color:var(--ink);line-height:.9;position:relative;z-index:2;text-shadow:0 1px 14px rgba(60,75,95,.25)}
+  .cover .s1{font-size:64px;margin-bottom:-26px;transform:translateX(-14px)}
+  .cover .s2{font-size:64px;margin-top:-30px;transform:translateX(16px)}
+  .cover .no{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);z-index:3;font-family:var(--serif-en);font-style:italic;font-size:30px;color:var(--ink);letter-spacing:.04em;text-shadow:0 1px 10px rgba(30,40,55,.35)}
+  .cover .date-en{margin-top:34px;font-family:var(--serif-en);font-size:26px;letter-spacing:.2em}
+  .cover .time-en{font-family:var(--serif-en);font-style:italic;font-size:14px;letter-spacing:.28em;color:var(--sub);margin-top:2px;text-transform:uppercase}
+  .cover .names{margin-top:22px;font-size:18px;letter-spacing:.22em}
+  .cover .names span{font-family:var(--script);font-size:22px;letter-spacing:0;margin:0 10px;color:var(--sub)}
+  .cover .meta{margin-top:10px;color:var(--sub);font-size:13.5px}
+  .cover .foot{margin-top:30px;font-family:var(--serif-en);font-style:italic;font-size:12px;letter-spacing:.2em;color:var(--sub)}
+
+  /* stamp frame */
+  .stamp{position:relative;width:64%;margin:0 auto;background:var(--paper);padding:12px;filter:drop-shadow(0 6px 14px rgba(40,52,68,.28))}
+  .stamp:before{content:'';position:absolute;inset:-5px;pointer-events:none;z-index:1;
+    background:
+      radial-gradient(circle,var(--blue) 4.4px,transparent 4.9px) 0 0/13px 10px repeat-x,
+      radial-gradient(circle,var(--blue) 4.4px,transparent 4.9px) 0 100%/13px 10px repeat-x,
+      radial-gradient(circle,var(--blue) 4.4px,transparent 4.9px) 0 0/10px 13px repeat-y,
+      radial-gradient(circle,var(--blue) 4.4px,transparent 4.9px) 100% 0/10px 13px repeat-y}
+  .stamp .photo{aspect-ratio:3/4;background:#d9d0c1 center/cover no-repeat;display:flex;align-items:center;justify-content:center;color:#a99f8f;font-family:var(--script);font-size:22px}
 
   /* greeting */
-  .greeting p{margin-bottom:22px}
+  .greeting p{margin-bottom:22px;color:var(--ink)}
   .parents{margin-top:44px;display:grid;gap:10px;font-size:15px}
   .parents .who{color:var(--sub);font-size:13px;margin:0 6px}
-  .parents b{font-weight:600;font-size:16px}
+  .parents b{font-weight:700;font-size:16px}
 
   /* calendar */
   .cal{max-width:300px;margin:0 auto;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0}
-  .cal table{width:100%;table-layout:fixed;border-collapse:collapse;font-family:'Cormorant Garamond',serif;font-size:16px}
-  .cal th{font-weight:500;font-size:12px;color:var(--sub);padding-bottom:10px}
+  .cal table{width:100%;table-layout:fixed;border-collapse:collapse;font-family:var(--serif-en);font-size:17px}
+  .cal th{font-weight:400;font-size:12px;color:var(--sub);padding-bottom:10px;font-family:'Gowun Batang',serif}
   .cal td{height:38px}
   .cal .sun{color:var(--accent)}
-  .cal .day{display:inline-flex;width:32px;height:32px;border-radius:50%;align-items:center;justify-content:center;background:var(--ink);color:#fff}
+  .cal .day{display:inline-flex;width:32px;height:32px;border-radius:50%;align-items:center;justify-content:center;background:var(--ink);color:var(--blue-d);font-weight:500}
   .dday{margin-top:30px;display:flex;justify-content:center;gap:14px}
   .dday div{min-width:56px}
-  .dday b{display:block;font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:500}
-  .dday small{font-size:11px;color:var(--sub);letter-spacing:.15em;font-family:'Cormorant Garamond',serif}
+  .dday b{display:block;font-family:var(--serif-en);font-size:30px;font-weight:400}
+  .dday small{font-size:11px;color:var(--sub);letter-spacing:.18em;font-family:var(--serif-en);font-style:italic}
   .dday-msg{margin-top:22px;font-size:14px;color:var(--sub)}
-  .dday-msg em{font-style:normal;color:var(--accent);font-weight:600}
+  .dday-msg em{font-style:normal;color:var(--ink);font-weight:700}
 
   /* gallery */
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
-  .grid button{aspect-ratio:1;background:var(--soft) center/cover no-repeat;display:flex;align-items:center;justify-content:center;color:#c2c2bf;font-size:12px}
-  .lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:50}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .grid button{aspect-ratio:1;background:var(--soft) center/cover no-repeat;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--sub);font-size:12px}
+  .lightbox{position:fixed;inset:0;background:rgba(20,26,34,.94);display:none;align-items:center;justify-content:center;z-index:50}
   .lightbox.on{display:flex}
   .lightbox img{max-width:100%;max-height:86vh}
   .lightbox .x{position:absolute;top:14px;right:18px;color:#fff;font-size:28px}
@@ -67,30 +92,28 @@
   .lightbox .prev{left:0}.lightbox .next{right:0}
 
   /* location */
-  .venue b{font-size:17px;font-weight:600}
+  .venue b{font-size:17px;font-weight:700}
   .venue p{color:var(--sub);font-size:14px;margin-top:4px}
-  .map{margin:26px -28px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .map img{width:100%;display:block}
+  .map{margin:28px -6px 0;padding:6px;background:var(--paper);filter:drop-shadow(0 6px 14px rgba(40,52,68,.22))}
   .map .root_daum_roughmap{width:100%!important}
   .map .root_daum_roughmap .wrap_controllers,.map .root_daum_roughmap .cont{display:none!important}
   .tel{display:inline-block;margin-top:6px;font-size:14px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
-  .maplinks{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line);margin:0 -28px}
-  .maplinks a{padding:13px 0;font-size:13px;color:var(--ink);text-decoration:none}
-  .maplinks a+a{border-left:1px solid var(--line)}
-  .info{text-align:left;margin-top:36px}
-  .info h3{font-size:15px;font-weight:600;margin:0 0 8px}
-  .info div{margin-bottom:28px;font-size:14px;color:#333}
+  .maplinks{display:grid;grid-template-columns:repeat(3,1fr);margin:14px -6px 0;gap:6px}
+  .maplinks a{padding:11px 0;font-size:13px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--soft)}
+  .info{text-align:left;margin-top:40px}
+  .info h3{font-size:15px;font-weight:700;margin:0 0 8px}
+  .info div{margin-bottom:28px;font-size:14px;color:var(--ink)}
   .info ul{list-style:none}
   .info li{position:relative;padding-left:12px;margin-bottom:4px}
-  .info li:before{content:'';position:absolute;left:0;top:11px;width:4px;height:1px;background:var(--sub)}
-  .info .tag{display:inline-block;font-size:12px;color:var(--sub);margin-right:4px}
+  .info li:before{content:'';position:absolute;left:0;top:12px;width:4px;height:1px;background:var(--sub)}
+  .info .tag{display:inline-block;font-size:12px;color:var(--sub);margin-right:4px;font-weight:400}
 
   /* account */
-  .acc{border:1px solid var(--line);margin-bottom:12px;text-align:left}
+  .acc{border:1px solid var(--line);margin-bottom:12px;text-align:left;background:var(--soft)}
   .acc>button{width:100%;padding:15px 18px;display:flex;justify-content:space-between;font-size:15px}
   .acc>button:after{content:'＋';color:var(--sub)}
   .acc.open>button:after{content:'－'}
-  .acc .body{display:none;border-top:1px solid var(--line);background:var(--soft)}
+  .acc .body{display:none;border-top:1px solid var(--line)}
   .acc.open .body{display:block}
   .row{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;font-size:14px}
   .row+.row{border-top:1px solid var(--line)}
@@ -101,27 +124,29 @@
 
   /* rsvp + guestbook */
   .form{text-align:left;display:grid;gap:10px}
-  .form input,.form textarea,.form select{width:100%;font:inherit;font-size:14px;padding:11px 12px;border:1px solid var(--line);background:#fff;border-radius:0;color:var(--ink)}
+  .form input,.form textarea,.form select{width:100%;font:inherit;font-size:14px;padding:11px 12px;border:1px solid var(--line);background:rgba(251,248,242,.1);border-radius:0;color:var(--ink);-webkit-appearance:none;appearance:none}
+  .form input::placeholder,.form textarea::placeholder{color:var(--sub)}
+  .form select option{color:#2b3644}
   .form textarea{height:90px;resize:none}
   .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-  .seg button{border:1px solid var(--line);padding:10px;font-size:14px;background:#fff}
-  .seg button.on{border-color:var(--ink);background:var(--ink);color:#fff}
-  .form .submit{border:1px solid var(--ink);padding:12px;background:var(--ink);color:#fff;font-size:14px}
+  .seg button{border:1px solid var(--line);padding:10px;font-size:14px;background:transparent}
+  .seg button.on{border-color:var(--ink);background:var(--ink);color:var(--blue-d)}
+  .form .submit{border:1px solid var(--ink);padding:12px;background:var(--ink);color:var(--blue-d);font-size:14px;letter-spacing:.05em}
   .notes{margin-top:28px;text-align:left;display:grid;gap:10px}
   .note{border-bottom:1px solid var(--line);padding:10px 2px}
-  .note .n{font-weight:600;font-size:14px}
+  .note .n{font-weight:700;font-size:14px}
   .note .d{font-size:11px;color:var(--sub);margin-left:6px}
   .note p{font-size:14px;margin-top:4px;white-space:pre-wrap}
-  .pending{font-size:12px;color:var(--sub);margin-top:14px}
 
   /* footer */
-  footer{padding:56px 28px 72px;text-align:center;border-top:1px solid var(--line)}
+  footer{padding:60px 28px 76px;text-align:center;position:relative}
   footer .share{display:flex;gap:8px;justify-content:center}
-  footer p{margin-top:36px;font-family:'Cormorant Garamond',serif;letter-spacing:.2em;font-size:12px;color:var(--sub)}
+  footer p{margin-top:40px;font-family:var(--script);font-size:26px;color:var(--ink)}
+  footer small{display:block;margin-top:4px;font-family:var(--serif-en);font-style:italic;letter-spacing:.24em;font-size:11px;color:var(--sub)}
 
-  .music{position:fixed;top:14px;right:max(14px,calc(50% - 206px));z-index:40;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.85);border:1px solid var(--line);display:none;align-items:center;justify-content:center;font-size:15px}
+  .music{position:fixed;top:14px;right:max(14px,calc(50% - 206px));z-index:40;width:38px;height:38px;border-radius:50%;background:rgba(251,248,242,.85);color:var(--blue-d);border:0;display:none;align-items:center;justify-content:center;font-size:15px}
   .music.ready{display:flex}
-  .toast{position:fixed;left:50%;bottom:40px;transform:translateX(-50%);background:rgba(0,0,0,.82);color:#fff;font-size:13px;padding:10px 18px;border-radius:20px;opacity:0;transition:.25s;pointer-events:none;z-index:60}
+  .toast{position:fixed;left:50%;bottom:40px;transform:translateX(-50%);background:rgba(30,38,50,.88);color:#fff;font-size:13px;padding:10px 18px;border-radius:20px;opacity:0;transition:.25s;pointer-events:none;z-index:60}
   .toast.on{opacity:1}
 
   .fade{opacity:0;transform:translateY(18px);transition:opacity .9s,transform .9s}
@@ -133,13 +158,19 @@
 
   <!-- 표지 -->
   <section class="cover">
-    <div class="photo" id="coverPhoto">메인 사진 자리</div>
-    <div class="text">
-      <div class="date-en">2027. 04. 10</div>
-      <div class="time-en">SATURDAY · 5:30 PM</div>
-      <div class="names">조정환<span>and</span>황영애</div>
-      <div class="meta"><span class="t-date"></span><br>GL컨벤션 가든홀</div>
+    <div class="corners"><span>Edition Jo &amp; Hwang</span><span>Changwon, Gyeongnam</span></div>
+    <div class="kicker">A Wedding Invitation</div>
+    <div class="stage">
+      <div class="script s1">Junghwan</div>
+      <div class="stamp"><div class="photo" id="coverPhoto">Photo</div></div>
+      <div class="no">N&deg;0410</div>
+      <div class="script s2">&amp; Youngae</div>
     </div>
+    <div class="date-en">2027. 04. 10</div>
+    <div class="time-en">Saturday &middot; 5:30 PM</div>
+    <div class="names">조정환<span>and</span>황영애</div>
+    <div class="meta"><span class="t-date"></span><br>GL컨벤션 가든홀</div>
+    <div class="foot">we are getting married</div>
   </section>
 
   <!-- 인사말 -->
@@ -265,7 +296,7 @@
       <button class="btn" id="shareBtn">공유하기</button>
       <button class="btn" data-copy-url>링크 복사</button>
     </div>
-    <p>JUNGHWAN &amp; YOUNGAE</p>
+    <p>Junghwan &amp; Youngae</p><small>Thank you</small>
   </footer>
 </div>
 
@@ -369,10 +400,10 @@ function openApp(appUrl, webUrl, msg){
   location.href=appUrl;
   setTimeout(()=>{ if(!left && !document.hidden){ if(webUrl) location.href=webUrl; else toast(msg); } },1500);
 }
-const naverWeb='https://map.naver.com/p/search/'+encodeURIComponent(ADDR);
+const naverWeb='https://map.naver.com/p/search/'+encodeURIComponent('지엘컨벤션');
 $('#lnNaver').href=naverWeb;
 $('#lnNaver').addEventListener('click',e=>{ if(!isMobile) return; e.preventDefault();
-  openApp(`nmap://place?lat=${LAT}&lng=${LNG}&name=${encodeURIComponent(PLACE)}&appname=${encodeURIComponent(location.hostname)}`, naverWeb); });
+  openApp(`nmap://search?query=${encodeURIComponent('지엘컨벤션')}&appname=${encodeURIComponent(location.hostname)}`, naverWeb); });
 $('#lnKakao').href='https://map.kakao.com/link/map/1577523676';
 $('#lnTmap').href='#';
 $('#lnTmap').addEventListener('click',e=>{ e.preventDefault();
