@@ -151,6 +151,26 @@
 
   .fade{opacity:0;transform:translateY(18px);transition:opacity .9s,transform .9s}
   .fade.in{opacity:1;transform:none}
+
+  /* intro motion */
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  @keyframes write{from{clip-path:inset(-20% 100% -20% 0)}to{clip-path:inset(-20% -5% -20% 0)}}
+  @keyframes stampIn{0%{opacity:0;transform:translateY(-26px) rotate(-6deg) scale(.94)}60%{opacity:1}100%{opacity:1;transform:rotate(-1.2deg)}}
+  @keyframes sway{0%,100%{transform:rotate(-1.2deg) translateY(0)}50%{transform:rotate(.6deg) translateY(-4px)}}
+  @keyframes hint{0%,100%{transform:translate(-50%,0);opacity:.5}50%{transform:translate(-50%,7px);opacity:1}}
+  .cover .corners{animation:fadeIn 1.4s ease .2s both}
+  .cover .kicker{animation:rise 1s ease .4s both}
+  .stamp{animation:stampIn 1.3s cubic-bezier(.2,.7,.2,1) .7s both, sway 7s ease-in-out 2.2s infinite}
+  .cover .s1{animation:write 1.6s cubic-bezier(.6,0,.3,1) 1.5s both}
+  .cover .s2{animation:write 1.6s cubic-bezier(.6,0,.3,1) 2.6s both}
+  .cover .no{animation:fadeIn 1.2s ease 3.6s both}
+  .cover .date-en{animation:rise 1s ease 3.9s both}
+  .cover .time-en{animation:rise 1s ease 4.1s both}
+  .cover .names,.cover .meta{animation:rise 1s ease 4.3s both}
+  .cover .foot{animation:rise 1s ease 4.6s both}
+  .scroll-hint{position:absolute;left:50%;bottom:18px;width:1px;height:26px;background:linear-gradient(var(--ink),transparent);animation:fadeIn 1s ease 5s both, hint 2.2s ease-in-out 5s infinite}
+  @media (prefers-reduced-motion:reduce){.cover *,.stamp,.scroll-hint{animation:none!important}}
 </style>
 </head>
 <body>
@@ -171,6 +191,7 @@
     <div class="names">조정환<span>and</span>황영애</div>
     <div class="meta"><span class="t-date"></span><br>GL컨벤션 가든홀</div>
     <div class="foot">we are getting married</div>
+    <div class="scroll-hint"></div>
   </section>
 
   <!-- 인사말 -->
