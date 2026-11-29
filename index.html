@@ -97,7 +97,8 @@
   /* location */
   .venue b{font-size:17px;font-weight:700}
   .venue p{color:var(--sub);font-size:14px;margin-top:4px}
-  .map{margin:28px -6px 0;padding:6px;background:var(--paper);filter:drop-shadow(0 6px 14px rgba(40,52,68,.22))}
+  .map{margin:28px -6px 0;overflow:hidden;border-radius:2px;outline:1px solid rgba(251,248,242,.12)}
+  .map .root_daum_roughmap,.map .root_daum_roughmap .wrap_map{border:0!important}
   .map .root_daum_roughmap{width:100%!important}
   .map .root_daum_roughmap .wrap_controllers,.map .root_daum_roughmap .cont{display:none!important}
   .tel{display:inline-block;margin-top:6px;font-size:14px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
@@ -241,8 +242,8 @@
       new daum.roughmap.Lander({
         "timestamp": "1795871468677",
         "key": "5ssrskncsg4",
-        "mapWidth": String(Math.min(document.documentElement.clientWidth, 440)),
-        "mapHeight": "320"
+        "mapWidth": String(Math.min(document.documentElement.clientWidth, 440) - 44),
+        "mapHeight": "210"
       }).render();
     </script>
     <div class="maplinks">
