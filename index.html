@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="color-scheme" content="only light">
-<meta name="theme-color" content="#7a8ba0">
+<meta name="theme-color" content="#f7efe8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>조정환 ♥ 황영애 결혼합니다</title>
 <meta name="description" content="2027년 4월 10일 토요일, GL컨벤션">
@@ -11,83 +11,79 @@
 <meta property="og:description" content="2027년 4월 10일 토요일 오후 5시 30분 · 창원 GL컨벤션 가든홀">
 <meta property="og:image" content="images/cover.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Pinyon+Script&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --blue:#7a8ba0; --blue-d:#5f7188; --ink:#fbf8f2; --sub:rgba(251,248,242,.74); --line:rgba(251,248,242,.32);
-    --soft:rgba(251,248,242,.08); --paper:#ece5d8; --accent:#f6d9cf;
-    --script:'Pinyon Script',cursive; --serif-en:'Cormorant Garamond',serif;
+    --paper:#f7efe8; --ink:#1d1b1a; --sub:#6e6660; --line:#1d1b1a; --soft:rgba(29,27,26,.04); --accent:#7a1f2b;
+    --hand-en:'Gochi Hand',cursive; --hand-ko:'Gaegu',cursive;
+    --sketch:255px 12px 225px 12px/12px 225px 12px 255px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{-webkit-text-size-adjust:100%}
-  body{background:#7a8ba0;color:var(--ink);font-family:'Gowun Batang',serif;line-height:1.85;font-size:15px;word-break:keep-all}
   html,body{color-scheme:only light}
-  .wrap{max-width:440px;margin:0 auto;overflow:hidden;position:relative;
-    background-color:var(--blue);
-    background-image:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-      repeating-linear-gradient(0deg, rgba(255,255,255,.018) 0 1px, transparent 1px 4px),
-      repeating-linear-gradient(90deg, rgba(0,0,0,.018) 0 1px, transparent 1px 4px),
-      radial-gradient(120% 70% at 50% 0%, rgba(255,255,255,.04), transparent 60%);}
-  section{padding:76px 28px;text-align:center;position:relative}
-  section+section:before,footer:before{content:'';position:absolute;top:0;left:50%;width:46px;height:1px;background:var(--line);transform:translateX(-50%)}
-  .en{font-family:var(--script);font-size:34px;line-height:1.1;color:var(--ink);font-weight:400}
-  h2{font-weight:400;font-size:17px;margin:12px 0 36px;letter-spacing:.12em;color:var(--sub)}
+  body{background:#e9e1d9;color:var(--ink);font-family:var(--hand-ko);font-size:18px;line-height:1.7;word-break:keep-all}
+  .wrap{max-width:440px;margin:0 auto;overflow:hidden;position:relative;background-color:var(--paper);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4  0 0 0 0 .3  0 0 0 0 .25  0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  section{padding:64px 28px;text-align:center;position:relative}
+  .en{font-family:var(--hand-en);font-size:42px;line-height:1.05;letter-spacing:.02em;text-transform:uppercase;color:var(--ink)}
+  h2{font-weight:400;font-size:19px;margin:6px 0 30px;color:var(--sub)}
   button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-  .btn{display:inline-block;border:1px solid var(--line);padding:9px 20px;font-size:13px;letter-spacing:.08em;text-decoration:none;color:var(--ink);background:rgba(251,248,242,.06)}
-  .btn:active{background:var(--ink);color:var(--blue-d)}
-  .en,.cover .date-en,.cover .time-en,.cover .no,.cal table,.dday b,.tel{font-variant-numeric:lining-nums}
+  .btn{display:inline-block;border:1.6px solid var(--ink);border-radius:var(--sketch);padding:7px 20px;font-size:17px;text-decoration:none;color:var(--ink);background:transparent}
+  .btn:active{background:var(--ink);color:var(--paper)}
+  .num-en{font-family:var(--hand-en)}
+
+  /* squiggle dividers */
+  .squiggle{display:block;width:calc(100% + 56px);margin:0 -28px;height:70px;overflow:visible}
+  .squiggle path{fill:none;stroke:var(--ink);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+  .divider{padding:0 28px}
 
   /* cover */
-  .cover{padding:26px 20px 64px}
-  .cover .corners{display:flex;justify-content:space-between;font-family:var(--script);font-size:15px;color:var(--sub)}
-  .cover .kicker{margin-top:22px;font-family:var(--serif-en);font-style:italic;font-size:13px;letter-spacing:.32em;text-transform:uppercase;color:var(--ink)}
-  .cover .stage{position:relative;margin:26px auto 0;width:100%}
-  .cover .script{font-family:var(--script);font-weight:400;color:var(--ink);line-height:.9;position:relative;z-index:2;text-shadow:0 1px 14px rgba(60,75,95,.25)}
-  .cover .s1{font-size:64px;margin-bottom:-26px;transform:translateX(-14px)}
-  .cover .s2{font-size:64px;margin-top:-30px;transform:translateX(16px)}
-  .cover .no{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);z-index:3;font-family:var(--serif-en);font-style:italic;font-size:30px;color:var(--ink);letter-spacing:.04em;text-shadow:0 1px 10px rgba(30,40,55,.35)}
-  .cover .date-en{margin-top:34px;font-family:var(--serif-en);font-size:26px;letter-spacing:.2em}
-  .cover .time-en{font-family:var(--serif-en);font-style:italic;font-size:14px;letter-spacing:.28em;color:var(--sub);margin-top:2px;text-transform:uppercase}
-  .cover .names{margin-top:22px;font-size:18px;letter-spacing:.22em}
-  .cover .names span{font-family:var(--script);font-size:22px;letter-spacing:0;margin:0 10px;color:var(--sub)}
-  .cover .meta{margin-top:10px;color:var(--sub);font-size:13.5px}
-  .cover .foot{margin-top:30px;font-family:var(--serif-en);font-style:italic;font-size:12px;letter-spacing:.2em;color:var(--sub)}
+  .cover{padding:20px 0 10px}
+  .hands{display:block;width:100%;height:auto;overflow:hidden}
+  .hands .ln{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .hands .ink{fill:var(--ink)}
+  .cover .title{font-family:var(--hand-en);font-weight:400;font-size:56px;line-height:1.08;margin-top:-6px;letter-spacing:.02em}
+  .cover .title span{display:block}
+  .cover .couple{margin-top:22px;font-family:var(--hand-en);font-size:26px;letter-spacing:.04em}
+  .cover .sub-en{font-family:var(--hand-en);font-size:15px;color:var(--sub);margin-top:-2px}
+  .cover .names{margin-top:18px;font-size:21px;font-weight:700}
+  .cover .meta{margin-top:2px;color:var(--sub);font-size:17px;line-height:1.5}
+  .cover .squiggle{width:100%;margin:18px 0 0}
 
-  /* stamp frame */
-  .stamp{position:relative;width:64%;margin:0 auto;background:var(--paper);padding:12px;filter:drop-shadow(0 6px 14px rgba(40,52,68,.28))}
-  .stamp:before{content:'';position:absolute;inset:-5px;pointer-events:none;z-index:1;
-    background:
-      radial-gradient(circle,var(--blue) 4.4px,transparent 4.9px) 0 0/13px 10px repeat-x,
-      radial-gradient(circle,var(--blue) 4.4px,transparent 4.9px) 0 100%/13px 10px repeat-x,
-      radial-gradient(circle,var(--blue) 4.4px,transparent 4.9px) 0 0/10px 13px repeat-y,
-      radial-gradient(circle,var(--blue) 4.4px,transparent 4.9px) 100% 0/10px 13px repeat-y}
-  .stamp .photo{aspect-ratio:3/4;background:#d9d0c1 center/cover no-repeat;display:flex;align-items:center;justify-content:center;color:#a99f8f;font-family:var(--script);font-size:22px}
+  /* photo */
+  .photo-sec{padding-top:24px}
+  .frame{border:1.6px solid var(--ink);border-radius:var(--sketch);padding:8px;width:78%;margin:0 auto;transform:rotate(-1.5deg)}
+  .frame .photo{aspect-ratio:3/4;background:#e8ded4 center/cover no-repeat;border-radius:4px}
 
   /* greeting */
-  .greeting p{margin-bottom:22px;color:var(--ink)}
-  .parents{margin-top:44px;display:grid;gap:10px;font-size:15px}
-  .parents .who{color:var(--sub);font-size:13px;margin:0 6px}
-  .parents b{font-weight:700;font-size:16px}
+  .greeting .dear{font-family:var(--hand-en);font-size:30px;line-height:1.15;text-transform:uppercase;margin-bottom:18px}
+  .greeting .dear span{display:block;padding-left:60px}
+  .greeting p{margin-bottom:18px}
+  .parents{margin-top:34px;display:grid;gap:6px;font-size:18px}
+  .parents .who{color:var(--sub);font-size:16px;margin:0 6px}
+  .parents b{font-weight:700;font-size:20px}
 
   /* calendar */
-  .cal{max-width:300px;margin:0 auto;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0}
-  .cal table{width:100%;table-layout:fixed;border-collapse:collapse;font-family:var(--serif-en);font-size:17px}
-  .cal th{font-weight:400;font-size:12px;color:var(--sub);padding-bottom:10px;font-family:'Gowun Batang',serif}
+  .cal{max-width:300px;margin:0 auto;border-top:1.4px solid var(--ink);border-bottom:1.4px solid var(--ink);padding:14px 0}
+  .cal table{width:100%;table-layout:fixed;border-collapse:collapse;font-family:var(--hand-en);font-size:19px}
+  .cal th{font-weight:400;font-size:16px;color:var(--sub);padding-bottom:6px;font-family:var(--hand-ko)}
   .cal td{height:38px}
   .cal .sun{color:var(--accent)}
-  .cal .day{display:inline-flex;width:32px;height:32px;border-radius:50%;align-items:center;justify-content:center;background:var(--ink);color:var(--blue-d);font-weight:500}
-  .dday{margin-top:30px;display:flex;justify-content:center;gap:14px}
+  .cal .day{position:relative;display:inline-flex;width:34px;height:34px;align-items:center;justify-content:center;color:var(--paper);z-index:0}
+  .cal .day:before{content:'';position:absolute;inset:0;z-index:-1;background:var(--accent);
+    -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21C5 15.5 1.5 11.6 1.5 7.6 1.5 4.6 3.9 2.5 6.6 2.5c2.1 0 3.9 1.3 5.4 3.4 1.5-2.1 3.3-3.4 5.4-3.4 2.7 0 5.1 2.1 5.1 5.1 0 4-3.5 7.9-10.5 13.4z'/%3E%3C/svg%3E") center/contain no-repeat;
+    mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21C5 15.5 1.5 11.6 1.5 7.6 1.5 4.6 3.9 2.5 6.6 2.5c2.1 0 3.9 1.3 5.4 3.4 1.5-2.1 3.3-3.4 5.4-3.4 2.7 0 5.1 2.1 5.1 5.1 0 4-3.5 7.9-10.5 13.4z'/%3E%3C/svg%3E") center/contain no-repeat}
+  .dday{margin-top:26px;display:flex;justify-content:center;gap:14px}
   .dday div{min-width:56px}
-  .dday b{display:block;font-family:var(--serif-en);font-size:30px;font-weight:400}
-  .dday small{font-size:11px;color:var(--sub);letter-spacing:.18em;font-family:var(--serif-en);font-style:italic}
-  .dday-msg{margin-top:22px;font-size:14px;color:var(--sub)}
-  .dday-msg em{font-style:normal;color:var(--ink);font-weight:700}
+  .dday b{display:block;font-family:var(--hand-en);font-size:34px;font-weight:400;line-height:1.2}
+  .dday small{font-size:13px;color:var(--sub);font-family:var(--hand-en);letter-spacing:.08em}
+  .dday-msg{margin-top:16px;font-size:18px;color:var(--sub)}
+  .dday-msg em{font-style:normal;color:var(--accent);font-weight:700}
 
   /* gallery */
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-  .grid button{aspect-ratio:1;background:var(--soft) center/cover no-repeat;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--sub);font-size:12px}
-  .lightbox{position:fixed;inset:0;background:rgba(20,26,34,.94);display:none;align-items:center;justify-content:center;z-index:50}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .grid button{aspect-ratio:1;background:transparent center/cover no-repeat;border:1.4px solid var(--ink);border-radius:var(--sketch);display:flex;align-items:center;justify-content:center;color:var(--sub);font-size:15px}
+  .lightbox{position:fixed;inset:0;background:rgba(20,18,17,.94);display:none;align-items:center;justify-content:center;z-index:50}
   .lightbox.on{display:flex}
   .lightbox img{max-width:100%;max-height:86vh}
   .lightbox .x{position:absolute;top:14px;right:18px;color:#fff;font-size:28px}
@@ -95,86 +91,86 @@
   .lightbox .prev{left:0}.lightbox .next{right:0}
 
   /* location */
-  .venue b{font-size:17px;font-weight:700}
-  .venue p{color:var(--sub);font-size:14px;margin-top:4px}
-  .map{margin:28px -6px 0;overflow:hidden;border-radius:2px;outline:1px solid rgba(251,248,242,.12)}
-  .map .root_daum_roughmap,.map .root_daum_roughmap .wrap_map{border:0!important}
-  .map .root_daum_roughmap{width:100%!important}
+  .venue b{font-size:21px;font-weight:700}
+  .venue p{color:var(--sub);font-size:17px}
+  .tel{display:inline-block;margin-top:2px;font-size:17px;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+  .map{margin:8px -6px 0;overflow:hidden;border:1.4px solid var(--ink);border-radius:var(--sketch)}
+  .map .root_daum_roughmap,.map .root_daum_roughmap .wrap_map{border:0!important;width:100%!important}
   .map .root_daum_roughmap .wrap_controllers,.map .root_daum_roughmap .cont{display:none!important}
-  .tel{display:inline-block;margin-top:6px;font-size:14px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
-  .maplinks{display:grid;grid-template-columns:repeat(3,1fr);margin:14px -6px 0;gap:6px}
-  .maplinks a{padding:11px 0;font-size:13px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--soft)}
-  .info{text-align:left;margin-top:36px;margin-bottom:12px}
-  .info h3{font-size:15px;font-weight:700;margin:0 0 8px}
-  .info div{margin-bottom:28px;font-size:14px;color:var(--ink)}
+  .maplinks{display:grid;grid-template-columns:repeat(3,1fr);margin:12px -6px 0;gap:8px}
+  .maplinks a{padding:6px 0;font-size:17px;color:var(--ink);text-decoration:none;border:1.4px solid var(--ink);border-radius:var(--sketch)}
+  .info{text-align:left;margin-top:30px;margin-bottom:22px}
+  .info h3{font-family:var(--hand-en);font-weight:400;font-size:22px;margin:0 0 4px;text-transform:uppercase}
+  .info div{margin-bottom:22px;font-size:17px}
   .info ul{list-style:none}
-  .info li{position:relative;padding-left:12px;margin-bottom:4px}
-  .info li:before{content:'';position:absolute;left:0;top:12px;width:4px;height:1px;background:var(--sub)}
-  .info .tag{display:inline-block;font-size:12px;color:var(--sub);margin-right:4px;font-weight:400}
+  .info li{position:relative;padding-left:16px;margin-bottom:4px}
+  .info li:before{content:'♡';position:absolute;left:0;top:0;font-size:12px;color:var(--accent)}
+  .info .tag{display:inline-block;font-size:15px;color:var(--sub);margin-right:4px;font-family:var(--hand-ko);text-transform:none}
 
   /* account */
-  .acc{border:1px solid var(--line);margin-bottom:12px;text-align:left;background:var(--soft)}
-  .acc>button{width:100%;padding:15px 18px;display:flex;justify-content:space-between;font-size:15px}
-  .acc>button:after{content:'＋';color:var(--sub)}
+  .acc{border:1.4px solid var(--ink);border-radius:var(--sketch);margin-bottom:12px;text-align:left}
+  .acc>button{width:100%;padding:12px 18px;display:flex;justify-content:space-between;font-size:19px}
+  .acc>button:after{content:'＋'}
   .acc.open>button:after{content:'－'}
-  .acc .body{display:none;border-top:1px solid var(--line)}
+  .acc .body{display:none;border-top:1.2px dashed var(--ink)}
   .acc.open .body{display:block}
-  .row{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;font-size:14px}
-  .row+.row{border-top:1px solid var(--line)}
-  .row .r{font-size:12px;color:var(--sub)}
-  .row .num{display:block;margin-top:2px}
+  .row{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;font-size:17px}
+  .row+.row{border-top:1px dashed rgba(29,27,26,.35)}
+  .row .r{font-size:15px;color:var(--sub)}
+  .row .num{display:block}
   .row .btns{display:flex;gap:6px;flex-shrink:0}
-  .row .btns .btn{padding:6px 10px;font-size:12px}
+  .row .btns .btn{padding:3px 12px;font-size:15px}
 
   /* rsvp + guestbook */
   .form{text-align:left;display:grid;gap:10px}
-  .form input,.form textarea,.form select{width:100%;font:inherit;font-size:14px;padding:11px 12px;border:1px solid var(--line);background:rgba(251,248,242,.1);border-radius:0;color:var(--ink);-webkit-appearance:none;appearance:none}
-  .form input::placeholder,.form textarea::placeholder{color:var(--sub)}
-  .form select option{color:#2b3644}
-  .form textarea{height:90px;resize:none}
-  .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-  .seg button{border:1px solid var(--line);padding:10px;font-size:14px;background:transparent}
-  .seg button.on{border-color:var(--ink);background:var(--ink);color:var(--blue-d)}
-  .form .submit{border:1px solid var(--ink);padding:12px;background:var(--ink);color:var(--blue-d);font-size:14px;letter-spacing:.05em}
-  .notes{margin-top:28px;text-align:left;display:grid;gap:10px}
-  .note{border-bottom:1px solid var(--line);padding:10px 2px}
-  .note .n{font-weight:700;font-size:14px}
-  .note .d{font-size:11px;color:var(--sub);margin-left:6px}
-  .note p{font-size:14px;margin-top:4px;white-space:pre-wrap}
+  .form input,.form textarea,.form select{width:100%;font:inherit;font-size:17px;padding:9px 14px;border:1.4px solid var(--ink);border-radius:var(--sketch);background:transparent;color:var(--ink);-webkit-appearance:none;appearance:none}
+  .form input::placeholder,.form textarea::placeholder{color:#9a918a}
+  .form textarea{height:96px;resize:none}
+  .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .seg button{border:1.4px solid var(--ink);border-radius:var(--sketch);padding:7px;font-size:17px}
+  .seg button.on{background:var(--ink);color:var(--paper)}
+  .form .submit{border:1.4px solid var(--ink);border-radius:var(--sketch);padding:9px;background:var(--ink);color:var(--paper);font-size:18px}
+  .notes{margin-top:24px;text-align:left;display:grid;gap:8px}
+  .note{border-bottom:1px dashed rgba(29,27,26,.35);padding:8px 2px}
+  .note .n{font-weight:700;font-size:17px}
+  .note .d{font-size:13px;color:var(--sub);margin-left:6px}
+  .note p{font-size:17px;white-space:pre-wrap}
 
   /* footer */
-  footer{padding:60px 28px 76px;text-align:center;position:relative}
+  footer{padding:10px 28px 64px;text-align:center;position:relative}
   footer .share{display:flex;gap:8px;justify-content:center}
-  footer p{margin-top:40px;font-family:var(--script);font-size:26px;color:var(--ink)}
-  footer small{display:block;margin-top:4px;font-family:var(--serif-en);font-style:italic;letter-spacing:.24em;font-size:11px;color:var(--sub)}
+  footer p{margin-top:30px;font-family:var(--hand-en);font-size:26px}
+  footer small{display:block;font-family:var(--hand-en);font-size:14px;color:var(--sub)}
 
-  .music{position:fixed;top:14px;right:max(14px,calc(50% - 206px));z-index:40;width:38px;height:38px;border-radius:50%;background:rgba(251,248,242,.85);color:var(--blue-d);border:0;display:none;align-items:center;justify-content:center;font-size:15px}
+  .music{position:fixed;top:14px;right:max(14px,calc(50% - 206px));z-index:40;width:38px;height:38px;border-radius:50%;background:var(--paper);color:var(--ink);border:1.4px solid var(--ink);display:none;align-items:center;justify-content:center;font-size:15px}
   .music.ready{display:flex}
-  .toast{position:fixed;left:50%;bottom:40px;transform:translateX(-50%);background:rgba(30,38,50,.88);color:#fff;font-size:13px;padding:10px 18px;border-radius:20px;opacity:0;transition:.25s;pointer-events:none;z-index:60}
+  .toast{position:fixed;left:50%;bottom:40px;transform:translateX(-50%);background:rgba(29,27,26,.9);color:#fff;font-size:16px;padding:8px 18px;border-radius:20px;opacity:0;transition:.25s;pointer-events:none;z-index:60}
   .toast.on{opacity:1}
 
   .fade{opacity:0;transform:translateY(18px);transition:opacity .9s,transform .9s}
   .fade.in{opacity:1;transform:none}
 
-  /* intro motion */
+  /* ===== intro: 반지 끼워주는 손 ===== */
+  @keyframes herIn{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:none}}
+  @keyframes hisIn{0%{opacity:0;transform:translate(-170px,-40px) rotate(-8deg)}15%{opacity:1}100%{opacity:1;transform:none}}
+  @keyframes hisOut{to{transform:translate(-26px,-8px) rotate(-3deg)}}
+  @keyframes ringIn{0%{opacity:0;transform:translate(-170px,-40px) rotate(-8deg)}15%{opacity:1}100%{opacity:1;transform:none}}
+  @keyframes ringOn{to{transform:translateX(52px)}}
+  @keyframes pop{0%{opacity:0;transform:scale(.2)}60%{opacity:1;transform:scale(1.25)}100%{opacity:1;transform:scale(1)}}
   @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
-  @keyframes write{from{clip-path:inset(-20% 100% -20% 0)}to{clip-path:inset(-20% -5% -20% 0)}}
-  @keyframes stampIn{0%{opacity:0;transform:translateY(-26px) rotate(-6deg) scale(.94)}60%{opacity:1}100%{opacity:1;transform:rotate(-1.2deg)}}
-  @keyframes sway{0%,100%{transform:rotate(-1.2deg) translateY(0)}50%{transform:rotate(.6deg) translateY(-4px)}}
-  @keyframes hint{0%,100%{transform:translate(-50%,0);opacity:.5}50%{transform:translate(-50%,7px);opacity:1}}
-  .cover .corners{animation:fadeIn 1.4s ease .2s both}
-  .cover .kicker{animation:rise 1s ease .4s both}
-  .stamp{animation:stampIn 1.3s cubic-bezier(.2,.7,.2,1) .7s both, sway 7s ease-in-out 2.2s infinite}
-  .cover .s1{animation:write 1.6s cubic-bezier(.6,0,.3,1) 1.5s both}
-  .cover .s2{animation:write 1.6s cubic-bezier(.6,0,.3,1) 2.6s both}
-  .cover .no{animation:fadeIn 1.2s ease 3.6s both}
-  .cover .date-en{animation:rise 1s ease 3.9s both}
-  .cover .time-en{animation:rise 1s ease 4.1s both}
-  .cover .names,.cover .meta{animation:rise 1s ease 4.3s both}
-  .cover .foot{animation:rise 1s ease 4.6s both}
-  .scroll-hint{position:absolute;left:50%;bottom:18px;width:1px;height:26px;background:linear-gradient(var(--ink),transparent);animation:fadeIn 1s ease 5s both, hint 2.2s ease-in-out 5s infinite}
-  @media (prefers-reduced-motion:reduce){.cover *,.stamp,.scroll-hint{animation:none!important}}
+  @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+  .hands .her{animation:herIn 1s ease-out .2s both}
+  .hands .his{animation:hisIn 1.6s cubic-bezier(.3,.7,.3,1) .6s both, hisOut .9s ease-in-out 3.3s both}
+  .hands .ring-move{animation:ringIn 1.6s cubic-bezier(.3,.7,.3,1) .6s both}
+  .hands .ring{animation:ringOn 1.1s cubic-bezier(.5,0,.3,1) 2.3s both}
+  .hands .spark{transform-box:fill-box;transform-origin:center;animation:pop .7s ease-out 3.3s both}
+  .cover .title span:nth-child(1){animation:rise .8s ease 3.6s both}
+  .cover .title span:nth-child(2){animation:rise .8s ease 3.8s both}
+  .cover .title span:nth-child(3){animation:rise .8s ease 4s both}
+  .cover .couple,.cover .sub-en{animation:rise .8s ease 4.3s both}
+  .cover .names,.cover .meta{animation:rise .8s ease 4.5s both}
+  .cover .squiggle path{stroke-dasharray:1;animation:draw 2s ease 4.6s both}
+  @media (prefers-reduced-motion:reduce){.cover *,.hands *{animation:none!important}}
 </style>
 </head>
 <body>
@@ -182,25 +178,56 @@
 
   <!-- 표지 -->
   <section class="cover">
-    <div class="corners"><span>Edition Jo &amp; Hwang</span><span>Changwon, Gyeongnam</span></div>
-    <div class="kicker">A Wedding Invitation</div>
-    <div class="stage">
-      <div class="script s1">Junghwan</div>
-      <div class="stamp"><div class="photo" id="coverPhoto"></div></div>
-      <div class="no">N&deg;0410</div>
-      <div class="script s2">&amp; Youngae</div>
-    </div>
-    <div class="date-en">2027. 04. 10</div>
-    <div class="time-en">Saturday &middot; 5:30 PM</div>
-    <div class="names">조정환<span>and</span>황영애</div>
+    <svg class="hands" viewBox="0 0 400 250" aria-hidden="true">
+      <!-- 신부 손 (오른쪽) -->
+      <g class="her">
+        <path class="ln" d="M400,132 C372,134 350,137 334,140 C312,140 288,138 264,139 C254,139 250,147 256,152 C266,155 290,154 312,156"/>
+        <path class="ln" d="M334,140 C324,126 312,118 300,119 C291,120 290,129 298,133 C308,138 320,140 330,146"/>
+        <path class="ln" d="M312,156 C302,162 300,174 309,179 C318,183 328,177 327,168"/>
+        <path class="ln" d="M318,181 C313,191 318,199 328,198 C337,197 340,189 336,182"/>
+        <path class="ln" d="M331,199 C329,208 335,214 344,212 C351,210 352,203 348,197"/>
+        <path class="ln" d="M346,212 C362,220 382,222 400,222"/>
+        <path class="ln" d="M368,150 C372,165 370,180 362,194" opacity=".35"/>
+      </g>
+      <!-- 신랑 손 (왼쪽, 검은 소매) -->
+      <g class="his">
+        <path class="ink" d="M-40,92 L74,104 L86,176 L-40,196 Z"/>
+        <path class="ln" d="M74,106 C110,104 150,116 182,130 C194,135 206,139 220,140 C227,141 229,148 223,150 C210,152 196,151 182,149"/>
+        <path class="ln" d="M86,172 C120,172 160,166 190,159 C202,156 212,155 221,156 C228,157 227,164 220,165 C198,168 172,176 146,184"/>
+        <path class="ln" d="M182,149 C170,150 160,152 150,156"/>
+        <path class="ln" d="M146,184 C134,193 118,194 106,186 C99,181 100,174 106,172"/>
+        <path class="ln" d="M130,140 C140,146 150,150 160,152" opacity=".35"/>
+      </g>
+      <!-- 반지 -->
+      <g class="ring-move">
+        <g class="ring">
+          <ellipse class="ln" cx="230" cy="147" rx="4.5" ry="9.5" style="stroke-width:2.2"/>
+          <path class="ink" d="M230,129 L225.5,134 L230,138.5 L234.5,134 Z"/>
+          <path class="ln" d="M225.5,134 L234.5,134" style="stroke:#f7efe8;stroke-width:.8"/>
+        </g>
+      </g>
+      <!-- 반짝 -->
+      <g class="spark">
+        <path class="ln" d="M282,112 C274,104 276,96 282,100 C288,96 290,104 282,112 Z" style="fill:#7a1f2b;stroke:#7a1f2b"/>
+        <path class="ln" d="M266,116 L262,110 M298,116 L302,110 M282,92 L282,86"/>
+      </g>
+    </svg>
+    <h1 class="title"><span>We're</span><span>Getting</span><span>Married</span></h1>
+    <div class="couple">JUNGHWAN + YOUNGAE</div>
+    <div class="sub-en">are getting married on 10/04/2027</div>
+    <div class="names">조정환 · 황영애</div>
     <div class="meta"><span class="t-date"></span><br>GL컨벤션 가든홀</div>
-    <div class="foot">we are getting married</div>
-    <div class="scroll-hint"></div>
+    <div class="sq"></div>
+  </section>
+
+  <!-- 사진 (images/cover.jpg 가 있을 때만 보임) -->
+  <section class="photo-sec fade" id="photoSec" hidden>
+    <div class="frame"><div class="photo" id="coverPhoto"></div></div>
   </section>
 
   <!-- 인사말 -->
   <section class="greeting fade">
-    <div class="en">Invitation</div>
+    <div class="dear">Dear family<span>and friends!</span></div>
     <h2>소중한 분들을 초대합니다</h2>
     <p>서로 다른 길을 걸어온 두 사람이<br>이제 같은 곳을 바라보며<br>한 길을 함께 걸어가려 합니다.</p>
     <p>저희의 새로운 시작을<br>가까이에서 축복해 주시면<br>더없는 기쁨으로 간직하겠습니다.</p>
@@ -253,6 +280,7 @@
     <div class="notes" id="notes"></div>
   </section>
 
+  <div class="divider"><div class="sq"></div></div>
   <!-- 계좌 -->
   <section class="fade">
     <div class="en">Account</div>
@@ -316,12 +344,13 @@
     </div>
   </section>
 
+  <div class="divider"><div class="sq"></div></div>
   <footer>
     <div class="share">
       <button class="btn" id="shareBtn">공유하기</button>
       <button class="btn" data-copy-url>링크 복사</button>
     </div>
-    <p>Junghwan &amp; Youngae</p><small>Thank you</small>
+    <p>JUNGHWAN + YOUNGAE</p><small>thank you &amp; see you there!</small>
   </footer>
 </div>
 
@@ -331,6 +360,16 @@
 <div class="toast" id="toast"></div>
 
 <script>
+
+/* 하트 곡선 장식 */
+(function(){
+  const h=(x,y,s=1)=>`M${x},${y+5*s} C${x-7*s},${y-1*s} ${x-4*s},${y-8*s} ${x},${y-4*s} C${x+4*s},${y-8*s} ${x+7*s},${y-1*s} ${x},${y+5*s} Z`;
+  const svg=`<svg class="squiggle" viewBox="0 0 400 70" preserveAspectRatio="none" aria-hidden="true">
+    <path pathLength="1" d="M-5,48 C30,20 60,62 98,40 C112,32 112,18 102,20 C92,22 96,38 112,40 C150,44 170,14 210,30 C232,39 238,56 226,58 C214,60 216,44 232,40 C280,28 300,60 340,44 C360,36 372,24 405,22"/>
+    <path pathLength="1" d="${h(70,44,1.3)}"/><path pathLength="1" d="${h(168,24,1.1)}"/><path pathLength="1" d="${h(300,50,1.3)}"/><path pathLength="1" d="${h(375,30,1)}"/>
+  </svg>`;
+  document.querySelectorAll('.sq').forEach(e=>e.outerHTML=svg);
+})();
 /* ===== 여기 값만 바꾸면 전체에 반영돼요 ===== */
 const CONFIG = {
   date: '2027-04-10T17:30:00+09:00',   // 예식 날짜·시간
@@ -400,7 +439,7 @@ const photos=[];
 function loadImg(src){return new Promise(r=>{const i=new Image();i.onload=()=>r(src);i.onerror=()=>r(null);i.src=src})}
 (async()=>{
   const cov=await loadImg('images/cover.jpg');
-  if(cov){const p=$('#coverPhoto');p.style.backgroundImage=`url(${cov})`;p.textContent=''}
+  if(cov){const p=$('#coverPhoto');p.style.backgroundImage=`url(${cov})`;$('#photoSec').hidden=false}
   const grid=$('#grid');
   for(let i=1;i<=CONFIG.photos;i++){
     const b=document.createElement('button');b.textContent='사진 '+i;grid.appendChild(b);
