@@ -40,7 +40,8 @@
   /* cover */
   .cover{padding:20px 0 10px}
   .hands{display:block;width:100%;height:auto;overflow:hidden}
-  .hands .ln{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .hands .thin{fill:none;stroke:var(--ink);stroke-width:1;stroke-linecap:round;opacity:.55}
+  .hands .ln{fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
   .hands .ink{fill:var(--ink)}
   .cover .title{font-family:var(--hand-en);font-weight:400;font-size:54px;text-transform:uppercase;line-height:1.08;margin-top:-6px;letter-spacing:.02em}
   .cover .title span{display:block}
@@ -155,7 +156,7 @@
   @keyframes hisIn{0%{opacity:0;transform:translate(-170px,-40px) rotate(-8deg)}15%{opacity:1}100%{opacity:1;transform:none}}
   @keyframes hisOut{to{transform:translate(-26px,-8px) rotate(-3deg)}}
   @keyframes ringIn{0%{opacity:0;transform:translate(-170px,-40px) rotate(-8deg)}15%{opacity:1}100%{opacity:1;transform:none}}
-  @keyframes ringOn{to{transform:translateX(52px)}}
+  @keyframes ringOn{to{transform:translateX(42px)}}
   @keyframes pop{0%{opacity:0;transform:scale(.2)}60%{opacity:1;transform:scale(1.25)}100%{opacity:1;transform:scale(1)}}
   @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
   @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
@@ -178,38 +179,34 @@
 
   <!-- 표지 -->
   <section class="cover">
-    <svg class="hands" viewBox="0 0 400 250" aria-hidden="true">
-      <!-- 신부 손 (오른쪽) -->
+    <svg class="hands" viewBox="0 30 400 200" aria-hidden="true">
       <g class="her">
-        <path class="ln" d="M400,132 C372,134 350,137 334,140 C312,140 288,138 264,139 C254,139 250,147 256,152 C266,155 290,154 312,156"/>
-        <path class="ln" d="M334,140 C324,126 312,118 300,119 C291,120 290,129 298,133 C308,138 320,140 330,146"/>
-        <path class="ln" d="M312,156 C302,162 300,174 309,179 C318,183 328,177 327,168"/>
-        <path class="ln" d="M318,181 C313,191 318,199 328,198 C337,197 340,189 336,182"/>
-        <path class="ln" d="M331,199 C329,208 335,214 344,212 C351,210 352,203 348,197"/>
-        <path class="ln" d="M346,212 C362,220 382,222 400,222"/>
-        <path class="ln" d="M368,150 C372,165 370,180 362,194" opacity=".35"/>
-      </g>
-      <!-- 신랑 손 (왼쪽, 검은 소매) -->
+<path class="ln" d="M400,116 C370,112 340,113 314,117 C290,119 262,118 244,118 C236,118 233,124 238,130"/>
+<path class="ln" d="M238,130 C260,132 285,132 305,131"/>
+<path class="ln" d="M240,131 C230,131 224,135 226,139 C228,144 236,144 244,144 C268,145 290,145 306,143"/>
+<path class="ln" d="M244,144 C234,144 230,148 232,152 C234,156 242,157 250,157 C272,158 292,157 304,155"/>
+<path class="ln" d="M252,157 C246,158 246,165 254,166 C268,168 284,168 296,168 C320,172 350,178 400,181"/>
+<path class="ln" d="M326,172 C314,177 300,180 289,180 C281,180 281,172 289,171 C298,170 306,170 314,169"/>
+<path class="thin" d="M246,121 C243,123 243,127 246,129 M233,136 C231,138 231,140 234,141 M238,148 C236,150 236,152 239,153"/>
+<path class="thin" d="M298,121 C302,124 302,128 298,130 M300,134 C304,137 304,140 300,142 M298,147 C302,150 302,153 298,155"/>
+</g>
       <g class="his">
-        <path class="ink" d="M-40,92 L74,104 L86,176 L-40,196 Z"/>
-        <path class="ln" d="M74,106 C110,104 150,116 182,130 C194,135 206,139 220,140 C227,141 229,148 223,150 C210,152 196,151 182,149"/>
-        <path class="ln" d="M86,172 C120,172 160,166 190,159 C202,156 212,155 221,156 C228,157 227,164 220,165 C198,168 172,176 146,184"/>
-        <path class="ln" d="M182,149 C170,150 160,152 150,156"/>
-        <path class="ln" d="M146,184 C134,193 118,194 106,186 C99,181 100,174 106,172"/>
-        <path class="ln" d="M130,140 C140,146 150,150 160,152" opacity=".35"/>
-      </g>
-      <!-- 반지 -->
-      <g class="ring-move">
-        <g class="ring">
-          <ellipse class="ln" cx="230" cy="147" rx="4.5" ry="9.5" style="stroke-width:2.2"/>
-          <path class="ink" d="M230,129 L225.5,134 L230,138.5 L234.5,134 Z"/>
-          <path class="ln" d="M225.5,134 L234.5,134" style="stroke:#f7efe8;stroke-width:.8"/>
-        </g>
-      </g>
-      <!-- 반짝 -->
+<path class="ink" d="M-40,104 L88,110 L93,186 L-40,196 Z"/>
+<path d="M86,110 L96,110 L101,186 L91,186 Z" fill="var(--paper)" stroke="#1d1b1a" stroke-width="1.8" stroke-linejoin="round"/>
+<path class="ln" d="M96,114 C122,108 148,110 166,118 C184,124 200,132 212,138 C220,142 219,149 212,148 C200,146 188,142 176,138"/>
+<path class="ln" d="M176,138 C189,141 195,147 191,153 C188,157 179,156 171,153"/>
+<path class="ln" d="M171,153 C164,153 156,156 150,160"/>
+<path class="ln" d="M150,160 C170,156 192,154 210,155 C219,156 219,164 211,165 C196,167 180,170 165,175 C142,182 122,186 101,184"/>
+<path class="ln" d="M101,178 C116,176 132,172 146,166"/>
+<path class="thin" d="M160,120 C163,124 163,128 160,131 M206,140 C204,142 204,145 206,146 M204,157 C202,159 202,162 204,164 M120,160 C132,158 142,160 150,166"/>
+</g>
+      <g class="ring-move"><g class="ring">
+        <ellipse class="ln" cx="222" cy="151" rx="4" ry="8.5" style="stroke-width:2.2"/>
+        <path class="ink" d="M222,134.5 L218,139 L222,143 L226,139 Z"/>
+      </g></g>
       <g class="spark">
-        <path class="ln" d="M282,112 C274,104 276,96 282,100 C288,96 290,104 282,112 Z" style="fill:#7a1f2b;stroke:#7a1f2b"/>
-        <path class="ln" d="M266,116 L262,110 M298,116 L302,110 M282,92 L282,86"/>
+        <path d="M264,124 C256,116 258,108 264,112 C270,108 272,116 264,124 Z" fill="#7a1f2b"/>
+        <path class="ln" d="M249,124 L245,118 M279,124 L283,118 M264,104 L264,98" style="stroke-width:1.5"/>
       </g>
     </svg>
     <h1 class="title"><span>We're</span><span>Getting</span><span>Married</span></h1>
