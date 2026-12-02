@@ -188,12 +188,13 @@
         <linearGradient id="fadeG" x1="0" y1="0" x2="0" y2="1"><stop offset=".7" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
         <clipPath id="brideClip"><rect x="0" y="22" width="500" height="400"/></clipPath>
         <linearGradient id="sleeveG" gradientUnits="userSpaceOnUse" x1="95" y1="95" x2="20" y2="190"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
-        <mask id="gHole" maskUnits="userSpaceOnUse" x="-100" y="-100" width="400" height="500"><rect x="-100" y="-100" width="400" height="500" fill="url(#sleeveG)"/><circle cx="117.3" cy="58" r="10.3" fill="none" stroke="#000" stroke-width="3.8"/></mask>
+        <mask id="gHole" maskUnits="userSpaceOnUse" x="-100" y="-100" width="400" height="500"><rect x="-100" y="-100" width="400" height="500" fill="#fff"/><circle cx="117.3" cy="58" r="10.3" fill="none" stroke="#000" stroke-width="3.8"/></mask>
         <mask id="bHole" maskUnits="userSpaceOnUse" x="200" y="-100" width="300" height="500"><rect x="200" y="-100" width="300" height="500" fill="#fff"/><circle cx="308.2" cy="78" r="8.4" fill="none" stroke="#000" stroke-width="3.8"/><path d="M291.5,61 L302.5,61 L303,75.5 L292,76 Z" fill="#000"/></mask>
         <mask id="fadeM"><rect width="400" height="280" fill="url(#fadeG)"/></mask>
       </defs>
       <g mask="url(#fadeM)">
         <g class="his"><g class="give">
+          <path d="M1.2,140 L-260,352 L-260,530 L1.2,238" fill="var(--ink)"/>
           <g mask="url(#gHole)"><image href="images/hand-groom.png" x="-46" y="-40" width="200" height="368.5" filter="url(#inkF)"/></g>
           <g class="held">
             <circle cx="117.3" cy="58" r="10.3" fill="none" stroke="var(--ink)" stroke-width="1.3"/>
