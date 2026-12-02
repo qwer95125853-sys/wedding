@@ -151,26 +151,24 @@
   .fade{opacity:0;transform:translateY(18px);transition:opacity .9s,transform .9s}
   .fade.in{opacity:1;transform:none}
 
-  /* ===== intro: 반지 끼워주는 손 ===== */
-  @keyframes herIn{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:none}}
-  @keyframes hisIn{0%{opacity:0;transform:translate(-170px,-40px) rotate(-8deg)}15%{opacity:1}100%{opacity:1;transform:none}}
-  @keyframes hisOut{to{transform:translate(-26px,-8px) rotate(-3deg)}}
-  @keyframes ringIn{0%{opacity:0;transform:translate(-170px,-40px) rotate(-8deg)}15%{opacity:1}100%{opacity:1;transform:none}}
-  @keyframes ringOn{to{transform:translateX(42px)}}
+  /* ===== intro: 반지를 든 두 손 ===== */
+  @keyframes hisIn{from{opacity:0;transform:translate(-150px,150px)}to{opacity:1;transform:none}}
+  @keyframes herIn{from{opacity:0;transform:translate(150px,150px)}to{opacity:1;transform:none}}
+  @keyframes bob{0%,100%{transform:translate(0,0)}50%{transform:translate(0,-4px)}}
   @keyframes pop{0%{opacity:0;transform:scale(.2)}60%{opacity:1;transform:scale(1.25)}100%{opacity:1;transform:scale(1)}}
   @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
   @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-  .hands .her{animation:herIn 1s ease-out .2s both}
-  .hands .his{animation:hisIn 1.6s cubic-bezier(.3,.7,.3,1) .6s both, hisOut .9s ease-in-out 3.3s both}
-  .hands .ring-move{animation:ringIn 1.6s cubic-bezier(.3,.7,.3,1) .6s both}
-  .hands .ring{animation:ringOn 1.1s cubic-bezier(.5,0,.3,1) 2.3s both}
-  .hands .spark{transform-box:fill-box;transform-origin:center;animation:pop .7s ease-out 3.3s both}
-  .cover .title span:nth-child(1){animation:rise .8s ease 3.6s both}
-  .cover .title span:nth-child(2){animation:rise .8s ease 3.8s both}
-  .cover .title span:nth-child(3){animation:rise .8s ease 4s both}
-  .cover .couple,.cover .sub-en{animation:rise .8s ease 4.3s both}
-  .cover .names,.cover .meta{animation:rise .8s ease 4.5s both}
-  .cover .squiggle path{stroke-dasharray:1;animation:draw 2s ease 4.6s both}
+  .hands .his{animation:hisIn 1.5s cubic-bezier(.25,.8,.3,1) .2s both}
+  .hands .her{animation:herIn 1.5s cubic-bezier(.25,.8,.3,1) .7s both}
+  .hands .bob1{animation:bob 4s ease-in-out 2.4s infinite}
+  .hands .bob2{animation:bob 4s ease-in-out 3.4s infinite}
+  .hands .spark{transform-box:fill-box;transform-origin:center;animation:pop .7s ease-out 2.2s both}
+  .cover .title span:nth-child(1){animation:rise .8s ease 2.6s both}
+  .cover .title span:nth-child(2){animation:rise .8s ease 2.8s both}
+  .cover .title span:nth-child(3){animation:rise .8s ease 3s both}
+  .cover .couple,.cover .sub-en{animation:rise .8s ease 3.3s both}
+  .cover .names,.cover .meta{animation:rise .8s ease 3.5s both}
+  .cover .squiggle path{stroke-dasharray:1;animation:draw 2s ease 3.6s both}
   @media (prefers-reduced-motion:reduce){.cover *,.hands *{animation:none!important}}
 </style>
 </head>
@@ -179,34 +177,19 @@
 
   <!-- 표지 -->
   <section class="cover">
-    <svg class="hands" viewBox="0 30 400 200" aria-hidden="true">
-      <g class="her">
-<path class="ln" d="M400,116 C370,112 340,113 314,117 C290,119 262,118 244,118 C236,118 233,124 238,130"/>
-<path class="ln" d="M238,130 C260,132 285,132 305,131"/>
-<path class="ln" d="M240,131 C230,131 224,135 226,139 C228,144 236,144 244,144 C268,145 290,145 306,143"/>
-<path class="ln" d="M244,144 C234,144 230,148 232,152 C234,156 242,157 250,157 C272,158 292,157 304,155"/>
-<path class="ln" d="M252,157 C246,158 246,165 254,166 C268,168 284,168 296,168 C320,172 350,178 400,181"/>
-<path class="ln" d="M326,172 C314,177 300,180 289,180 C281,180 281,172 289,171 C298,170 306,170 314,169"/>
-<path class="thin" d="M246,121 C243,123 243,127 246,129 M233,136 C231,138 231,140 234,141 M238,148 C236,150 236,152 239,153"/>
-<path class="thin" d="M298,121 C302,124 302,128 298,130 M300,134 C304,137 304,140 300,142 M298,147 C302,150 302,153 298,155"/>
-</g>
-      <g class="his">
-<path class="ink" d="M-40,104 L88,110 L93,186 L-40,196 Z"/>
-<path d="M86,110 L96,110 L101,186 L91,186 Z" fill="var(--paper)" stroke="#1d1b1a" stroke-width="1.8" stroke-linejoin="round"/>
-<path class="ln" d="M96,114 C122,108 148,110 166,118 C184,124 200,132 212,138 C220,142 219,149 212,148 C200,146 188,142 176,138"/>
-<path class="ln" d="M176,138 C189,141 195,147 191,153 C188,157 179,156 171,153"/>
-<path class="ln" d="M171,153 C164,153 156,156 150,160"/>
-<path class="ln" d="M150,160 C170,156 192,154 210,155 C219,156 219,164 211,165 C196,167 180,170 165,175 C142,182 122,186 101,184"/>
-<path class="ln" d="M101,178 C116,176 132,172 146,166"/>
-<path class="thin" d="M160,120 C163,124 163,128 160,131 M206,140 C204,142 204,145 206,146 M204,157 C202,159 202,162 204,164 M120,160 C132,158 142,160 150,166"/>
-</g>
-      <g class="ring-move"><g class="ring">
-        <ellipse class="ln" cx="222" cy="151" rx="4" ry="8.5" style="stroke-width:2.2"/>
-        <path class="ink" d="M222,134.5 L218,139 L222,143 L226,139 Z"/>
-      </g></g>
+    <svg class="hands" viewBox="0 0 400 280" aria-hidden="true">
+      <defs>
+        <filter id="inkF" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 .11  0 0 0 0 .1  0 0 0 0 .1  -.8 -.8 -.8 0 2.2"/></filter>
+        <linearGradient id="fadeG" x1="0" y1="0" x2="0" y2="1"><stop offset=".7" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
+        <mask id="fadeM"><rect width="400" height="280" fill="url(#fadeG)"/></mask>
+      </defs>
+      <g mask="url(#fadeM)">
+        <g class="his"><g class="bob1"><image href="images/hand-groom.png" x="-46" y="-40" width="200" height="368.5" filter="url(#inkF)"/></g></g>
+        <g class="her"><g class="bob2"><image href="images/hand-bride.png" x="252" y="-10" width="210" height="308.7" filter="url(#inkF)"/></g></g>
+      </g>
       <g class="spark">
-        <path d="M264,124 C256,116 258,108 264,112 C270,108 272,116 264,124 Z" fill="#7a1f2b"/>
-        <path class="ln" d="M249,124 L245,118 M279,124 L283,118 M264,104 L264,98" style="stroke-width:1.5"/>
+        <path d="M212,78 C202,68 205,58 212,63 C219,58 222,68 212,78 Z" fill="#7a1f2b"/>
+        <path class="ln" d="M194,74 L188,68 M230,74 L236,68 M212,52 L212,44" style="stroke-width:1.5"/>
       </g>
     </svg>
     <h1 class="title"><span>We're</span><span>Getting</span><span>Married</span></h1>
