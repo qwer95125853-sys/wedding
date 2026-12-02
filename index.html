@@ -181,11 +181,12 @@
       <defs>
         <filter id="inkF" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 .11  0 0 0 0 .1  0 0 0 0 .1  -.8 -.8 -.8 2.2 0"/></filter>
         <linearGradient id="fadeG" x1="0" y1="0" x2="0" y2="1"><stop offset=".7" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
+        <clipPath id="brideClip"><rect x="0" y="22" width="500" height="400"/></clipPath>
         <mask id="fadeM"><rect width="400" height="280" fill="url(#fadeG)"/></mask>
       </defs>
       <g mask="url(#fadeM)">
-        <g class="his"><g class="bob1"><image href="images/hand-groom.png" x="-46" y="-19.5" width="200" height="348.4" filter="url(#inkF)"/></g></g>
-        <g class="her"><g class="bob2"><image href="images/hand-bride.png" x="252" y="19.2" width="210" height="279.7" filter="url(#inkF)"/></g></g>
+        <g class="his"><g class="bob1"><image href="images/hand-groom.png" x="-46" y="-40" width="200" height="368.5" filter="url(#inkF)"/></g></g>
+        <g class="her"><g class="bob2"><image href="images/hand-bride.png" x="252" y="-10" width="210" height="308.7" clip-path="url(#brideClip)" filter="url(#inkF)"/></g></g>
       </g>
       <g class="spark">
         <path d="M212,78 C202,68 205,58 212,63 C219,58 222,68 212,78 Z" fill="#7a1f2b"/>
