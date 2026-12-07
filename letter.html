@@ -147,20 +147,20 @@ fitName();document.fonts.ready.then(fitName);addEventListener('resize',fitName);
   .seg button.on{background:var(--blue);border-color:var(--blue);color:#fff}
   .form .submit{padding:11px;background:var(--blue);color:var(--page);font-size:14px;letter-spacing:.06em;margin-top:4px}
   /* 방명록: 포스트잇을 옆으로 한 장씩 넘겨보기 */
-  .notes{margin:30px -28px 0;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px 18% 24px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .notes{margin:30px -28px 0;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 7%;padding:14px 7% 22px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .notes::-webkit-scrollbar{display:none}
   .gb{background-color:#ebe8e3!important}
-  .note{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:3/4.3;background:#fffefb;box-shadow:0 6px 16px rgba(60,40,20,.12),0 1px 2px rgba(0,0,0,.06);padding:22px 16px 14px;text-align:left;position:relative;display:flex;flex-direction:column;transform:rotate(var(--r,0deg))}
-  .note:before{content:'';position:absolute;top:-11px;left:50%;width:84px;height:24px;background:#d9542f;opacity:.92;transform:translateX(-50%) rotate(-2deg);clip-path:polygon(2% 0,98% 4%,100% 50%,97% 100%,3% 96%,0 50%)}
+  .note{flex:0 0 calc(50% - 6px);scroll-snap-align:start;aspect-ratio:3/4.4;background:#fffefb;box-shadow:0 5px 12px rgba(60,40,20,.12),0 1px 2px rgba(0,0,0,.06);padding:16px 10px 10px;text-align:left;position:relative;display:flex;flex-direction:column;transform:rotate(var(--r,0deg))}
+  .note:before{content:'';position:absolute;top:-8px;left:50%;width:54px;height:16px;background:#d9542f;opacity:.92;transform:translateX(-50%) rotate(-2deg);clip-path:polygon(2% 0,98% 4%,100% 50%,97% 100%,3% 96%,0 50%)}
   .note .top{display:flex;align-items:flex-end;gap:6px;border-bottom:1px solid rgba(179,40,44,.35);padding-bottom:3px}
-  .note .top small{font-size:9px;letter-spacing:.08em;color:#b3282c;opacity:.8}
-  .note .top b{font-family:'Nanum Pen Script',cursive;font-weight:400;font-size:22px;line-height:1;color:#2a2622;flex:1}
-  .note .top i{font-style:normal;font-size:10px;font-weight:600;letter-spacing:.02em;color:#b3282c}
-  .note .lbl{font-size:8.5px;color:rgba(179,40,44,.7);margin:5px 0 2px;letter-spacing:.04em}
-  .note p{flex:1;font-family:'Nanum Pen Script',cursive;font-size:21px;line-height:27px;color:#2a2622;white-space:pre-wrap;overflow:auto;background:repeating-linear-gradient(to bottom,transparent 0 26px,rgba(179,40,44,.22) 26px 27px);padding-top:1px}
-  .note .foot{display:flex;align-items:flex-end;justify-content:space-between;margin-top:8px}
-  .note .foot em{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:24px;letter-spacing:-.01em;color:#b3282c;line-height:1}
-  .note .foot small{font-size:9.5px;color:#9a948a;letter-spacing:.04em}
+  .note .top small{font-size:7.5px;letter-spacing:.08em;color:#b3282c;opacity:.8}
+  .note .top b{font-family:'Nanum Pen Script',cursive;font-weight:400;font-size:17px;line-height:1;color:#2a2622;flex:1}
+  .note .top i{font-style:normal;font-size:8px;font-weight:600;letter-spacing:.02em;color:#b3282c}
+  .note .lbl{font-size:7.5px;color:rgba(179,40,44,.7);margin:5px 0 2px;letter-spacing:.04em}
+  .note p{flex:1;font-family:'Nanum Pen Script',cursive;font-size:16px;line-height:20px;color:#2a2622;white-space:pre-wrap;overflow:auto;background:repeating-linear-gradient(to bottom,transparent 0 19px,rgba(179,40,44,.22) 19px 20px);padding-top:1px}
+  .note .foot{display:flex;align-items:flex-end;justify-content:space-between;gap:4px;margin-top:6px}
+  .note .foot em{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:16px;letter-spacing:-.01em;color:#b3282c;line-height:1;white-space:nowrap}
+  .note .foot small{font-size:7.5px;color:#9a948a;letter-spacing:.04em}
   .note.empty{align-items:center;justify-content:center;text-align:center;color:var(--sub);font-size:13px}
   .notes-nav{display:flex;align-items:center;justify-content:center;gap:18px;font-family:var(--sans);font-size:11px;letter-spacing:.2em;color:var(--sub)}
   .notes-nav button{width:32px;height:32px;color:var(--sub);font-size:20px;line-height:1}
@@ -588,10 +588,10 @@ function renderNotes(list){
   box.innerHTML=list.map((n,i)=>`<div class="note" style="--r:${R[i%R.length]*.4}deg"><div class="top"><small>Name</small><b>${esc(n.name)}</b><i>J&amp;Y</i></div><div class="lbl">to. 정환 &amp; 영애</div><p>${esc(n.msg)}</p><div class="foot"><em>Wedding Wishes</em><small>${esc(n.date||'')}</small></div></div>`).join('');
   box.scrollLeft=0; $('#notesNav').hidden=list.length<2; noteCount();
 }
-function noteIdx(){const box=$('#notes'),w=box.firstElementChild?box.firstElementChild.offsetWidth+16:1;return Math.round(box.scrollLeft/w)}
+function noteIdx(){const box=$('#notes'),w=box.firstElementChild?box.firstElementChild.offsetWidth+12:1;return Math.round(box.scrollLeft/w)}
 function noteCount(){const n=$('#notes').children.length;$('#nCount').textContent=`${Math.min(noteIdx()+1,n)} / ${n}`}
 $('#notes').addEventListener('scroll',()=>{clearTimeout(noteCount._t);noteCount._t=setTimeout(noteCount,60)},{passive:true});
-const noteGo=d=>{const box=$('#notes'),n=box.children.length,i=Math.max(0,Math.min(n-1,noteIdx()+d));box.children[i]&&box.children[i].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})};
+const noteGo=d=>{const box=$('#notes'),n=box.children.length,i=Math.max(0,Math.min(n-1,noteIdx()+d));box.children[i]&&box.scrollTo({left:i*(box.firstElementChild.offsetWidth+12),behavior:'smooth'})};
 $('#nPrev').onclick=()=>noteGo(-1); $('#nNext').onclick=()=>noteGo(1);
 renderNotes([]);
 async function loadNotes(){
