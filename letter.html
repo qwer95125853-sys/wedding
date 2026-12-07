@@ -372,7 +372,7 @@ document.querySelectorAll('.t-date').forEach(e => e.textContent = dateText);
 $('#coverMeta').innerHTML = `${wd.getFullYear()}.${String(wd.getMonth()+1).padStart(2,'0')}.${String(wd.getDate()).padStart(2,'0')} ${CONFIG.timeText}<br>GL컨벤션 가든홀`;
 
 
-$('#dateEn').textContent = `${MON[wd.getMonth()]} ${wd.getDate()}, ${wd.getFullYear()}`;
+$('#dateEn').textContent = `${MON[wd.getMonth()]} ${wd.getFullYear()}`;
 $('#dateH2').innerHTML = `${wd.getFullYear()}년 ${wd.getMonth()+1}월 ${wd.getDate()}일 ${DOW[wd.getDay()]}요일` + (CONFIG.timeText ? '<br>' + CONFIG.timeText : '');
 
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),1600)}
