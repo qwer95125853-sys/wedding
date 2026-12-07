@@ -154,15 +154,15 @@ fitName();document.fonts.ready.then(fitName);addEventListener('resize',fitName);
   .gbf{display:block;position:relative;border-radius:14px;padding:44px 30px 22px 38px;transform:rotate(-.6deg);
     background:radial-gradient(130% 110% at 40% 35%,transparent 60%,rgba(120,100,70,.12)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3  0 0 0 0 .25  0 0 0 0 .18  0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),#ece5d6;
     box-shadow:0 6px 14px rgba(60,40,20,.13),0 1px 2px rgba(0,0,0,.08),inset 0 0 0 1px rgba(255,255,255,.35)}
-  .gbf .print{position:absolute;top:17px;left:0;right:0;text-align:center;font-family:var(--sans);font-weight:600;font-size:10px;letter-spacing:.2em;color:#2f4a8a}
+  .gbf .print{position:absolute;top:17px;left:0;right:0;text-align:center;font-family:var(--sans);font-weight:600;font-size:10px;letter-spacing:.2em;color:#b3282c}
   .gbf .stamp{position:absolute;left:19px;top:42%;transform:translate(-50%,-50%) rotate(90deg);font-family:'Courier New',monospace;font-size:9px;letter-spacing:.1em;color:rgba(40,36,32,.7);white-space:nowrap}
   .gbf textarea{display:block;width:100%;height:128px;background:#fbfbf8;border:0;border-radius:3px;box-shadow:inset 0 1px 4px rgba(0,0,0,.26),0 0 0 1px rgba(90,70,40,.18);font-family:'Gaegu',cursive;font-size:17px;line-height:1.5;padding:12px 14px;color:#2b2925}
   .gbf textarea::placeholder,.gbf input::placeholder{font-family:'Gaegu',cursive;color:#a49c8f}
   .gbf .from{display:flex;align-items:baseline;justify-content:center;gap:8px;margin-top:16px}
-  .gbf .from small{font-family:var(--sans);font-weight:600;font-size:9px;letter-spacing:.2em;color:#2f4a8a}
-  .gbf .from input{width:52%;background:transparent;border:0;border-bottom:1px solid rgba(47,74,138,.45);border-radius:0;box-shadow:none;font-family:'Gaegu',cursive;font-size:18px;text-align:center;padding:2px 4px;color:#2b2925}
-  .gbf .submit{display:block;margin:18px auto 0;padding:7px 24px;background:transparent;color:#2f4a8a;border:1.5px solid #2f4a8a;border-radius:3px;font-family:var(--ko);font-weight:600;font-size:13px;letter-spacing:.3em;transform:rotate(-2deg);opacity:.9}
-  .gbf .submit:active{background:#2f4a8a;color:#fff}
+  .gbf .from small{font-family:var(--sans);font-weight:600;font-size:9px;letter-spacing:.2em;color:#b3282c}
+  .gbf .from input{width:52%;background:transparent;border:0;border-bottom:1px solid rgba(179,40,44,.45);border-radius:0;box-shadow:none;font-family:'Gaegu',cursive;font-size:18px;text-align:center;padding:2px 4px;color:#2b2925}
+  .gbf .submit{display:block;margin:18px auto 0;padding:7px 24px;background:transparent;color:#b3282c;border:1.5px solid #b3282c;border-radius:3px;font-family:var(--sans);font-weight:600;font-size:12px;letter-spacing:.3em;transform:rotate(-2deg);opacity:.9}
+  .gbf .submit:active{background:#b3282c;color:#fff}
   .gbf .holes{position:absolute;inset:0;pointer-events:none;background:
     radial-gradient(circle at 4.5% 62%,rgba(0,0,0,.09) 0 3.5px,rgba(255,255,255,.5) 4px,transparent 5px),
     radial-gradient(circle at 4.5% 78%,rgba(0,0,0,.09) 0 3.5px,rgba(255,255,255,.5) 4px,transparent 5px),
@@ -176,10 +176,10 @@ fitName();document.fonts.ready.then(fitName);addEventListener('resize',fitName);
     box-shadow:0 5px 12px rgba(60,40,20,.14),0 1px 2px rgba(0,0,0,.08),inset 0 0 0 1px rgba(255,255,255,.35);color:#2b2925}
   .note .win{position:absolute;left:19%;right:15%;top:24%;bottom:30%;background:#fbfbf8;border-radius:2px;box-shadow:inset 0 1px 3px rgba(0,0,0,.28),0 0 0 1px rgba(90,70,40,.18);padding:7px 8px;overflow:auto;display:flex;align-items:center;justify-content:center;text-align:center}
   .note .win p{font-family:'Gaegu',cursive;font-size:13px;line-height:1.4;white-space:pre-wrap;letter-spacing:.02em}
-  .note .print{position:absolute;left:0;right:0;top:9%;text-align:center;font-family:var(--sans);font-weight:600;font-size:8.5px;letter-spacing:.16em;color:var(--pc,#2f4a8a)}
+  .note .print{position:absolute;left:0;right:0;top:9%;text-align:center;font-family:var(--sans);font-weight:600;font-size:8.5px;letter-spacing:.16em;color:var(--pc,#b3282c)}
   .note .stamp{position:absolute;left:5%;top:50%;transform:translate(-50%,-50%) rotate(90deg);transform-origin:center;left:10%;font-family:'Courier New',monospace;font-size:8px;letter-spacing:.08em;color:rgba(40,36,32,.72);white-space:nowrap}
   .note .from{position:absolute;left:0;right:0;bottom:8%;text-align:center;font-family:'Gaegu',cursive;font-size:13px;line-height:1.15}
-  .note .from small{display:block;font-family:var(--sans);font-size:7px;letter-spacing:.18em;color:var(--pc,#2f4a8a);margin-bottom:2px}
+  .note .from small{display:block;font-family:var(--sans);font-size:7px;letter-spacing:.18em;color:var(--pc,#b3282c);margin-bottom:2px}
   .note .num{position:absolute;right:9%;top:6%;font-family:'Gaegu',cursive;font-size:14px;color:rgba(60,55,50,.55)}
   .note .holes{position:absolute;inset:0;pointer-events:none;background:
     radial-gradient(circle at 6% 30%,rgba(0,0,0,.09) 0 3px,rgba(255,255,255,.5) 3.5px,transparent 4.5px),
@@ -311,7 +311,7 @@ fitName();document.fonts.ready.then(fitName);addEventListener('resize',fitName);
       <div class="stamp" id="gbDate"></div>
       <textarea name="msg" placeholder="두 사람에게 축하의 말을 남겨주세요" required maxlength="300"></textarea>
       <label class="from"><small>FROM</small><input name="name" placeholder="이름" required maxlength="20"></label>
-      <button class="submit">남기기</button>
+      <button class="submit">SEND</button>
     </form>
     <div class="notes" id="notes"></div>
     <div class="notes-nav" id="notesNav" hidden><button id="nPrev" aria-label="이전 메시지">‹</button><span id="nCount"></span><button id="nNext" aria-label="다음 메시지">›</button></div>
@@ -615,7 +615,7 @@ function renderNotes(list){
   const C=['#fff3b0','#ffd9d4','#e3efd6','#fde3c2','#dfe8f5'], R=[-2.2,1.6,-1.2,2.4,-0.8];
   const box=$('#notes');
   if(!list.length){box.innerHTML='<div class="note empty">첫 번째 축하 메시지를<br>남겨주세요 ♥</div>';$('#notesNav').hidden=true;return}
-  const V=[{mc:'#ece5d6',pc:'#2f4a8a',t:'WEDDING WISHES',h:0},{mc:'#d9d2c4',pc:'#3a3631',t:'WITH LOVE · J&amp;Y',h:0},{mc:'#efe9dc',pc:'#a8862f',t:'CONGRATULATIONS',h:1}];
+  const V=[{mc:'#ece5d6',pc:'#b3282c',t:'WEDDING WISHES',h:0},{mc:'#d9d2c4',pc:'#3a3631',t:'WITH LOVE · J&amp;Y',h:0},{mc:'#efe9dc',pc:'#a8862f',t:'CONGRATULATIONS',h:1}];
   box.innerHTML=list.map((n,i)=>{const v=V[i%V.length];return `<div class="note" style="--mc:${v.mc};--pc:${v.pc};--r:${R[i%R.length]*.5}deg">${v.h?'<div class="holes"></div>':''}<div class="print">${v.t}</div><span class="num">${list.length-i}</span><div class="stamp">${esc(n.date||'2027.04.10')}</div><div class="win"><p>${esc(n.msg)}</p></div><div class="from"><small>FROM</small>${esc(n.name)}</div></div>`}).join('');
   box.scrollLeft=0; $('#notesNav').hidden=list.length<2; noteCount();
 }
