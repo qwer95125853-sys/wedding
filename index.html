@@ -80,14 +80,14 @@ fitName();document.fonts.ready.then(fitName);addEventListener('resize',fitName);
 
   /* 갤러리 */
   .gal-title{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(24px,7.4vw,30px);letter-spacing:-.01em;line-height:1.2;margin-bottom:34px;color:var(--ink)}
-  .gallery{position:relative;margin:0 -8px;padding:0 50px}
+  .gallery{position:relative;margin:0 -28px;padding:0 27%}
   .gview{overflow:hidden;touch-action:pan-y}
   .gtrack{display:flex;transition:transform .5s cubic-bezier(.3,.7,.3,1)}
-  .gpage{flex:0 0 100%;display:grid;gap:10px}
+  .gpage{flex:0 0 100%;display:grid;gap:8px}
   .gpage button{aspect-ratio:3/2;background:#dfdfdc center/cover no-repeat;display:flex;align-items:center;justify-content:center;color:var(--sub);font-family:var(--sans);font-size:10px;letter-spacing:.2em}
   .garrow{position:absolute;top:50%;transform:translateY(-50%);width:30px;height:56px;display:flex;align-items:center;justify-content:center;color:var(--sub)}
   .garrow svg{width:12px;height:26px;fill:none;stroke:currentColor;stroke-width:1.2}
-  .garrow.prev{left:0}.garrow.next{right:0}
+  .garrow.prev{left:calc(13% - 15px)}.garrow.next{right:calc(13% - 15px)}
   .gcount{margin-top:16px;font-family:var(--sans);font-size:11px;letter-spacing:.2em;color:var(--sub)}
   .lightbox{position:fixed;inset:0;background:rgba(24,24,20,.94);display:none;align-items:center;justify-content:center;z-index:50}
   .lightbox.on{display:flex}
