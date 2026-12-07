@@ -49,6 +49,8 @@
   .scrawl span{display:block}
   .gap{display:inline-block;width:.14em}
   .scrawl span+span{padding-left:.3em}
+  .dear{font-family:'Reenie Beanie',cursive;color:#fff;font-size:clamp(30px,9vw,38px);line-height:1;margin:-5svh 0 5svh;transform:rotate(-5deg);white-space:nowrap;animation:write 1s ease 2s both}
+  .dear[hidden]{display:none}
   .cover .meta{margin-top:15svh;text-align:center;font-family:var(--sans);font-size:12px;letter-spacing:.06em;line-height:1.9;color:#2a0f0d}
   .scroll-hint{align-self:center;margin-top:auto;padding-top:34px;font-family:var(--sans);font-size:9px;letter-spacing:.34em;color:#2a0f0d}
   .scroll-hint:after{content:'';display:block;width:1px;height:26px;background:currentColor;margin:8px auto 0;opacity:.6;animation:hint 2.2s ease-in-out infinite}
@@ -207,6 +209,7 @@ fitName();document.fonts.ready.then(fitName);addEventListener('resize',fitName);
   <!-- 표지 -->
   <section class="cover red">
     <div class="flash"></div>
+    <div class="dear" id="dear" hidden>Dear. <span id="dearName"></span></div>
     <div class="booth">
       <div class="strip"><i id="coverPhoto"></i><i id="strip2"></i><i id="strip3"></i></div>
       <div class="scrawl"><span>Jeong<i class="gap"></i>hwan &amp;</span><span>young<i class="gap"></i>ae</span></div>
@@ -598,6 +601,64 @@ $('#shareBtn').onclick=async()=>{
   if(navigator.share){try{await navigator.share({title:document.title,text:dateText+' · '+CONFIG.venue,url:location.href})}catch(e){}}
   else copy(location.href);
 };
+
+/* ===== 받는 사람 이름 (링크 끝 ?to=이름) ===== */
+(function(){
+  const to=(new URLSearchParams(location.search).get('to')||'').trim().slice(0,30);
+  if(to){$('#dearName').textContent=to;$('#dear').hidden=false}
+})();
+
+/* 한글 이름 → 영어 (로마자) */
+function romanize(k){
+  const I=['g','kk','n','d','tt','r','m','b','pp','s','ss','','j','jj','ch','k','t','p','h'];
+  const V=['a','ae','ya','yae','eo','e','yeo','ye','o','wa','wae','oe','yo','u','wo','we','wi','yu','eu','ui','i'];
+  const F=['','k','k','k','n','n','n','t','l','k','m','l','l','l','p','l','m','p','p','t','t','ng','t','t','k','t','p','t'];
+  let o='';for(const ch of k){const c=ch.charCodeAt(0)-0xAC00;if(c<0||c>11171){o+=ch;continue}
+    o+=I[Math.floor(c/588)]+V[Math.floor(c%588/28)]+F[c%28]}
+  return o;
+}
+const SURN='김이박최정강조윤장임한오서신권황안송류전홍고문양손배백허유남심노하곽성차주우구민진나지엄채원천방공현변염여추도소석선설마길연위표명기반왕금옥육인맹제모탁국어은편용예경봉사부황보남궁제갈선우독고';
+function toEnglishName(k){
+  k=k.replace(/\s+/g,'');
+  const h=[...k].filter(c=>/[가-힣]/.test(c));
+  if(!h.length) return k;
+  let given=h;
+  if(h.length>=3&&SURN.includes(h[0])) given=h.slice(1);
+  const r=romanize(given.join(''));
+  return r.charAt(0).toUpperCase()+r.slice(1);
+}
+
+/* ===== 청첩장 보내기 도구 (주소 끝에 ?send) ===== */
+if(/[?&]send\b/.test(location.search)){
+  const base=location.origin+location.pathname;
+  const css=document.createElement('style');
+  css.textContent=`.sd{position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;font-family:-apple-system,BlinkMacSystemFont,sans-serif;color:#222}
+  .sd>div{background:#fff;width:100%;max-width:440px;border-radius:16px 16px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));font-size:14px;line-height:1.5}
+  .sd h3{font-size:17px;margin:0 0 4px}.sd p.s{color:#777;font-size:12.5px;margin:0 0 14px}
+  .sd label{display:block;font-size:12.5px;color:#555;margin:10px 0 4px}
+  .sd input{width:100%;font-size:16px;padding:11px 12px;border:1px solid #ccc;border-radius:8px;-webkit-appearance:none}
+  .sd .link{margin-top:12px;background:#f4f4f4;border-radius:8px;padding:10px 12px;font-size:12.5px;word-break:break-all;color:#444}
+  .sd .row{display:flex;gap:8px;margin-top:12px}.sd button{flex:1;padding:12px;border-radius:10px;font-size:15px;font-weight:600;background:#b3282c;color:#fff}
+  .sd button.g{background:#ececec;color:#222}`;
+  document.head.appendChild(css);
+  const w=document.createElement('div');w.className='sd';
+  w.innerHTML=`<div><h3>받는 사람 이름 넣기</h3><p class="s">이름을 넣으면 청첩장 맨 위에 "Dear. 이름"이 흰 글씨로 나와요.</p>
+   <label>한글 이름</label><input id="sdKo" placeholder="예: 김민지" autocomplete="off">
+   <label>영어 이름 (자동으로 바뀌어요 · 직접 고쳐도 돼요)</label><input id="sdEn" placeholder="예: Minji" autocomplete="off">
+   <div class="link" id="sdLink">이름을 넣으면 보낼 링크가 여기 나와요</div>
+   <div class="row"><button class="g" id="sdView">미리보기</button><button id="sdShare">링크 보내기</button></div>
+   <div class="row"><button class="g" id="sdCopy">링크 복사</button><button class="g" id="sdClose">닫기</button></div></div>`;
+  document.body.appendChild(w);
+  const link=()=>{const n=$('#sdEn').value.trim();return n?base+'?to='+encodeURIComponent(n):''};
+  const upd=()=>{const l=link();$('#sdLink').textContent=l||'이름을 넣으면 보낼 링크가 여기 나와요'};
+  $('#sdKo').addEventListener('input',e=>{$('#sdEn').value=toEnglishName(e.target.value);upd()});
+  $('#sdEn').addEventListener('input',upd);
+  $('#sdCopy').onclick=()=>{const l=link();if(!l){toast('이름을 먼저 넣어주세요');return}copy(l)};
+  $('#sdShare').onclick=async()=>{const l=link();if(!l){toast('이름을 먼저 넣어주세요');return}
+    if(navigator.share){try{await navigator.share({title:document.title,text:'조정환 ♥ 황영애 결혼합니다',url:l})}catch(e){}}else copy(l)};
+  $('#sdView').onclick=()=>{const l=link();if(!l){toast('이름을 먼저 넣어주세요');return}window.open(l,'_blank')};
+  $('#sdClose').onclick=()=>w.remove();
+}
 
 /* 글자 크기: 누를 때마다 보통 → 크게 → 아주 크게 */
 (function(){
