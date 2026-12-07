@@ -107,6 +107,7 @@ fitName();document.fonts.ready.then(fitName);addEventListener('resize',fitName);
   .map-lock{position:absolute;inset:0;z-index:5;display:flex;align-items:flex-end;justify-content:center;padding-bottom:12px;cursor:pointer}
   .map-lock span{background:rgba(20,20,20,.6);color:#fff;font-size:12px;padding:5px 14px;border-radius:20px;letter-spacing:.02em}
   .map.on .map-lock{display:none}
+  .map .map_border{display:none!important}
   .map .root_daum_roughmap,.map .root_daum_roughmap .wrap_map{border:0!important;width:100%!important}
   .map .root_daum_roughmap .wrap_controllers,.map .root_daum_roughmap .cont{display:none!important}
   .maplinks{display:grid;grid-template-columns:repeat(3,1fr);margin:10px -6px 0;gap:6px}
@@ -262,14 +263,6 @@ fitName();document.fonts.ready.then(fitName);addEventListener('resize',fitName);
     <div class="notes" id="notes"></div>
   </section>
 
-  <!-- 계좌 -->
-  <section class="fade">
-    <div class="eyebrow">Account</div>
-    <h2>마음 전하실 곳</h2>
-    <p class="desc">참석이 어려우신 분들을 위해 기재했습니다.<br>너그러운 마음으로 양해 부탁드립니다.</p>
-    <div id="accounts"></div>
-  </section>
-
   <!-- 오시는 길 -->
   <section class="tint fade">
     <div class="eyebrow">Location</div>
@@ -323,6 +316,14 @@ fitName();document.fonts.ready.then(fitName);addEventListener('resize',fitName);
       <a id="lnKakao" target="_blank" rel="noopener">카카오맵</a>
       <a id="lnTmap" target="_blank" rel="noopener">티맵</a>
     </div>
+  </section>
+
+  <!-- 계좌 -->
+  <section class="fade">
+    <div class="eyebrow">Account</div>
+    <h2>마음 전하실 곳</h2>
+    <p class="desc">참석이 어려우신 분들을 위해 기재했습니다.<br>너그러운 마음으로 양해 부탁드립니다.</p>
+    <div id="accounts"></div>
   </section>
 
   <footer class="red">
