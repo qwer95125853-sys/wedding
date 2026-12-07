@@ -342,6 +342,7 @@ const CONFIG = {
   venue: 'GL컨벤션',
   address: '경남 창원시 의창구 용동로 84번길 17',
   photos: 9,                            // images/gallery/1.jpg ~ 9.jpg
+  adjust: {},                           // 사진 위치·크기 (편집 화면 ?edit 에서 만든 값을 여기에)
   accounts: {
     '신랑측': [
       ['신랑', '조정환', '농협', '356-0021-9811-93'],
@@ -406,13 +407,23 @@ function tick(){
 }
 tick(); setInterval(tick,1000);
 
-/* 사진 (파일이 있으면 자동으로 들어가요) */
-const photos=[];
-function loadImg(src){return new Promise(r=>{const i=new Image();i.onload=()=>r(src);i.onerror=()=>r(null);i.src=src})}
+const PAGE_KEY='red', PAGE_NAME='레드 버전';
+const COVER_SLOTS=[['cover','#coverPhoto','images/cover.jpg','필름 1번'],['strip2','#strip2','images/strip2.jpg','필름 2번'],['strip3','#strip3','images/strip3.jpg','필름 3번']];
+/* 사진 (파일이 있으면 자동으로 들어가요) + 위치·크기 조절 */
+const photos=[], slots={}, FILES={};
+const EDIT=/[?&]edit/.test(location.search);
+const ADJ=JSON.parse(JSON.stringify(CONFIG.adjust||{}));
+if(EDIT){try{Object.assign(ADJ,JSON.parse(localStorage.getItem('photoAdjust:'+PAGE_KEY)||'{}'));Object.assign(FILES,JSON.parse(localStorage.getItem('photoFiles:'+PAGE_KEY)||'{}'))}catch(e){}}
+function loadImg(src){return new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src})}
+function layout(key){const s=slots[key];if(!s||!s.w)return;const a=ADJ[key]||{x:50,y:50,z:1};
+  const bw=s.el.clientWidth,bh=s.el.clientHeight;if(!bw)return;const k=Math.max(bw/s.w,bh/s.h)*a.z;
+  s.el.style.backgroundSize=`${s.w*k}px ${s.h*k}px`;s.el.style.backgroundPosition=`${a.x}% ${a.y}%`}
+function setPhoto(key,img,src){const s=slots[key];s.w=img.naturalWidth;s.h=img.naturalHeight;s.el.style.backgroundImage=`url("${src}")`;
+  s.el.classList.add('photo');if(s.el.tagName==='BUTTON')s.el.textContent='';layout(key)}
+function addSlot(key,el,src,name){slots[key]={el,name};el.dataset.slot=key;return loadImg(src).then(img=>{if(img)setPhoto(key,img,src);return img})}
+addEventListener('resize',()=>Object.keys(slots).forEach(layout));
 (async()=>{
-  const cov=await loadImg('images/cover.jpg');
-  if(cov){$('#coverPhoto').style.backgroundImage=`url(${cov})`}
-  ['strip2','strip3'].forEach((id,k)=>loadImg(`images/strip${k+2}.jpg`).then(src=>{if(src)$('#'+id).style.backgroundImage=`url(${src})`}));
+  COVER_SLOTS.forEach(([key,sel,src,name])=>addSlot(key,$(sel),src,name));
   const track=$('#gtrack'), nPages=Math.ceil(CONFIG.photos/3), pages=[];
   for(let k=0;k<nPages;k++){const d=document.createElement('div');d.className='gpage';track.appendChild(d);pages.push(d)}
   let gp=0;
@@ -420,13 +431,75 @@ function loadImg(src){return new Promise(r=>{const i=new Image();i.onload=()=>r(
   go(0);
   $('#gPrev').onclick=()=>go(-1); $('#gNext').onclick=()=>go(1);
   let gx=0;$('#gview').addEventListener('touchstart',e=>gx=e.touches[0].clientX,{passive:true});
-  $('#gview').addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-gx;if(Math.abs(dx)>45)go(dx<0?1:-1)});
+  $('#gview').addEventListener('touchend',e=>{if(EDIT)return;const dx=e.changedTouches[0].clientX-gx;if(Math.abs(dx)>45)go(dx<0?1:-1)});
   if(nPages<2){$('#gPrev').hidden=$('#gNext').hidden=true}
   for(let i=1;i<=CONFIG.photos;i++){
     const b=document.createElement('button');b.textContent='PHOTO';pages[Math.floor((i-1)/3)].appendChild(b);
-    loadImg(`images/gallery/${i}.jpg`).then(src=>{ if(src){b.textContent='';b.style.backgroundImage=`url(${src})`;photos[i-1]=src;b.onclick=()=>openLb(i-1)} });
+    const src=`images/gallery/${i}.jpg`;
+    addSlot('g'+i,b,src,`갤러리 ${i}번`).then(img=>{if(img)photos[i-1]=src});
+    b.onclick=()=>{if(!EDIT&&photos[i-1])openLb(i-1)};
   }
+  if(EDIT)startEditor();
 })();
+
+/* ===== 사진 편집 화면 (주소 끝에 ?edit) ===== */
+function startEditor(){
+  document.body.classList.add('editing');
+  document.querySelectorAll('.fade').forEach(e=>e.classList.add('in'));
+  const css=document.createElement('style');
+  css.textContent=`.editing .cover *,.editing .cover{animation:none!important}.editing .flash{display:none}
+  .editing [data-slot]{touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}
+  .ed-sel{outline:3px solid #2f7cf6!important;outline-offset:2px;position:relative;z-index:3}
+  .ed-top,.ed-panel{position:fixed;left:50%;transform:translateX(-50%);width:100%;max-width:440px;z-index:80;background:rgba(255,255,255,.97);font-family:-apple-system,BlinkMacSystemFont,sans-serif;color:#222;box-shadow:0 0 14px rgba(0,0,0,.15)}
+  .ed-top{top:0;padding:10px 14px;display:flex;align-items:center;gap:10px;font-size:12px;line-height:1.4}
+  .ed-top b{font-size:14px;white-space:nowrap}.ed-top span{flex:1;color:#666}
+  .ed-top button,.ed-panel button,.ed-modal button,.ed-file{background:#2f7cf6;color:#fff;border-radius:8px;padding:8px 14px;font-size:14px;font-weight:600;white-space:nowrap;cursor:pointer}
+  .ed-panel{bottom:0;padding:12px 16px calc(14px + env(safe-area-inset-bottom));font-size:14px}
+  .ed-name{font-weight:700;margin-bottom:8px;word-break:break-all}
+  .ed-panel label.z{display:flex;align-items:center;gap:10px}.ed-panel input[type=range]{flex:1;accent-color:#2f7cf6}
+  .ed-btns{display:flex;gap:8px;margin-top:10px}.ed-btns .gray,.ed-modal .gray{background:#e6e6e6;color:#222}
+  .ed-modal{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:90;display:flex;align-items:center;justify-content:center;padding:20px}
+  .ed-modal>div{background:#fff;border-radius:12px;padding:18px;width:100%;max-width:400px;font-family:-apple-system,sans-serif;font-size:14px;line-height:1.6;color:#222}
+  .ed-modal textarea{width:100%;height:170px;margin:10px 0;font:12px/1.4 monospace;padding:8px;border:1px solid #ccc;border-radius:6px}
+  .ed-modal .row2{display:flex;gap:8px;justify-content:flex-end}
+  .editing .wrap{padding-bottom:150px}`;
+  document.head.appendChild(css);
+  const bar=document.createElement('div');bar.className='ed-top';
+  bar.innerHTML='<b>사진 편집</b><span>사진을 누르고 손가락으로 끌면 위치가 바뀌어요</span><button id="edDone">완료</button>';
+  const panel=document.createElement('div');panel.className='ed-panel';
+  panel.innerHTML='<div class="ed-name" id="edName">조절할 사진을 눌러주세요</div><label class="z">크기 <input type="range" id="edZoom" min="1" max="3" step="0.01" value="1"></label><div class="ed-btns"><label class="ed-file">사진 바꿔보기<input type="file" accept="image/*" id="edFile" hidden></label><button class="gray" id="edReset">처음대로</button></div>';
+  document.body.append(bar,panel);
+  let sel=null;
+  const get=key=>ADJ[key]||(ADJ[key]={x:50,y:50,z:1});
+  const save=()=>{localStorage.setItem('photoAdjust:'+PAGE_KEY,JSON.stringify(ADJ));localStorage.setItem('photoFiles:'+PAGE_KEY,JSON.stringify(FILES))};
+  const pick=key=>{if(sel&&slots[sel])slots[sel].el.classList.remove('ed-sel');sel=key;const s=slots[key];s.el.classList.add('ed-sel');
+    $('#edName').textContent=s.name+(FILES[key]?' · '+FILES[key]:'')+(s.w?'':' (사진 없음 — "사진 바꿔보기"로 넣어보세요)');$('#edZoom').value=(ADJ[key]||{}).z||1};
+  Object.entries(slots).forEach(([key,s])=>{
+    s.el.addEventListener('pointerdown',e=>{
+      e.preventDefault();pick(key);if(!s.w)return;
+      const a=get(key),sx=e.clientX,sy=e.clientY,ox=a.x,oy=a.y,bw=s.el.clientWidth,bh=s.el.clientHeight,k=Math.max(bw/s.w,bh/s.h)*a.z,ew=s.w*k-bw,eh=s.h*k-bh;
+      try{s.el.setPointerCapture(e.pointerId)}catch(_){}
+      const mv=ev=>{if(ew>0.5)a.x=Math.min(100,Math.max(0,ox-(ev.clientX-sx)/ew*100));if(eh>0.5)a.y=Math.min(100,Math.max(0,oy-(ev.clientY-sy)/eh*100));layout(key)};
+      const up=()=>{s.el.removeEventListener('pointermove',mv);s.el.removeEventListener('pointerup',up);s.el.removeEventListener('pointercancel',up);a.x=Math.round(a.x*10)/10;a.y=Math.round(a.y*10)/10;save()};
+      s.el.addEventListener('pointermove',mv);s.el.addEventListener('pointerup',up);s.el.addEventListener('pointercancel',up);
+    });
+  });
+  $('#edZoom').oninput=e=>{if(!sel)return;get(sel).z=Math.round(e.target.value*100)/100;layout(sel);save()};
+  $('#edReset').onclick=()=>{if(!sel)return;delete ADJ[sel];$('#edZoom').value=1;layout(sel);save()};
+  $('#edFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f||!sel)return;const key=sel,url=URL.createObjectURL(f);
+    loadImg(url).then(img=>{if(!img)return;FILES[key]=f.name;setPhoto(key,img,url);pick(key);save()})};
+  $('#edDone').onclick=()=>{
+    const names=Object.fromEntries(Object.entries(slots).map(([k,s])=>[k,s.name]));
+    const adj=Object.entries(ADJ).filter(([k,a])=>a.x!=50||a.y!=50||a.z!=1);
+    let t=`[${PAGE_NAME} 사진 조절값]\n`+JSON.stringify(Object.fromEntries(adj));
+    const fl=Object.entries(FILES);
+    if(fl.length)t+='\n\n[바꿔 넣어본 사진]\n'+fl.map(([k,f])=>`${names[k]}: ${f}`).join('\n');
+    const m=document.createElement('div');m.className='ed-modal';
+    m.innerHTML='<div><b>완료! 아래 글자를 복사해서 클로드에게 보내주세요.</b><br>바꿔 넣어본 사진이 있으면 그 사진 파일도 같이 보내주세요.<textarea readonly></textarea><div class="row2"><button class="gray" id="edClose">닫기</button><button id="edCopy">복사하기</button></div></div>';
+    m.querySelector('textarea').value=t;document.body.appendChild(m);
+    m.querySelector('#edCopy').onclick=()=>copy(t);m.querySelector('#edClose').onclick=()=>m.remove();
+  };
+}
 let cur=0;
 function openLb(i){cur=i;$('#lbImg').src=photos[i];$('#lb').classList.add('on')}
 function step(d){const list=photos.map((p,i)=>p?i:-1).filter(i=>i>=0);let k=list.indexOf(cur)+d;k=(k+list.length)%list.length;openLb(list[k])}
