@@ -3,3 +3,5 @@
 .claude
 google-sheet-script.js
 *.svg
+letter.html
+vercel.json
