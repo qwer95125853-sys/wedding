@@ -49,7 +49,7 @@
   .scrawl span{display:block}
   .gap{display:inline-block;width:.14em}
   .scrawl span+span{padding-left:.3em}
-  .dear{font-family:'Reenie Beanie',cursive;color:#fff;font-size:clamp(30px,9vw,38px);line-height:1;margin:-5svh 0 5svh;transform:rotate(-5deg);white-space:nowrap;animation:write 1s ease 2s both}
+  .dear{font-family:'Reenie Beanie',cursive;color:#fff;font-size:clamp(30px,9vw,38px);line-height:1;position:absolute;z-index:3;right:72%;top:2%;transform:rotate(-24deg);transform-origin:right bottom;white-space:nowrap;pointer-events:none;animation:write 1s ease 2s both}
   .dear[hidden]{display:none}
   .cover .meta{margin-top:15svh;text-align:center;font-family:var(--sans);font-size:12px;letter-spacing:.06em;line-height:1.9;color:#2a0f0d}
   .scroll-hint{align-self:center;margin-top:auto;padding-top:34px;font-family:var(--sans);font-size:9px;letter-spacing:.34em;color:#2a0f0d}
@@ -209,8 +209,8 @@ fitName();document.fonts.ready.then(fitName);addEventListener('resize',fitName);
   <!-- 표지 -->
   <section class="cover red">
     <div class="flash"></div>
-    <div class="dear" id="dear" hidden>Dear. <span id="dearName"></span></div>
     <div class="booth">
+      <div class="dear" id="dear" hidden>Dear. <span id="dearName"></span></div>
       <div class="strip"><i id="coverPhoto"></i><i id="strip2"></i><i id="strip3"></i></div>
       <div class="scrawl"><span>Jeong<i class="gap"></i>hwan &amp;</span><span>young<i class="gap"></i>ae</span></div>
     </div>
@@ -605,7 +605,9 @@ $('#shareBtn').onclick=async()=>{
 /* ===== 받는 사람 이름 (링크 끝 ?to=이름) ===== */
 (function(){
   const to=(new URLSearchParams(location.search).get('to')||'').trim().slice(0,30);
-  if(to){$('#dearName').textContent=to;$('#dear').hidden=false}
+  if(to){$('#dearName').textContent=to;$('#dear').hidden=false;
+    const fit=()=>{const d=$('#dear');d.style.fontSize='';let f=parseFloat(getComputedStyle(d).fontSize);while(d.getBoundingClientRect().left<8&&f>16){f-=1;d.style.fontSize=f+'px'}};
+    fit();document.fonts.ready.then(fit);addEventListener('resize',fit)}
 })();
 
 /* 한글 이름 → 영어 (로마자) */
