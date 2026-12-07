@@ -103,7 +103,10 @@ fitName();document.fonts.ready.then(fitName);addEventListener('resize',fitName);
   .venue b{font-size:17px;font-weight:700}
   .venue p{color:var(--sub);font-size:14px}
   .tel{display:inline-block;margin-top:2px;font-family:var(--sans);font-size:12px;letter-spacing:.08em;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
-  .map{margin:8px -6px 0;overflow:hidden;border:1px solid var(--line)}
+  .map{position:relative;margin:8px -6px 0;overflow:hidden}
+  .map-lock{position:absolute;inset:0;z-index:5;display:flex;align-items:flex-end;justify-content:center;padding-bottom:12px;cursor:pointer}
+  .map-lock span{background:rgba(20,20,20,.6);color:#fff;font-size:12px;padding:5px 14px;border-radius:20px;letter-spacing:.02em}
+  .map.on .map-lock{display:none}
   .map .root_daum_roughmap,.map .root_daum_roughmap .wrap_map{border:0!important;width:100%!important}
   .map .root_daum_roughmap .wrap_controllers,.map .root_daum_roughmap .cont{display:none!important}
   .maplinks{display:grid;grid-template-columns:repeat(3,1fr);margin:10px -6px 0;gap:6px}
@@ -305,7 +308,7 @@ fitName();document.fonts.ready.then(fitName);addEventListener('resize',fitName);
         </ul>
       </div>
     </div>
-    <div class="map"><div id="daumRoughmapContainer1795871468677" class="root_daum_roughmap root_daum_roughmap_landing"></div></div>
+    <div class="map" id="mapBox"><div class="map-lock" id="mapLock"><span>지도를 누르면 움직일 수 있어요</span></div><div id="daumRoughmapContainer1795871468677" class="root_daum_roughmap root_daum_roughmap_landing"></div></div>
     <script charset="UTF-8" class="daum_roughmap_loader_script" src="https://t1.kakaocdn.net/kakaomapweb/roughmap/loader/prod/roughmapLoader.js"></script>
     <script charset="UTF-8">
       new daum.roughmap.Lander({
@@ -507,6 +510,10 @@ $('#lbX').onclick=()=>$('#lb').classList.remove('on');
 $('#lbP').onclick=()=>step(-1);$('#lbN').onclick=()=>step(1);
 let sx=0;$('#lb').addEventListener('touchstart',e=>sx=e.touches[0].clientX);
 $('#lb').addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)step(dx<0?1:-1)});
+
+/* 지도: 눌렀을 때만 움직이게 (스크롤하다 지도가 끌려가지 않도록) */
+$('#mapLock').addEventListener('click',()=>$('#mapBox').classList.add('on'));
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#mapBox'))$('#mapBox').classList.remove('on')});
 
 /* 지도 앱 연결 (카카오맵 GL웨딩컨벤션 위치로 확인) */
 const LAT=35.236485, LNG=128.702587, PLACE='GL웨딩컨벤션';
