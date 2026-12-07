@@ -161,11 +161,15 @@ fitName();document.fonts.ready.then(fitName);addEventListener('resize',fitName);
   @keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
   @keyframes fadein{from{opacity:0}to{opacity:1}}
   @keyframes hint{0%,100%{transform:scaleY(.3);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}}
-  .cover .ph{animation:fadein 1.6s ease .2s both}
-  .cover .wd{animation:fadein 1s ease 1s both}
-  .cover h1{animation:up 1.2s ease 1.3s both}
-  .cover .meta{animation:fadein 1s ease 1.9s both}
-  .scroll-hint{animation:fadein 1s ease 2.4s both}
+  /* 찰칵! 플래시 → 사진이 인화되듯 나타남 */
+  .flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:5;animation:flash .9s ease-out .5s both}
+  @keyframes flash{0%{opacity:0}6%{opacity:1}100%{opacity:0}}
+  @keyframes develop{0%{opacity:0;filter:grayscale(1) brightness(2.2)}55%{opacity:1;filter:grayscale(1) brightness(1.4)}100%{opacity:1;filter:grayscale(1) contrast(1.08) brightness(.97)}}
+  .cover .ph{animation:develop .9s ease-out .85s both}
+  .cover .wd{animation:fadein 1s ease 1.7s both}
+  .cover h1{animation:up 1.2s ease 2s both}
+  .cover .meta{animation:fadein 1s ease 2.6s both}
+  .scroll-hint{animation:fadein 1s ease 3.1s both}
   @media (prefers-reduced-motion:reduce){.cover *{animation:none!important}}
 </style>
 </head>
@@ -177,6 +181,7 @@ fitName();document.fonts.ready.then(fitName);addEventListener('resize',fitName);
 
   <!-- 표지 -->
   <section class="cover">
+    <div class="flash"></div>
     <div class="photo-wrap"><div class="ph" id="coverPhoto">J &amp; Y</div></div>
     <div class="txt">
       <div class="wd">WEDDING DAY.</div>
