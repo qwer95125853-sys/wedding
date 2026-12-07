@@ -213,7 +213,6 @@ fitName();document.fonts.ready.then(fitName);addEventListener('resize',fitName);
     <div class="datebig" id="dateEn" style="margin-bottom:30px"></div>
     <div class="cal"><table id="cal"></table></div>
     <div class="dday" id="countdown"></div>
-    <div class="dday-msg" id="ddayMsg"></div>
     <h2 id="dateH2" style="margin:30px 0 0;line-height:1.7"></h2>
   </section>
 
@@ -413,7 +412,6 @@ function tick(){
   const t=new Date(), today=new Date(t.getFullYear(),t.getMonth(),t.getDate()), wday=new Date(wd.getFullYear(),wd.getMonth(),wd.getDate());
   const days=Math.round((wday-today)/86400000);
   $('#countdown').innerHTML=`<b class="dnum">${days>0?'D-'+days:days==0?'D-DAY':'D+'+(-days)}</b>`;
-  $('#ddayMsg').innerHTML = days>0 ? `정환 ♥ 영애의 결혼식이 <em>${days}일</em> 남았습니다.` : days==0 ? '오늘, 두 사람이 <em>결혼합니다</em>.' : '두 사람이 <em>함께한 지</em> ' + (-days) + '일째입니다.';
 }
 tick(); setInterval(tick,60000);
 
