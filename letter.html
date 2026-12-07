@@ -12,7 +12,7 @@
 <meta property="og:image" content="images/cover.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Comforter+Brush&family=Reenie+Beanie&family=Gaegu&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Comforter+Brush&family=Reenie+Beanie&family=Gaegu&family=Courier+Prime:ital,wght@0,400;0,700;1,700&family=Nanum+Gothic+Coding:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/static/woff2/SUIT.css">
 <style>
   :root{
@@ -150,46 +150,36 @@ fitName();document.fonts.ready.then(fitName);addEventListener('resize',fitName);
   .notes{margin:30px -28px 0;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 7%;padding:14px 7% 22px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .notes::-webkit-scrollbar{display:none}
   .gb{background-color:#ebe8e3!important}
-  /* 방명록 쓰는 칸: 큰 슬라이드 마운트 */
-  .gbf{display:block;position:relative;border-radius:14px;padding:44px 30px 22px 38px;transform:rotate(-.6deg);
-    background:radial-gradient(130% 110% at 40% 35%,transparent 60%,rgba(120,100,70,.12)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3  0 0 0 0 .25  0 0 0 0 .18  0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),#ece5d6;
-    box-shadow:0 6px 14px rgba(60,40,20,.13),0 1px 2px rgba(0,0,0,.08),inset 0 0 0 1px rgba(255,255,255,.35)}
-  .gbf .print{position:absolute;top:17px;left:0;right:0;text-align:center;font-family:var(--sans);font-weight:600;font-size:10px;letter-spacing:.2em;color:#b3282c}
-  .gbf .stamp{position:absolute;left:19px;top:42%;transform:translate(-50%,-50%) rotate(90deg);font-family:'Courier New',monospace;font-size:9px;letter-spacing:.1em;color:rgba(40,36,32,.7);white-space:nowrap}
-  .gbf textarea{display:block;width:100%;height:128px;background:#fbfbf8;border:0;border-radius:3px;box-shadow:inset 0 1px 4px rgba(0,0,0,.26),0 0 0 1px rgba(90,70,40,.18);font-family:'Gaegu',cursive;font-size:17px;line-height:1.5;padding:12px 14px;color:#2b2925}
-  .gbf textarea::placeholder{font-family:var(--ko);font-weight:300;font-size:14px;color:#a49c8f}
-  .gbf input::placeholder{font-family:'Gaegu',cursive;color:#a49c8f}
-  .gbf .from{display:flex;align-items:baseline;justify-content:center;gap:8px;margin-top:16px}
-  .gbf .from small{font-family:var(--sans);font-weight:600;font-size:9px;letter-spacing:.2em;color:#b3282c}
-  .gbf .from input{width:52%;background:transparent;border:0;border-bottom:1px solid rgba(179,40,44,.45);border-radius:0;box-shadow:none;font-family:'Gaegu',cursive;font-size:18px;text-align:center;padding:2px 4px;color:#2b2925}
-  .gbf .submit{display:block;width:auto;margin:16px auto 0;padding:5px 14px 4px;line-height:1.3;background:transparent;color:#b3282c;border:1.5px solid #b3282c;border-radius:3px;font-family:var(--sans);font-weight:600;font-size:10px;letter-spacing:.25em;border-width:1px;transform:rotate(-2deg);opacity:.9}
-  .gbf .submit:active{background:#b3282c;color:#fff}
-  .gbf .holes{position:absolute;inset:0;pointer-events:none;background:
-    radial-gradient(circle at 4.5% 62%,rgba(0,0,0,.09) 0 3.5px,rgba(255,255,255,.5) 4px,transparent 5px),
-    radial-gradient(circle at 4.5% 78%,rgba(0,0,0,.09) 0 3.5px,rgba(255,255,255,.5) 4px,transparent 5px),
-    radial-gradient(circle at 95.5% 30%,rgba(0,0,0,.09) 0 3.5px,rgba(255,255,255,.5) 4px,transparent 5px),
-    radial-gradient(circle at 95.5% 46%,rgba(0,0,0,.09) 0 3.5px,rgba(255,255,255,.5) 4px,transparent 5px),
-    radial-gradient(circle at 95.5% 62%,rgba(0,0,0,.09) 0 3.5px,rgba(255,255,255,.5) 4px,transparent 5px),
-    radial-gradient(circle at 95.5% 78%,rgba(0,0,0,.09) 0 3.5px,rgba(255,255,255,.5) 4px,transparent 5px)}
-  /* 방명록: 옛날 슬라이드 필름 마운트 */
-  .note{flex:0 0 calc(50% - 6px);scroll-snap-align:start;aspect-ratio:1/1.04;position:relative;border-radius:9px;transform:rotate(var(--r,0deg));
-    background:radial-gradient(130% 110% at 40% 35%,transparent 60%,rgba(120,100,70,.12)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3  0 0 0 0 .25  0 0 0 0 .18  0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),var(--mc,#ece5d6);
-    box-shadow:0 5px 12px rgba(60,40,20,.14),0 1px 2px rgba(0,0,0,.08),inset 0 0 0 1px rgba(255,255,255,.35);color:#2b2925}
-  .note .win{position:absolute;left:19%;right:15%;top:24%;bottom:30%;background:#fbfbf8;border-radius:2px;box-shadow:inset 0 1px 3px rgba(0,0,0,.28),0 0 0 1px rgba(90,70,40,.18);padding:7px 8px;overflow:auto;display:flex;align-items:center;justify-content:center;text-align:center}
-  .note .win p{font-family:'Gaegu',cursive;font-size:13px;line-height:1.4;white-space:pre-wrap;letter-spacing:.02em}
-  .note .print{position:absolute;left:0;right:0;top:9%;text-align:center;font-family:var(--sans);font-weight:600;font-size:8.5px;letter-spacing:.16em;color:var(--pc,#b3282c)}
-  .note .stamp{position:absolute;left:5%;top:50%;transform:translate(-50%,-50%) rotate(90deg);transform-origin:center;left:10%;font-family:'Courier New',monospace;font-size:8px;letter-spacing:.08em;color:rgba(40,36,32,.72);white-space:nowrap}
-  .note .from{position:absolute;left:0;right:0;bottom:8%;text-align:center;font-family:'Gaegu',cursive;font-size:13px;line-height:1.15}
-  .note .from small{display:block;font-family:var(--sans);font-size:7px;letter-spacing:.18em;color:var(--pc,#b3282c);margin-bottom:2px}
-  .note .num{position:absolute;right:9%;top:6%;font-family:'Gaegu',cursive;font-size:14px;color:rgba(60,55,50,.55)}
-  .note .holes{position:absolute;inset:0;pointer-events:none;background:
-    radial-gradient(circle at 6% 30%,rgba(0,0,0,.09) 0 3px,rgba(255,255,255,.5) 3.5px,transparent 4.5px),
-    radial-gradient(circle at 6% 50%,rgba(0,0,0,.09) 0 3px,rgba(255,255,255,.5) 3.5px,transparent 4.5px),
-    radial-gradient(circle at 6% 70%,rgba(0,0,0,.09) 0 3px,rgba(255,255,255,.5) 3.5px,transparent 4.5px),
-    radial-gradient(circle at 94% 30%,rgba(0,0,0,.09) 0 3px,rgba(255,255,255,.5) 3.5px,transparent 4.5px),
-    radial-gradient(circle at 94% 50%,rgba(0,0,0,.09) 0 3px,rgba(255,255,255,.5) 3.5px,transparent 4.5px),
-    radial-gradient(circle at 94% 70%,rgba(0,0,0,.09) 0 3px,rgba(255,255,255,.5) 3.5px,transparent 4.5px)}
-  .note.empty{align-items:center;justify-content:center;text-align:center;color:var(--sub);font-size:13px}
+  /* 참석 여부 · 방명록: 빨간 배경 위 타자기 종이 카드 */
+  .tw{--tw:'Courier Prime','Nanum Gothic Coding',monospace;padding-top:60px;padding-bottom:60px}
+  .paper{display:block;text-align:center;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3  0 0 0 0 .28  0 0 0 0 .25  0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),#efede8;color:#2a2826;font-family:var(--tw);padding:16px 16px 14px;box-shadow:0 12px 26px rgba(40,0,0,.35),0 2px 4px rgba(0,0,0,.12)}
+  .paper .row{display:flex;justify-content:space-between;gap:6px;font-family:var(--tw);font-style:italic;font-weight:700;font-size:10px;letter-spacing:.02em}
+  .paper .row.bot{margin-top:22px}
+  .paper h3{font-family:var(--tw);font-weight:700;font-size:16px;margin:30px 0 10px;letter-spacing:.02em}
+  .paper .tw-desc{font-size:12.5px;line-height:1.75;margin-bottom:18px;color:#3a3734}
+  .tw-q{display:flex;align-items:baseline;gap:10px;text-align:left;margin:10px auto 0;max-width:270px}
+  .tw-q>span{flex:0 0 44px;font-weight:700;font-size:12.5px}
+  .tw .seg{display:flex;flex-wrap:wrap;gap:2px 12px}
+  .tw-q input.cnt{flex:0 0 46px;text-align:center;-moz-appearance:textfield}
+  .tw-q input.cnt::-webkit-inner-spin-button,.tw-q input.cnt::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+  .tw-q .unit{font-style:normal;font-size:12.5px;color:#3a3734}
+  .tw .seg button,.tw .seg button.on{border:0;background:none;padding:2px 0;font-family:var(--tw);font-size:13px;color:#2a2826}
+  .tw .seg button:before{content:'[ ] ';white-space:pre}
+  .tw .seg button.on:before{content:'[✓] ';font-weight:700}
+  .tw .seg button.on{font-weight:700}
+  .tw-q input{flex:1;min-width:0;border:0;border-bottom:1px dashed #6b6560;border-radius:0;background:none;font-family:var(--tw);font-size:14px;padding:2px;color:#2a2826;-webkit-appearance:none}
+  .paper textarea{display:block;width:100%;height:120px;margin:4px 0 2px;border:1px dashed #8a847c;background:rgba(255,255,255,.35);font-family:var(--tw);font-size:13.5px;line-height:1.7;padding:10px 12px;color:#2a2826;resize:none}
+  .paper textarea::placeholder{font-family:var(--ko);font-weight:300;font-size:14px;color:#9c968e}
+  .tw-send{display:inline-block;margin-top:20px;background:none;border:0;font-family:var(--tw);font-weight:700;font-size:13px;letter-spacing:.04em;color:#2a2826;padding:4px 6px}
+  .tw-send:active{background:#2a2826;color:#efede8}
+  .tw .notes-nav,.tw .notes-nav button{color:rgba(255,255,255,.85)}
+  /* 방명록 메시지 카드 */
+  .note{flex:0 0 calc(50% - 6px);scroll-snap-align:start;aspect-ratio:1/1.2;display:flex;flex-direction:column;text-align:left;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3  0 0 0 0 .28  0 0 0 0 .25  0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),#efede8;color:#2a2826;font-family:var(--tw);padding:11px 11px 10px;box-shadow:0 8px 18px rgba(40,0,0,.32),0 1px 3px rgba(0,0,0,.12);transform:rotate(var(--r,0deg))}
+  .note .row{display:flex;justify-content:space-between;gap:4px;font-style:italic;font-weight:700;font-size:8.5px}
+  .note p{flex:1;min-height:0;display:flex;flex-direction:column;text-align:center;font-size:11.5px;line-height:1.6;white-space:pre-wrap;overflow:auto;margin:8px 0}
+  .note p span{margin:auto 0}
+  .note .row i{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .note.empty{align-items:center;justify-content:center;text-align:center;font-size:11.5px;line-height:1.6}
   .notes-nav{display:flex;align-items:center;justify-content:center;gap:18px;font-family:var(--sans);font-size:11px;letter-spacing:.2em;color:var(--sub)}
   .notes-nav button{width:32px;height:32px;color:var(--sub);font-size:20px;line-height:1}
   .notes-nav[hidden]{display:none}
@@ -287,32 +277,30 @@ fitName();document.fonts.ready.then(fitName);addEventListener('resize',fitName);
     <div class="gcount" id="gCount"></div>
   </section>
 
-  <!-- 참석 여부 -->
-  <section class="fade">
-    <div class="eyebrow">R.S.V.P.</div>
-    <h2>참석 여부 전달</h2>
-    <p class="desc">원활한 예식 준비를 위해<br>참석 여부를 미리 알려주시면 감사하겠습니다.</p>
-    <form class="form" id="rsvpForm">
-      <div class="seg" data-name="side"><button type="button" data-v="신랑측" class="on">신랑측</button><button type="button" data-v="신부측">신부측</button></div>
-      <div class="seg" data-name="attend"><button type="button" data-v="참석" class="on">참석할게요</button><button type="button" data-v="불참">못 가요</button></div>
-      <input name="name" placeholder="성함" required maxlength="20">
-      <select name="count"><option value="1">본인 포함 1명</option><option value="2">2명</option><option value="3">3명</option><option value="4">4명</option><option value="5">5명 이상</option></select>
-      <div class="seg" data-name="meal"><button type="button" data-v="식사함" class="on">식사 예정</button><button type="button" data-v="식사안함">식사 안 함</button></div>
-      <button class="submit">참석 여부 보내기</button>
+  <!-- 참석 여부 (타자기 종이 카드) -->
+  <section class="fade red tw">
+    <form class="paper" id="rsvpForm">
+      <div class="row"><i>R.S.V.P.</i><i>JEONGHWAN &amp; YOUNGAE</i><i>2027.04.10</i></div>
+      <h3>참석 여부 전달</h3>
+      <p class="tw-desc">원활한 예식 준비를 위해<br>참석 여부를 미리 알려주시면<br>감사하겠습니다.</p>
+      <div class="tw-q"><span>구분</span><div class="seg" data-name="side"><button type="button" data-v="신랑측" class="on">신랑측</button><button type="button" data-v="신부측">신부측</button></div></div>
+      <div class="tw-q"><span>참석</span><div class="seg" data-name="attend"><button type="button" data-v="참석" class="on">참석할게요</button><button type="button" data-v="불참">못 가요</button></div></div>
+      <div class="tw-q"><span>성함</span><input name="name" required maxlength="20" autocomplete="off"></div>
+      <div class="tw-q"><span>인원</span><input class="cnt" name="count" type="number" inputmode="numeric" min="1" max="30" value="1" required><em class="unit">명 (본인 포함)</em></div>
+      <div class="tw-q"><span>식사</span><div class="seg" data-name="meal"><button type="button" data-v="식사함" class="on">식사 예정</button><button type="button" data-v="식사안함">식사 안 함</button></div></div>
+      <button class="tw-send">[ 참석 여부 보내기 ]</button>
+      <div class="row bot"><i>Location: GL컨벤션 가든홀</i><i>17:30</i></div>
     </form>
   </section>
 
-  <!-- 방명록 -->
-  <section class="tint fade gb">
-    <div class="eyebrow">Guestbook</div>
-    <h2>축하 한마디</h2>
-    <form class="form gbf" id="gbForm">
-      <div class="holes"></div>
-      <div class="print">SEND US YOUR LOVE</div>
-      <div class="stamp" id="gbDate"></div>
+  <!-- 방명록 (타자기 종이 카드) -->
+  <section class="fade red tw">
+    <form class="paper" id="gbForm">
+      <div class="row"><i>GUESTBOOK</i><i>JEONGHWAN &amp; YOUNGAE</i><i id="gbDate"></i></div>
+      <h3>Send us your love</h3>
       <textarea name="msg" placeholder="두 사람에게 축하의 말을 남겨주세요" required maxlength="300"></textarea>
-      <label class="from"><small>FROM</small><input name="name" placeholder="이름" required maxlength="20"></label>
-      <button class="submit">SEND</button>
+      <div class="tw-q"><span>From.</span><input name="name" required maxlength="20" autocomplete="off"></div>
+      <button class="tw-send">[ SEND ]</button>
     </form>
     <div class="notes" id="notes"></div>
     <div class="notes-nav" id="notesNav" hidden><button id="nPrev" aria-label="이전 메시지">‹</button><span id="nCount"></span><button id="nNext" aria-label="다음 메시지">›</button></div>
@@ -616,8 +604,7 @@ function renderNotes(list){
   const C=['#fff3b0','#ffd9d4','#e3efd6','#fde3c2','#dfe8f5'], R=[-2.2,1.6,-1.2,2.4,-0.8];
   const box=$('#notes');
   if(!list.length){box.innerHTML='<div class="note empty">첫 번째 축하 메시지를<br>남겨주세요 ♥</div>';$('#notesNav').hidden=true;return}
-  const V=[{mc:'#ece5d6',pc:'#b3282c',t:'WEDDING WISHES',h:0},{mc:'#d9d2c4',pc:'#3a3631',t:'WITH LOVE · J&amp;Y',h:0},{mc:'#efe9dc',pc:'#a8862f',t:'CONGRATULATIONS',h:1}];
-  box.innerHTML=list.map((n,i)=>{const v=V[i%V.length];return `<div class="note" style="--mc:${v.mc};--pc:${v.pc};--r:${R[i%R.length]*.5}deg">${v.h?'<div class="holes"></div>':''}<div class="print">${v.t}</div><span class="num">${list.length-i}</span><div class="stamp">${esc(n.date||'2027.04.10')}</div><div class="win"><p>${esc(n.msg)}</p></div><div class="from"><small>FROM</small>${esc(n.name)}</div></div>`}).join('');
+  box.innerHTML=list.map((n,i)=>`<div class="note" style="--r:${R[i%R.length]*.35}deg"><div class="row"><i>To. 정환 &amp; 영애</i><i>No.${list.length-i}</i></div><p><span>${esc(n.msg)}</span></p><div class="row"><i>From. ${esc(n.name)}</i><i>${esc(n.date||'')}</i></div></div>`).join('');
   box.scrollLeft=0; $('#notesNav').hidden=list.length<2; noteCount();
 }
 function noteIdx(){const box=$('#notes'),w=box.firstElementChild?box.firstElementChild.offsetWidth+12:1;return Math.round(box.scrollLeft/w)}
