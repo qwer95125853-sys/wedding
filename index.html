@@ -15,17 +15,18 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@400;500;600&family=Gowun+Batang:wght@400;700&family=Pinyon+Script&family=Montserrat:wght@500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --page:#f2f2f0; --ivory:#e9e9e6; --sage:#cdd5a6; --sage-d:#8f9a63; --sage-deep:#7b8656; --ink:#232322; --sub:#76766f; --line:rgba(43,42,37,.16);
+    --page:#ebebe9; --ivory:#ebebe9; --card:#f4f4f2; --sage:#1c1c1a; --sage-d:#8c8a84; --ink:#232322; --sub:#76766f; --line:rgba(43,42,37,.16);
     --serif:'Cormorant Garamond',serif; --sans:'Jost',sans-serif; --ko:'Gowun Batang',serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{-webkit-text-size-adjust:100%}
   html,body{color-scheme:only light}
-  body{background:#e4e4e1;color:var(--ink);font-family:var(--ko);font-size:15px;line-height:1.9;word-break:keep-all}
+  body{background:#dcdcd9;color:var(--ink);font-family:var(--ko);font-size:15px;line-height:1.9;word-break:keep-all}
   .wrap{max-width:440px;margin:0 auto;overflow:hidden;position:relative;background:var(--page)}
   section{padding:76px 28px;text-align:center;position:relative}
   section.tint{background-color:var(--ivory)}
-  .eyebrow{font-family:var(--sans);font-weight:600;font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--ink)}
+  section.fade::before{content:'';position:absolute;top:0;left:50%;width:40px;height:1px;background:var(--line);transform:translateX(-50%)}
+  .eyebrow{font-family:'Montserrat',var(--sans);font-weight:500;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink)}
   h2{font-weight:400;font-size:17px;margin:10px 0 34px;color:var(--ink)}
   .desc{font-size:13px;color:var(--sub);margin:-18px 0 28px;line-height:1.8}
   button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -67,19 +68,19 @@ fitName();document.fonts.ready.then(fitName);addEventListener('resize',fitName);
   .cal table{width:100%;table-layout:fixed;border-collapse:collapse;font-family:var(--serif);font-size:17px}
   .cal th{font-weight:500;font-size:11px;color:var(--sub);padding-bottom:8px;font-family:var(--sans);letter-spacing:.1em}
   .cal td{height:38px}
-  .cal .sun{color:#a1603f}
-  .cal .day{display:inline-flex;width:32px;height:32px;align-items:center;justify-content:center;border-radius:50%;background:var(--sage);color:var(--ink);font-weight:500}
+  .cal .sun{color:#9a9890}
+  .cal .day{display:inline-flex;width:32px;height:32px;align-items:center;justify-content:center;border-radius:50%;background:var(--ink);color:#fff;font-weight:500}
   .dday{margin-top:30px;display:flex;justify-content:center;gap:10px}
   .dday div{min-width:58px}
   .dday b{display:block;font-family:var(--serif);font-size:30px;font-weight:400;line-height:1.2}
   .dday small{font-size:9px;color:var(--sub);font-family:var(--sans);letter-spacing:.24em}
   .dday-msg{margin-top:18px;font-size:14px;color:var(--sub)}
-  .dday-msg em{font-style:normal;color:var(--ink);font-weight:700;box-shadow:inset 0 -7px 0 var(--sage)}
+  .dday-msg em{font-style:normal;color:var(--ink);font-weight:700;box-shadow:inset 0 -1px 0 var(--ink)}
   .datebig{font-family:var(--serif);font-style:italic;font-size:22px;margin:10px 0 2px}
 
   /* 갤러리 */
   .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
-  .grid button{aspect-ratio:1;background:#dcdcd8 center/cover no-repeat;display:flex;align-items:center;justify-content:center;color:var(--sub);font-family:var(--sans);font-size:10px;letter-spacing:.2em}
+  .grid button{aspect-ratio:1;background:#dfdfdc center/cover no-repeat;display:flex;align-items:center;justify-content:center;color:var(--sub);font-family:var(--sans);font-size:10px;letter-spacing:.2em}
   .lightbox{position:fixed;inset:0;background:rgba(24,24,20,.94);display:none;align-items:center;justify-content:center;z-index:50}
   .lightbox.on{display:flex}
   .lightbox img{max-width:100%;max-height:86vh}
@@ -95,7 +96,7 @@ fitName();document.fonts.ready.then(fitName);addEventListener('resize',fitName);
   .map .root_daum_roughmap,.map .root_daum_roughmap .wrap_map{border:0!important;width:100%!important}
   .map .root_daum_roughmap .wrap_controllers,.map .root_daum_roughmap .cont{display:none!important}
   .maplinks{display:grid;grid-template-columns:repeat(3,1fr);margin:10px -6px 0;gap:6px}
-  .maplinks a{padding:8px 0;font-size:13px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--page)}
+  .maplinks a{padding:8px 0;font-size:13px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--card)}
   .info{text-align:left;margin:34px 0 24px}
   .info h3{font-family:var(--ko);font-weight:700;font-size:14px;margin:0 0 6px;padding-bottom:6px;border-bottom:1px solid var(--line)}
   .info div{margin-bottom:24px;font-size:14px}
@@ -105,7 +106,7 @@ fitName();document.fonts.ready.then(fitName);addEventListener('resize',fitName);
   .info .tag{display:inline-block;font-size:12px;color:var(--sub);font-weight:400;margin-left:4px}
 
   /* 계좌 */
-  .acc{border:1px solid var(--line);margin-bottom:10px;text-align:left;background:var(--page)}
+  .acc{border:1px solid var(--line);margin-bottom:10px;text-align:left;background:var(--card)}
   .acc>button{width:100%;padding:13px 18px;display:flex;justify-content:space-between;font-size:14px}
   .acc>button:after{content:'+';font-family:var(--sans);font-size:16px;line-height:1.4}
   .acc.open>button:after{content:'−'}
@@ -119,12 +120,12 @@ fitName();document.fonts.ready.then(fitName);addEventListener('resize',fitName);
 
   /* 참석 여부 · 방명록 */
   .form{text-align:left;display:grid;gap:8px}
-  .form input,.form textarea,.form select{width:100%;font:inherit;font-size:14px;padding:10px 14px;border:1px solid var(--line);border-radius:0;background:var(--page);color:var(--ink);-webkit-appearance:none;appearance:none}
+  .form input,.form textarea,.form select{width:100%;font:inherit;font-size:14px;padding:10px 14px;border:1px solid var(--line);border-radius:0;background:var(--card);color:var(--ink);-webkit-appearance:none;appearance:none}
   .form input::placeholder,.form textarea::placeholder{color:#a5a5a1}
   .form textarea{height:96px;resize:none}
   .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-  .seg button{border:1px solid var(--line);padding:9px;font-size:14px;background:var(--page)}
-  .seg button.on{background:var(--sage);border-color:var(--sage)}
+  .seg button{border:1px solid var(--line);padding:9px;font-size:14px;background:var(--card)}
+  .seg button.on{background:var(--ink);border-color:var(--ink);color:#fff}
   .form .submit{padding:11px;background:var(--ink);color:var(--page);font-size:14px;letter-spacing:.06em;margin-top:4px}
   .notes{margin-top:26px;text-align:left;display:grid;gap:6px}
   .note{border-bottom:1px solid var(--line);padding:10px 2px}
@@ -133,12 +134,12 @@ fitName();document.fonts.ready.then(fitName);addEventListener('resize',fitName);
   .note p{font-size:14px;white-space:pre-wrap}
 
   /* 마무리 */
-  footer{padding:70px 28px 80px;text-align:center;background-color:var(--sage)}
+  footer{padding:70px 28px 80px;text-align:center;background-color:var(--page);border-top:1px solid var(--line)}
   footer .share{display:flex;gap:8px;justify-content:center}
   footer .btn{background:transparent}
-  footer .bye{margin-top:44px;font-family:var(--serif);font-size:30px;line-height:1.05;text-transform:uppercase}
-  footer .bye i{display:block;font-style:normal;font-size:14px;margin:4px 0 2px}
-  footer small{display:block;margin-top:14px;font-family:var(--serif);font-style:italic;font-size:15px;color:#4c4c3e}
+  footer .bye{margin-top:44px;font-family:'Pinyon Script',cursive;font-size:32px;line-height:1.3}
+  footer .bye i{font-family:var(--sans);font-style:normal;font-size:.5em;color:var(--sub);margin:0 .45em;vertical-align:.15em}
+  footer small{display:block;margin-top:14px;font-family:var(--serif);font-style:italic;font-size:15px;color:var(--sub)}
 
   .music{position:fixed;top:14px;right:max(14px,calc(50% - 206px));z-index:40;width:36px;height:36px;border-radius:50%;background:rgba(251,250,245,.9);color:var(--ink);border:1px solid var(--line);display:none;align-items:center;justify-content:center;font-size:13px}
   .music.ready{display:flex}
@@ -302,7 +303,7 @@ fitName();document.fonts.ready.then(fitName);addEventListener('resize',fitName);
       <button class="btn" id="shareBtn">공유하기</button>
       <button class="btn" data-copy-url>링크 복사</button>
     </div>
-    <div class="bye">Junghwan<i>·</i>Youngae</div>
+    <div class="bye">junghwan<i>&amp;</i>youngae</div>
     <small>thank you &amp; see you there</small>
   </footer>
 </div>
