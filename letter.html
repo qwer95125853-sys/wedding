@@ -12,7 +12,7 @@
 <meta property="og:image" content="images/cover.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Comforter+Brush&family=Reenie+Beanie&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Comforter+Brush&family=Reenie+Beanie&family=Nanum+Pen+Script&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/static/woff2/SUIT.css">
 <style>
   :root{
@@ -51,6 +51,8 @@
   .scrawl span+span{padding-left:.3em}
   .dear{font-family:'Reenie Beanie',cursive;color:#fff;font-size:clamp(30px,9vw,38px);line-height:1;position:absolute;z-index:3;right:72%;top:2%;transform:rotate(-24deg);transform-origin:right bottom;white-space:nowrap;pointer-events:none;animation:write 1s ease 2s both}
   .dear[hidden]{display:none}
+  .dear.two{line-height:1.05}
+  .dear.two #dearName{display:block;padding-left:.8em}
   .cover .meta{margin-top:15svh;text-align:center;font-family:var(--sans);font-size:12px;letter-spacing:.06em;line-height:1.9;color:#2a0f0d}
   .scroll-hint{align-self:center;margin-top:auto;padding-top:34px;font-family:var(--sans);font-size:9px;letter-spacing:.34em;color:#2a0f0d}
   .scroll-hint:after{content:'';display:block;width:1px;height:26px;background:currentColor;margin:8px auto 0;opacity:.6;animation:hint 2.2s ease-in-out infinite}
@@ -147,13 +149,19 @@ fitName();document.fonts.ready.then(fitName);addEventListener('resize',fitName);
   /* 방명록: 포스트잇을 옆으로 한 장씩 넘겨보기 */
   .notes{margin:30px -28px 0;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px 18% 24px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .notes::-webkit-scrollbar{display:none}
-  .note{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:1;background:var(--pc,#fff3b0);box-shadow:0 8px 16px rgba(60,40,20,.13),0 1px 2px rgba(0,0,0,.06);padding:26px 18px 16px;text-align:left;position:relative;transform:rotate(var(--r,0deg));display:flex;flex-direction:column}
-  .note:before{content:'';position:absolute;top:-10px;left:50%;width:58px;height:20px;background:rgba(255,255,255,.6);transform:translateX(-50%) rotate(-4deg);box-shadow:0 1px 2px rgba(0,0,0,.08)}
-  .note p{flex:1;font-size:14px;line-height:1.75;white-space:pre-wrap;overflow:auto;color:#2b2a25}
-  .note .who{margin-top:10px;text-align:right;font-size:13px;color:#2b2a25}
-  .note .who b{font-weight:600}
-  .note .who small{display:block;font-size:10px;letter-spacing:.06em;color:rgba(43,42,37,.55);margin-top:2px}
-  .note.empty{--pc:#f1efe9;align-items:center;justify-content:center;text-align:center;color:var(--sub);font-size:13px}
+  .gb{background-color:#ebe8e3!important}
+  .note{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:3/4.3;background:#fffefb;box-shadow:0 6px 16px rgba(60,40,20,.12),0 1px 2px rgba(0,0,0,.06);padding:22px 16px 14px;text-align:left;position:relative;display:flex;flex-direction:column;transform:rotate(var(--r,0deg))}
+  .note:before{content:'';position:absolute;top:-11px;left:50%;width:84px;height:24px;background:#d9542f;opacity:.92;transform:translateX(-50%) rotate(-2deg);clip-path:polygon(2% 0,98% 4%,100% 50%,97% 100%,3% 96%,0 50%)}
+  .note .top{display:flex;align-items:flex-end;gap:6px;border-bottom:1px solid rgba(179,40,44,.35);padding-bottom:3px}
+  .note .top small{font-size:9px;letter-spacing:.08em;color:#b3282c;opacity:.8}
+  .note .top b{font-family:'Nanum Pen Script',cursive;font-weight:400;font-size:22px;line-height:1;color:#2a2622;flex:1}
+  .note .top i{font-style:normal;font-size:10px;font-weight:600;letter-spacing:.02em;color:#b3282c}
+  .note .lbl{font-size:8.5px;color:rgba(179,40,44,.7);margin:5px 0 2px;letter-spacing:.04em}
+  .note p{flex:1;font-family:'Nanum Pen Script',cursive;font-size:21px;line-height:27px;color:#2a2622;white-space:pre-wrap;overflow:auto;background:repeating-linear-gradient(to bottom,transparent 0 26px,rgba(179,40,44,.22) 26px 27px);padding-top:1px}
+  .note .foot{display:flex;align-items:flex-end;justify-content:space-between;margin-top:8px}
+  .note .foot em{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:24px;letter-spacing:-.01em;color:#b3282c;line-height:1}
+  .note .foot small{font-size:9.5px;color:#9a948a;letter-spacing:.04em}
+  .note.empty{align-items:center;justify-content:center;text-align:center;color:var(--sub);font-size:13px}
   .notes-nav{display:flex;align-items:center;justify-content:center;gap:18px;font-family:var(--sans);font-size:11px;letter-spacing:.2em;color:var(--sub)}
   .notes-nav button{width:32px;height:32px;color:var(--sub);font-size:20px;line-height:1}
   .notes-nav[hidden]{display:none}
@@ -267,7 +275,7 @@ fitName();document.fonts.ready.then(fitName);addEventListener('resize',fitName);
   </section>
 
   <!-- 방명록 -->
-  <section class="tint fade">
+  <section class="tint fade gb">
     <div class="eyebrow">Guestbook</div>
     <h2>축하 한마디</h2>
     <form class="form" id="gbForm">
@@ -577,7 +585,7 @@ function renderNotes(list){
   const C=['#fff3b0','#ffd9d4','#e3efd6','#fde3c2','#dfe8f5'], R=[-2.2,1.6,-1.2,2.4,-0.8];
   const box=$('#notes');
   if(!list.length){box.innerHTML='<div class="note empty">첫 번째 축하 메시지를<br>남겨주세요 ♥</div>';$('#notesNav').hidden=true;return}
-  box.innerHTML=list.map((n,i)=>`<div class="note" style="--pc:${C[i%C.length]};--r:${R[i%R.length]}deg"><p>${esc(n.msg)}</p><div class="who">from. <b>${esc(n.name)}</b>${n.date?`<small>${esc(n.date)}</small>`:''}</div></div>`).join('');
+  box.innerHTML=list.map((n,i)=>`<div class="note" style="--r:${R[i%R.length]*.4}deg"><div class="top"><small>Name</small><b>${esc(n.name)}</b><i>J&amp;Y</i></div><div class="lbl">to. 정환 &amp; 영애</div><p>${esc(n.msg)}</p><div class="foot"><em>Wedding Wishes</em><small>${esc(n.date||'')}</small></div></div>`).join('');
   box.scrollLeft=0; $('#notesNav').hidden=list.length<2; noteCount();
 }
 function noteIdx(){const box=$('#notes'),w=box.firstElementChild?box.firstElementChild.offsetWidth+16:1;return Math.round(box.scrollLeft/w)}
@@ -606,7 +614,7 @@ $('#shareBtn').onclick=async()=>{
 (function(){
   const to=(new URLSearchParams(location.search).get('to')||'').trim().slice(0,30);
   if(to){$('#dearName').textContent=to;$('#dear').hidden=false;
-    const fit=()=>{const d=$('#dear');d.style.fontSize='';let f=parseFloat(getComputedStyle(d).fontSize);while(d.getBoundingClientRect().left<8&&f>16){f-=1;d.style.fontSize=f+'px'}};
+    const fit=()=>{const d=$('#dear');d.style.fontSize='';d.classList.remove('two');if(d.getBoundingClientRect().left<8||to.length>12)d.classList.add('two');let f=parseFloat(getComputedStyle(d).fontSize);while(d.getBoundingClientRect().left<8&&f>16){f-=1;d.style.fontSize=f+'px'}};
     fit();document.fonts.ready.then(fit);addEventListener('resize',fit)}
 })();
 
