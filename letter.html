@@ -12,22 +12,22 @@
 <meta property="og:image" content="images/cover.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@400;500;600&family=Gowun+Batang:wght@400;700&family=Pinyon+Script&family=Comforter+Brush&family=Reenie+Beanie&family=Montserrat:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Comforter+Brush&family=Reenie+Beanie&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/static/woff2/SUIT.css">
 <style>
   :root{
     --page:#f7f6f3; --ivory:#f7f6f3; --card:#fdfdfb; --red:#b3282c; --blue:#ad2a2c; --sage:#ad2a2c; --sage-d:#ad2a2c; --ink:#232322; --sub:#76766f; --line:rgba(43,42,37,.18);
-    --serif:'Cormorant Garamond',serif; --sans:'Jost',sans-serif; --ko:'Pretendard',-apple-system,BlinkMacSystemFont,sans-serif;
+    --serif:'SUIT',-apple-system,sans-serif; --sans:'SUIT',-apple-system,sans-serif; --ko:'SUIT',-apple-system,BlinkMacSystemFont,sans-serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{-webkit-text-size-adjust:100%}
   html,body{color-scheme:only light}
-  body{background:#ecebe7;color:var(--ink);font-family:var(--ko);font-size:15px;line-height:1.9;word-break:keep-all}
+  body{background:#ecebe7;color:var(--ink);font-family:var(--ko);font-weight:300;font-size:15px;line-height:1.9;letter-spacing:.01em;word-break:keep-all}
   .wrap{max-width:440px;margin:0 auto;overflow:hidden;position:relative;background:var(--page)}
   section{padding:76px 28px;text-align:center;position:relative}
   section.tint{background-color:var(--ivory)}
   section.fade::before{content:'';position:absolute;top:0;left:50%;width:40px;height:1px;background:var(--line);transform:translateX(-50%)}
-  .eyebrow{font-family:'Montserrat',var(--sans);font-weight:500;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink)}
+  .eyebrow{font-family:var(--sans);font-weight:500;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink)}
   h2{font-weight:400;font-size:17px;margin:10px 0 34px;color:var(--ink)}
   .desc{font-size:13px;color:var(--sub);margin:-18px 0 28px;line-height:1.8}
   button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -58,7 +58,7 @@
   .parents{margin:40px auto 0;display:grid;gap:8px;font-size:15px;max-width:290px}
   .parents div{display:flex;justify-content:center;align-items:baseline;gap:6px}
   .parents .who{color:var(--sub);font-size:12px}
-  .parents b{font-weight:700;font-size:16px;margin-left:4px}
+  .parents b{font-weight:600;font-size:16px;margin-left:4px}
 
   /* 이름이 한 줄에 맞도록 글자 크기 자동 조절 */
 function fitName(){const h=document.querySelector('.cover h1');if(!h)return;h.style.fontSize='';let f=parseFloat(getComputedStyle(h).fontSize);
@@ -67,21 +67,21 @@ fitName();document.fonts.ready.then(fitName);addEventListener('resize',fitName);
 
 /* 달력 */
   .cal{max-width:300px;margin:0 auto;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0}
-  .cal table{width:100%;table-layout:fixed;border-collapse:collapse;font-family:var(--serif);font-size:17px}
+  .cal table{width:100%;table-layout:fixed;border-collapse:collapse;font-family:var(--serif);font-weight:300;font-size:15px}
   .cal th{font-weight:500;font-size:11px;color:var(--sub);padding-bottom:8px;font-family:var(--sans);letter-spacing:.1em}
   .cal td{height:38px}
   .cal .sun{color:#9a9890}
   .cal .day{display:inline-flex;width:32px;height:32px;align-items:center;justify-content:center;border-radius:50%;background:var(--blue);color:#fff;font-weight:500}
   .dday{margin-top:30px;display:flex;justify-content:center;gap:10px}
   .dday div{min-width:58px}
-  .dday b{display:block;font-family:var(--serif);font-size:30px;font-weight:400;line-height:1.2}
+  .dday b{display:block;font-family:var(--serif);font-size:26px;font-weight:300;line-height:1.2}
   .dday small{font-size:9px;color:var(--sub);font-family:var(--sans);letter-spacing:.24em}
   .dday-msg{margin-top:18px;font-size:14px;color:var(--sub)}
   .dday-msg em{font-style:normal;color:var(--ink);font-weight:700;box-shadow:inset 0 -1px 0 var(--blue);color:var(--blue)}
-  .datebig{font-family:var(--serif);font-style:italic;font-size:22px;margin:10px 0 2px}
+  .datebig{font-family:var(--serif);font-weight:300;font-size:18px;letter-spacing:.06em;margin:10px 0 2px}
 
   /* 갤러리 */
-  .gal-title{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(17px,5.3vw,22px);letter-spacing:-.01em;line-height:1.2;margin-bottom:30px;color:var(--ink)}
+  .gal-title{font-family:var(--serif);font-weight:400;font-size:clamp(15px,4.6vw,19px);letter-spacing:.1em;line-height:1.2;margin-bottom:30px;color:var(--ink)}
   .gallery{position:relative;margin:0 -28px;padding:0 32%}
   .gview{overflow:hidden;touch-action:pan-y}
   .gtrack{display:flex;transition:transform .5s cubic-bezier(.3,.7,.3,1)}
@@ -150,7 +150,7 @@ fitName();document.fonts.ready.then(fitName);addEventListener('resize',fitName);
   footer .btn{background:transparent}
   footer .bye{margin-top:44px;font-family:'Reenie Beanie',cursive;font-size:40px;line-height:1.3;color:#140c0b;transform:rotate(-6deg)}
   footer .bye i{font-style:normal;font-size:1em;color:#140c0b;margin:0 .45em;vertical-align:.15em}
-  footer small{display:block;margin-top:18px;font-family:var(--serif);font-style:italic;font-size:15px;color:#2a0f0d}
+  footer small{display:block;margin-top:18px;font-family:var(--serif);font-size:13px;letter-spacing:.06em;color:#2a0f0d}
 
   .music{position:fixed;top:14px;right:max(14px,calc(50% - 206px));z-index:40;width:36px;height:36px;border-radius:50%;background:rgba(251,250,245,.9);color:var(--ink);border:1px solid var(--line);display:none;align-items:center;justify-content:center;font-size:13px}
   .music.ready{display:flex}
