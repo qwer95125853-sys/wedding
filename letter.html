@@ -39,16 +39,16 @@
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
     repeating-linear-gradient(0deg,rgba(255,255,255,.25) 0 1px,transparent 1px 3px),
     repeating-linear-gradient(90deg,rgba(80,70,40,.03) 0 1px,transparent 1px 3px)}
-  .cover{min-height:100svh;padding:13svh 0 34px;display:flex;flex-direction:column;background-color:var(--page);overflow:hidden}
-  .poem{position:relative;font-family:'Comforter Brush',cursive;color:var(--blue);font-size:clamp(42px,13.5vw,60px);line-height:1.75;text-align:left}
-  .poem div{white-space:nowrap;position:relative;z-index:1}
-  .poem div:nth-child(1){padding-left:13%}
-  .poem div:nth-child(2){padding-left:30%}
-  .poem div:nth-child(3){padding-left:5%}
-  .poem div:nth-child(4){padding-left:34%}
-  .strip{position:absolute;z-index:2;left:50%;top:50%;width:min(19vw,84px);padding:4px 4px 6px;background:#161616;transform:translate(-50%,-50%) rotate(-8deg);box-shadow:0 6px 16px rgba(0,0,0,.28);display:grid;gap:4px}
+  .cover{min-height:100svh;padding:11svh 0 34px;display:flex;flex-direction:column;background-color:var(--page);overflow:hidden}
+  .poem{position:relative;font-family:'Comforter Brush',cursive;color:var(--blue);font-size:clamp(54px,17.5vw,78px);line-height:1.4;text-align:left}
+  .poem .ln{white-space:nowrap;position:relative;z-index:1}
+  .poem .ln:nth-child(1){padding-left:13%}
+  .poem .ln:nth-child(2){padding-left:30%}
+  .poem .ln:nth-child(3){padding-left:5%}
+  .poem .ln:nth-child(4){padding-left:34%}
+  .strip{position:absolute;z-index:2;left:50%;top:50%;width:min(20vw,88px);padding:4px 4px 6px;background:#161616;transform:translate(-50%,-50%) rotate(-8deg);box-shadow:0 6px 16px rgba(0,0,0,.28);display:grid;gap:4px}
   .strip i{display:block;aspect-ratio:4/4.4;background:#4a4a48 center/cover no-repeat;filter:grayscale(1) contrast(1.05)}
-  .cover .cap{margin-top:46px;text-align:center;font-family:var(--serif);font-size:15px;color:var(--blue)}
+  .cover .cap{margin-top:34px;text-align:center;font-family:var(--serif);font-size:15px;color:var(--blue)}
   .cover .meta{margin-top:6px;text-align:center;font-family:var(--sans);font-size:12px;line-height:1.9;color:var(--sub)}
   .scroll-hint{align-self:center;margin-top:auto;padding-top:34px;font-family:var(--sans);font-size:9px;letter-spacing:.34em;color:var(--sub)}
   .scroll-hint:after{content:'';display:block;width:1px;height:26px;background:currentColor;margin:8px auto 0;opacity:.6;animation:hint 2.2s ease-in-out infinite}
@@ -156,8 +156,8 @@ fitName();document.fonts.ready.then(fitName);addEventListener('resize',fitName);
   @keyframes fadein{from{opacity:0}to{opacity:1}}
   @keyframes hint{0%,100%{transform:scaleY(.3);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}}
   @keyframes drop{from{opacity:0;transform:translate(-50%,-56%) rotate(-2deg)}to{opacity:1;transform:translate(-50%,-50%) rotate(-8deg)}}
-  .poem div{animation:fadein 1.4s ease both}
-  .poem div:nth-child(1){animation-delay:.2s}.poem div:nth-child(2){animation-delay:.6s}.poem div:nth-child(3){animation-delay:1s}.poem div:nth-child(4){animation-delay:1.4s}
+  .poem .ln{animation:fadein 1.4s ease both}
+  .poem .ln:nth-child(1){animation-delay:.2s}.poem .ln:nth-child(2){animation-delay:.6s}.poem .ln:nth-child(3){animation-delay:1s}.poem .ln:nth-child(4){animation-delay:1.4s}
   .strip{animation:drop 1.2s cubic-bezier(.2,.7,.3,1) 1.9s both}
   .cover .cap,.cover .meta{animation:fadein 1s ease 2.6s both}
   .scroll-hint{animation:fadein 1s ease 3s both}
@@ -173,10 +173,10 @@ fitName();document.fonts.ready.then(fitName);addEventListener('resize',fitName);
   <!-- 표지 -->
   <section class="cover">
     <div class="poem">
-      <div>we're getting</div>
-      <div>married,</div>
-      <div>come celebrate</div>
-      <div>with us.</div>
+      <div class="ln">we're getting</div>
+      <div class="ln">married,</div>
+      <div class="ln">come celebrate</div>
+      <div class="ln">with us.</div>
       <div class="strip"><i id="coverPhoto"></i><i id="strip2"></i><i id="strip3"></i></div>
     </div>
     <div class="cap">Junghwan &amp; Youngae</div>
