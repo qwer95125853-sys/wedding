@@ -164,12 +164,18 @@ fitName();document.fonts.ready.then(fitName);addEventListener('resize',fitName);
   @keyframes fadein{from{opacity:0}to{opacity:1}}
   @keyframes hint{0%,100%{transform:scaleY(.3);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}}
   @keyframes write{from{opacity:0;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
-  .strip i{animation:fadein 1.2s ease both}
-  .strip i:nth-child(1){animation-delay:.3s}.strip i:nth-child(2){animation-delay:.8s}.strip i:nth-child(3){animation-delay:1.3s}
-  .scrawl span{animation:write 1.1s ease both}
-  .scrawl span:nth-child(1){animation-delay:2s}.scrawl span:nth-child(2){animation-delay:2.8s}
-  .cover .meta{animation:fadein 1s ease 3.4s both}
-  .scroll-hint{animation:fadein 1s ease 3.8s both}
+  /* 찰칵! 플래시 → 사진이 다다닥 인화되어 나옴 */
+  .flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:5;animation:flash .9s ease-out .6s both}
+  @keyframes flash{0%{opacity:0}6%{opacity:1}100%{opacity:0}}
+  @keyframes print{0%{clip-path:inset(0 0 100% 0);transform:translateY(-24px)}100%{clip-path:inset(0 0 -20px 0);transform:none}}
+  @keyframes develop{0%{opacity:0;filter:grayscale(1) brightness(2.2)}60%{opacity:1;filter:grayscale(1) brightness(1.4)}100%{opacity:1;filter:grayscale(1) contrast(1.05)}}
+  .strip{animation:print .55s cubic-bezier(.2,.8,.3,1) 1.05s both}
+  .strip i{animation:develop .45s ease-out both}
+  .strip i:nth-child(1){animation-delay:1.15s}.strip i:nth-child(2){animation-delay:1.35s}.strip i:nth-child(3){animation-delay:1.55s}
+  .scrawl span{animation:write 1s ease both}
+  .scrawl span:nth-child(1){animation-delay:2.3s}.scrawl span:nth-child(2){animation-delay:3s}
+  .cover .meta{animation:fadein 1s ease 3.5s both}
+  .scroll-hint{animation:fadein 1s ease 3.9s both}
   @media (prefers-reduced-motion:reduce){.cover *{animation:none!important}}
 </style>
 </head>
@@ -181,6 +187,7 @@ fitName();document.fonts.ready.then(fitName);addEventListener('resize',fitName);
 
   <!-- 표지 -->
   <section class="cover red">
+    <div class="flash"></div>
     <div class="booth">
       <div class="strip"><i id="coverPhoto"></i><i id="strip2"></i><i id="strip3"></i></div>
       <div class="scrawl"><span>Jeong<i class="gap"></i>hwan &amp;</span><span>young<i class="gap"></i>ae</span></div>
