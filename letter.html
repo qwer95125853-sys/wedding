@@ -12,7 +12,7 @@
 <meta property="og:image" content="images/cover.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Comforter+Brush&family=Reenie+Beanie&family=Nanum+Pen+Script&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Comforter+Brush&family=Reenie+Beanie&family=Gaegu&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/static/woff2/SUIT.css">
 <style>
   :root{
@@ -150,17 +150,16 @@ fitName();document.fonts.ready.then(fitName);addEventListener('resize',fitName);
   .notes{margin:30px -28px 0;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 7%;padding:14px 7% 22px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .notes::-webkit-scrollbar{display:none}
   .gb{background-color:#ebe8e3!important}
-  .note{flex:0 0 calc(50% - 6px);scroll-snap-align:start;aspect-ratio:3/3.7;background:#fffefb;box-shadow:0 5px 12px rgba(60,40,20,.12),0 1px 2px rgba(0,0,0,.06);padding:16px 10px 10px;text-align:left;position:relative;display:flex;flex-direction:column;transform:rotate(var(--r,0deg))}
-  .note:before{content:'';position:absolute;top:-8px;left:50%;width:54px;height:16px;background:#d6cdbf;opacity:.92;transform:translateX(-50%) rotate(-2deg);clip-path:polygon(2% 0,98% 4%,100% 50%,97% 100%,3% 96%,0 50%)}
-  .note .top{display:flex;align-items:flex-end;gap:6px;border-bottom:1px solid rgba(179,40,44,.35);padding-bottom:3px}
-  .note .top small{font-size:7.5px;letter-spacing:.08em;color:#b3282c;opacity:.8}
-  .note .top b{font-family:'Nanum Pen Script',cursive;font-weight:400;font-size:17px;line-height:1;color:#2a2622;flex:1}
-  .note .top i{font-style:normal;font-size:8px;font-weight:600;letter-spacing:.02em;color:#b3282c}
-  .note .lbl{font-size:7.5px;color:rgba(179,40,44,.7);margin:5px 0 2px;letter-spacing:.04em}
-  .note p{flex:1;font-family:'Nanum Pen Script',cursive;font-size:16px;line-height:20px;color:#2a2622;white-space:pre-wrap;overflow:auto;background:repeating-linear-gradient(to bottom,transparent 0 19px,rgba(179,40,44,.22) 19px 20px);padding-top:1px}
-  .note .foot{display:flex;align-items:flex-end;justify-content:space-between;gap:4px;margin-top:6px}
-  .note .foot em{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:16px;letter-spacing:-.01em;color:#b3282c;line-height:1;white-space:nowrap}
-  .note .foot small{font-size:7.5px;color:#9a948a;letter-spacing:.04em}
+  .note{flex:0 0 calc(50% - 6px);scroll-snap-align:start;aspect-ratio:3/4;padding:22px 13px 14px;text-align:left;position:relative;display:flex;flex-direction:column;transform:rotate(var(--r,0deg));
+    font-family:'Gaegu',cursive;color:#2b2925;letter-spacing:.04em;
+    background:linear-gradient(90deg,transparent 49.5%,rgba(0,0,0,.045) 49.9%,rgba(255,255,255,.7) 50.3%,transparent 50.8%),linear-gradient(180deg,transparent 49.5%,rgba(0,0,0,.04) 49.9%,rgba(255,255,255,.7) 50.3%,transparent 50.8%),#f8f6f1;
+    box-shadow:0 5px 12px rgba(60,40,20,.11),0 1px 2px rgba(0,0,0,.06)}
+  .note:before{content:'';position:absolute;top:-9px;left:50%;width:62px;height:18px;background:#e2dbcf;opacity:.95;transform:translateX(-50%) rotate(-2deg);clip-path:polygon(0 8%,6% 0,12% 10%,18% 2%,100% 0,96% 22%,100% 40%,95% 60%,100% 78%,97% 100%,0 100%,4% 82%,0 64%,5% 46%,0 28%)}
+  .note .to{font-size:13px;line-height:1.3}
+  .note p{flex:1;margin:12px 0 8px;font-size:14px;line-height:1.55;white-space:pre-wrap;overflow:auto}
+  .note .love{align-self:flex-end;text-align:right;font-size:13px;line-height:1.35}
+  .note .love b{font-weight:400;font-size:15px}
+  .note .love small{display:block;font-size:10px;color:rgba(43,41,37,.5);margin-top:2px}
   .note.empty{align-items:center;justify-content:center;text-align:center;color:var(--sub);font-size:13px}
   .notes-nav{display:flex;align-items:center;justify-content:center;gap:18px;font-family:var(--sans);font-size:11px;letter-spacing:.2em;color:var(--sub)}
   .notes-nav button{width:32px;height:32px;color:var(--sub);font-size:20px;line-height:1}
@@ -250,7 +249,7 @@ fitName();document.fonts.ready.then(fitName);addEventListener('resize',fitName);
 
   <!-- 갤러리 -->
   <section class="tint fade">
-    <h2 class="gal-title">WEDDING GALLERY</h2>
+    <div class="eyebrow" style="margin-bottom:30px">Wedding Gallery</div>
     <div class="gallery">
       <div class="gview" id="gview"><div class="gtrack" id="gtrack"></div></div>
       <button class="garrow prev" id="gPrev" aria-label="이전 사진"><svg viewBox="0 0 12 26"><path d="M11 1 1 13l10 12"/></svg></button>
@@ -585,7 +584,7 @@ function renderNotes(list){
   const C=['#fff3b0','#ffd9d4','#e3efd6','#fde3c2','#dfe8f5'], R=[-2.2,1.6,-1.2,2.4,-0.8];
   const box=$('#notes');
   if(!list.length){box.innerHTML='<div class="note empty">첫 번째 축하 메시지를<br>남겨주세요 ♥</div>';$('#notesNav').hidden=true;return}
-  box.innerHTML=list.map((n,i)=>`<div class="note" style="--r:${R[i%R.length]*.4}deg"><div class="top"><small>Name</small><b>${esc(n.name)}</b><i>J&amp;Y</i></div><div class="lbl">to. 정환 &amp; 영애</div><p>${esc(n.msg)}</p><div class="foot"><em>Wedding Wishes</em><small>${esc(n.date||'')}</small></div></div>`).join('');
+  box.innerHTML=list.map((n,i)=>`<div class="note" style="--r:${R[i%R.length]*.35}deg"><div class="to">DEAR. 정환 &amp; 영애,</div><p>${esc(n.msg)}</p><div class="love">LOVE,<br><b>${esc(n.name)}</b>${n.date?`<small>${esc(n.date)}</small>`:''}</div></div>`).join('');
   box.scrollLeft=0; $('#notesNav').hidden=list.length<2; noteCount();
 }
 function noteIdx(){const box=$('#notes'),w=box.firstElementChild?box.firstElementChild.offsetWidth+12:1;return Math.round(box.scrollLeft/w)}
