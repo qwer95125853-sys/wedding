@@ -170,22 +170,12 @@ fitName();document.fonts.ready.then(fitName);addEventListener('resize',fitName);
   .tw-q input{flex:1;min-width:0;border:0;border-bottom:1px dashed #6b6560;border-radius:0;background:none;font-family:var(--tw);font-size:14px;padding:2px;color:#2a2826;-webkit-appearance:none}
   .paper textarea{display:block;width:100%;height:120px;margin:4px 0 2px;border:1px dashed #8a847c;background:rgba(255,255,255,.35);font-family:var(--tw);font-size:13.5px;line-height:1.7;padding:10px 12px;color:#2a2826;resize:none}
   .paper textarea::placeholder{font-family:var(--ko);font-weight:300;font-size:14px;color:#9c968e}
-  /* 보내기: 종이가 접혀 종이비행기로 날아가요 */
-  @keyframes paperFold{
-    0%{clip-path:polygon(0 0,100% 0,100% 100%,0 100%);transform:none}
-    28%{clip-path:polygon(0 0,100% 0,100% 100%,0 100%);transform:perspective(900px) rotateY(55deg) scale(.88)}
-    52%{clip-path:polygon(50% 0,100% 0,100% 100%,0 100%);transform:perspective(900px) rotateY(18deg) scale(.62) rotate(-6deg)}
-    76%{clip-path:polygon(50% 0,100% 28%,62% 100%,0 58%);transform:perspective(900px) rotateY(0) scale(.36) rotate(-18deg)}
-    100%{clip-path:polygon(0 52%,100% 16%,100% 16%,32% 84%);transform:scale(.2) rotate(-24deg);opacity:.9}}
-  .paper.folding{animation:paperFold .8s cubic-bezier(.5,0,.6,1) forwards;transform-origin:50% 50%}
-  @keyframes paperUnfold{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
-  .paper.unfold{animation:paperUnfold .6s ease-out}
-  @keyframes planeFly{
-    0%{transform:translate(0,0) rotate(-14deg) scale(1);opacity:1}
-    22%{transform:translate(-36px,18px) rotate(-8deg) scale(1.05)}
-    100%{transform:translate(300px,-560px) rotate(-38deg) scale(.45);opacity:0}}
-  .plane{position:fixed;z-index:70;width:74px;height:46px;pointer-events:none;filter:drop-shadow(0 6px 8px rgba(40,0,0,.3));animation:planeFly 1.4s cubic-bezier(.45,0,.3,1) forwards}
-  .plane svg{width:100%;height:100%}
+  /* 보내기: 종이비행기 접기 */
+  .origami{position:fixed;inset:0;z-index:70;pointer-events:none}
+  .origami svg{position:absolute;overflow:visible}
+  .paper.sent{transition:opacity .25s;opacity:0}
+  @keyframes paperBack{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  .paper.back{animation:paperBack .6s ease-out}
   /* 마스킹테이프 버튼 (종이 테이프) */
   .tw-send{position:relative;display:inline-block;margin-top:26px;padding:12px 38px 11px;border:0;color:#3b3732;font-family:'Roboto Condensed',var(--ko);font-weight:400;font-size:13px;letter-spacing:.04em;text-transform:uppercase;
     background:
@@ -621,17 +611,45 @@ async function send(type,data){
   try{await fetch(CONFIG.saveUrl,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({type,...data})});return true}
   catch(e){toast('전송에 실패했어요. 다시 시도해 주세요');return false}
 }
-/* 종이비행기 애니메이션 */
+/* 종이비행기 애니메이션: 종이 → 모서리 접기 → 옆 접기 → 날개 펴기 → 날아감 */
 const waitMs=t=>new Promise(r=>setTimeout(r,t));
+const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+const tween=(ms,fn)=>new Promise(res=>{const s0=performance.now();const step=now=>{const t=Math.min(1,(now-s0)/ms);fn(ease(t),t);t<1?requestAnimationFrame(step):res()};requestAnimationFrame(step)});
+const lerpPts=(A,B,t)=>A.map((p,i)=>[p[0]+(B[i][0]-p[0])*t,p[1]+(B[i][1]-p[1])*t]);
+const ptsStr=P=>P.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+const ORI={
+  body:[[[0,0],[50,0],[100,0],[100,130],[50,130],[0,130]],[[0,50],[50,0],[100,50],[100,130],[50,130],[0,130]],[[30,64],[50,0],[70,64],[64,130],[50,130],[36,130]],[[50,0],[95,118],[56,104],[50,130],[44,104],[5,118]]],
+  fl:[[[0,0],[0,0],[0,0]],[[0,50],[50,0],[50,50]],[[30,64],[50,0],[50,96]],[[50,0],[5,118],[44,104]]],
+  fr:[[[100,0],[100,0],[100,0]],[[100,50],[50,0],[50,50]],[[70,64],[50,0],[50,96]],[[50,0],[95,118],[56,104]]]
+};
 async function flyAway(form){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  form.classList.add('folding'); await waitMs(780);
-  const r=form.getBoundingClientRect(), p=document.createElement('div');
-  p.className='plane'; p.style.left=(r.left+r.width/2-37)+'px'; p.style.top=(r.top+r.height/2-23)+'px';
-  p.innerHTML='<svg viewBox="0 0 74 46"><path d="M2 24 72 3 30 29Z" fill="#fbfaf6"/><path d="M30 29 72 3 40 44Z" fill="#e8e3d8"/><path d="M30 29 40 44 33 32Z" fill="#cfc8ba"/><path d="M2 24 30 29 72 3" fill="none" stroke="#bdb5a6" stroke-width=".8"/></svg>';
-  document.body.appendChild(p); form.style.visibility='hidden';
-  await waitMs(1300); p.remove();
-  form.classList.remove('folding'); form.style.visibility=''; form.classList.add('unfold'); await waitMs(600); form.classList.remove('unfold');
+  const r=form.getBoundingClientRect(), W=96, H=W*1.3, cx=r.left+r.width/2, cy=Math.min(Math.max(r.top+r.height/2,H),innerHeight-H);
+  const ov=document.createElement('div');ov.className='origami';
+  ov.innerHTML=`<svg class="trail" width="${innerWidth}" height="${innerHeight}" style="left:0;top:0"></svg>
+   <svg class="pl" viewBox="0 0 100 130" width="${W}" height="${H}" style="left:${cx-W/2}px;top:${cy-H/2}px;filter:drop-shadow(0 6px 10px rgba(40,0,0,.28))">
+   <g class="g" style="transform-origin:50px 65px"><polygon class="b" fill="#f8f6f1" stroke="#d8d1c3" stroke-width=".8"/><polygon class="l" fill="#e7e1d5" stroke="#cfc7b8" stroke-width=".6"/><polygon class="r" fill="#ece6db" stroke="#cfc7b8" stroke-width=".6"/><line class="c" x1="50" y1="0" x2="50" y2="130" stroke="#cfc7b8" stroke-width=".6" opacity="0"/></g></svg>`;
+  document.body.appendChild(ov);
+  const svg=ov.querySelector('.pl'),g=ov.querySelector('.g'),B=ov.querySelector('.b'),L=ov.querySelector('.l'),R=ov.querySelector('.r'),C=ov.querySelector('.c'),T=ov.querySelector('.trail');
+  const set=(i,t)=>{B.setAttribute('points',ptsStr(lerpPts(ORI.body[i],ORI.body[i+1],t)));L.setAttribute('points',ptsStr(lerpPts(ORI.fl[i],ORI.fl[i+1],t)));R.setAttribute('points',ptsStr(lerpPts(ORI.fr[i],ORI.fr[i+1],t)))};
+  set(0,0); svg.style.opacity=0; form.classList.add('sent');
+  await tween(300,e=>{svg.style.opacity=e;svg.style.transform=`scale(${.85+.15*e})`});
+  await waitMs(120);
+  await tween(360,e=>{set(0,e);C.setAttribute('opacity',e)}); await waitMs(90);
+  await tween(360,e=>set(1,e)); await waitMs(90);
+  await tween(400,e=>{set(2,e);g.style.transform=`scaleX(${1-.08*Math.sin(e*Math.PI)})`}); await waitMs(120);
+  // 날아가기 (위쪽 오른편으로 곡선)
+  const sx=cx, sy=cy, ex=innerWidth+90, ey=-120, kx=cx-40, ky=cy+30;
+  let last=null;
+  await tween(260,e=>{svg.style.transform=`translate(${-12*e}px,${8*e}px) rotate(${38*e}deg)`});
+  await tween(1150,(e,raw)=>{
+    const t=raw, x=(1-t)*(1-t)*sx+2*(1-t)*t*kx+t*t*ex, y=(1-t)*(1-t)*sy+2*(1-t)*t*ky+t*t*ey;
+    const dx=2*(1-t)*(kx-sx)+2*t*(ex-kx), dy=2*(1-t)*(ky-sy)+2*t*(ey-ky), ang=Math.atan2(dy,dx)*180/Math.PI+90;
+    svg.style.transform=`translate(${x-sx-12}px,${y-sy+8}px) rotate(${ang}deg) scale(${1-.45*t})`;
+    if(!last||Math.hypot(x-last[0],y-last[1])>13){last=[x,y];T.insertAdjacentHTML('beforeend',`<circle cx="${x}" cy="${y}" r="1.6" fill="rgba(255,255,255,.75)"/>`)}
+  });
+  await tween(400,e=>{T.style.opacity=1-e});
+  ov.remove(); form.classList.remove('sent'); form.classList.add('back'); await waitMs(600); form.classList.remove('back');
 }
 $('#rsvpForm').onsubmit=async e=>{
   e.preventDefault();const f=e.target;
