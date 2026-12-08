@@ -175,7 +175,7 @@ fitName();document.fonts.ready.then(fitName);addEventListener('resize',fitName);
   .origami svg{position:absolute;overflow:visible}
   .paper.sent{transition:opacity .25s;opacity:0}
   @keyframes paperBack{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-  .paper.back{animation:paperBack .6s ease-out}
+  .paper.back{animation:paperBack .45s ease-out}
   /* 마스킹테이프 버튼 (종이 테이프) */
   .tw-send{position:relative;display:inline-block;margin-top:26px;padding:12px 38px 11px;border:0;color:#3b3732;font-family:'Roboto Condensed',var(--ko);font-weight:400;font-size:13px;letter-spacing:.04em;text-transform:uppercase;
     background:
@@ -633,23 +633,23 @@ async function flyAway(form){
   const svg=ov.querySelector('.pl'),g=ov.querySelector('.g'),B=ov.querySelector('.b'),L=ov.querySelector('.l'),R=ov.querySelector('.r'),C=ov.querySelector('.c'),T=ov.querySelector('.trail');
   const set=(i,t)=>{B.setAttribute('points',ptsStr(lerpPts(ORI.body[i],ORI.body[i+1],t)));L.setAttribute('points',ptsStr(lerpPts(ORI.fl[i],ORI.fl[i+1],t)));R.setAttribute('points',ptsStr(lerpPts(ORI.fr[i],ORI.fr[i+1],t)))};
   set(0,0); svg.style.opacity=0; form.classList.add('sent');
-  await tween(300,e=>{svg.style.opacity=e;svg.style.transform=`scale(${.85+.15*e})`});
-  await waitMs(120);
-  await tween(360,e=>{set(0,e);C.setAttribute('opacity',e)}); await waitMs(90);
-  await tween(360,e=>set(1,e)); await waitMs(90);
-  await tween(400,e=>{set(2,e);g.style.transform=`scaleX(${1-.08*Math.sin(e*Math.PI)})`}); await waitMs(120);
+  await tween(160,e=>{svg.style.opacity=e;svg.style.transform=`scale(${.85+.15*e})`});
+  await waitMs(40);
+  await tween(210,e=>{set(0,e);C.setAttribute('opacity',e)}); await waitMs(40);
+  await tween(210,e=>set(1,e)); await waitMs(40);
+  await tween(240,e=>{set(2,e);g.style.transform=`scaleX(${1-.08*Math.sin(e*Math.PI)})`}); await waitMs(60);
   // 날아가기 (위쪽 오른편으로 곡선)
   const sx=cx, sy=cy, ex=innerWidth+90, ey=-120, kx=cx-40, ky=cy+30;
   let last=null;
-  await tween(260,e=>{svg.style.transform=`translate(${-12*e}px,${8*e}px) rotate(${38*e}deg)`});
-  await tween(1150,(e,raw)=>{
+  await tween(150,e=>{svg.style.transform=`translate(${-12*e}px,${8*e}px) rotate(${38*e}deg)`});
+  await tween(700,(e,raw)=>{
     const t=raw, x=(1-t)*(1-t)*sx+2*(1-t)*t*kx+t*t*ex, y=(1-t)*(1-t)*sy+2*(1-t)*t*ky+t*t*ey;
     const dx=2*(1-t)*(kx-sx)+2*t*(ex-kx), dy=2*(1-t)*(ky-sy)+2*t*(ey-ky), ang=Math.atan2(dy,dx)*180/Math.PI+90;
     svg.style.transform=`translate(${x-sx-12}px,${y-sy+8}px) rotate(${ang}deg) scale(${1-.45*t})`;
     if(!last||Math.hypot(x-last[0],y-last[1])>13){last=[x,y];T.insertAdjacentHTML('beforeend',`<circle cx="${x}" cy="${y}" r="1.6" fill="rgba(255,255,255,.75)"/>`)}
   });
-  await tween(400,e=>{T.style.opacity=1-e});
-  ov.remove(); form.classList.remove('sent'); form.classList.add('back'); await waitMs(600); form.classList.remove('back');
+  await tween(250,e=>{T.style.opacity=1-e});
+  ov.remove(); form.classList.remove('sent'); form.classList.add('back'); await waitMs(450); form.classList.remove('back');
 }
 $('#rsvpForm').onsubmit=async e=>{
   e.preventDefault();const f=e.target;
