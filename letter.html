@@ -170,6 +170,22 @@ fitName();document.fonts.ready.then(fitName);addEventListener('resize',fitName);
   .tw-q input{flex:1;min-width:0;border:0;border-bottom:1px dashed #6b6560;border-radius:0;background:none;font-family:var(--tw);font-size:14px;padding:2px;color:#2a2826;-webkit-appearance:none}
   .paper textarea{display:block;width:100%;height:120px;margin:4px 0 2px;border:1px dashed #8a847c;background:rgba(255,255,255,.35);font-family:var(--tw);font-size:13.5px;line-height:1.7;padding:10px 12px;color:#2a2826;resize:none}
   .paper textarea::placeholder{font-family:var(--ko);font-weight:300;font-size:14px;color:#9c968e}
+  /* 보내기: 종이가 접혀 종이비행기로 날아가요 */
+  @keyframes paperFold{
+    0%{clip-path:polygon(0 0,100% 0,100% 100%,0 100%);transform:none}
+    28%{clip-path:polygon(0 0,100% 0,100% 100%,0 100%);transform:perspective(900px) rotateY(55deg) scale(.88)}
+    52%{clip-path:polygon(50% 0,100% 0,100% 100%,0 100%);transform:perspective(900px) rotateY(18deg) scale(.62) rotate(-6deg)}
+    76%{clip-path:polygon(50% 0,100% 28%,62% 100%,0 58%);transform:perspective(900px) rotateY(0) scale(.36) rotate(-18deg)}
+    100%{clip-path:polygon(0 52%,100% 16%,100% 16%,32% 84%);transform:scale(.2) rotate(-24deg);opacity:.9}}
+  .paper.folding{animation:paperFold .8s cubic-bezier(.5,0,.6,1) forwards;transform-origin:50% 50%}
+  @keyframes paperUnfold{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+  .paper.unfold{animation:paperUnfold .6s ease-out}
+  @keyframes planeFly{
+    0%{transform:translate(0,0) rotate(-14deg) scale(1);opacity:1}
+    22%{transform:translate(-36px,18px) rotate(-8deg) scale(1.05)}
+    100%{transform:translate(300px,-560px) rotate(-38deg) scale(.45);opacity:0}}
+  .plane{position:fixed;z-index:70;width:74px;height:46px;pointer-events:none;filter:drop-shadow(0 6px 8px rgba(40,0,0,.3));animation:planeFly 1.4s cubic-bezier(.45,0,.3,1) forwards}
+  .plane svg{width:100%;height:100%}
   /* 마스킹테이프 버튼 (종이 테이프) */
   .tw-send{position:relative;display:inline-block;margin-top:26px;padding:12px 38px 11px;border:0;color:#3b3732;font-family:'Roboto Condensed',var(--ko);font-weight:400;font-size:13px;letter-spacing:.04em;text-transform:uppercase;
     background:
@@ -605,10 +621,22 @@ async function send(type,data){
   try{await fetch(CONFIG.saveUrl,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({type,...data})});return true}
   catch(e){toast('전송에 실패했어요. 다시 시도해 주세요');return false}
 }
+/* 종이비행기 애니메이션 */
+const waitMs=t=>new Promise(r=>setTimeout(r,t));
+async function flyAway(form){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  form.classList.add('folding'); await waitMs(780);
+  const r=form.getBoundingClientRect(), p=document.createElement('div');
+  p.className='plane'; p.style.left=(r.left+r.width/2-37)+'px'; p.style.top=(r.top+r.height/2-23)+'px';
+  p.innerHTML='<svg viewBox="0 0 74 46"><path d="M2 24 72 3 30 29Z" fill="#fbfaf6"/><path d="M30 29 72 3 40 44Z" fill="#e8e3d8"/><path d="M30 29 40 44 33 32Z" fill="#cfc8ba"/><path d="M2 24 30 29 72 3" fill="none" stroke="#bdb5a6" stroke-width=".8"/></svg>';
+  document.body.appendChild(p); form.style.visibility='hidden';
+  await waitMs(1300); p.remove();
+  form.classList.remove('folding'); form.style.visibility=''; form.classList.add('unfold'); await waitMs(600); form.classList.remove('unfold');
+}
 $('#rsvpForm').onsubmit=async e=>{
   e.preventDefault();const f=e.target;
   const ok=await send('rsvp',{side:segVal(f,'side'),attend:segVal(f,'attend'),name:f.name.value.trim(),count:f.count.value,meal:segVal(f,'meal')});
-  if(ok){f.reset();toast('전달되었습니다. 감사합니다!')}
+  if(ok){await flyAway(f);f.reset();toast('전달되었습니다. 감사합니다!')}
 };
 function renderNotes(list){
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
