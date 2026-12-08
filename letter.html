@@ -206,6 +206,7 @@ fitName();document.fonts.ready.then(fitName);addEventListener('resize',fitName);
 
   /* 글자 크기 조절 (어르신용) */
   .wrap>section:not(.cover),.wrap>footer{zoom:var(--fz,1)}
+  .cover .meta{zoom:var(--fz,1)}
   .map{zoom:calc(1 / var(--fz,1))}
   .fsize{position:fixed;top:14px;left:max(14px,calc(50% - 206px));z-index:40;height:36px;padding:0 14px;border-radius:18px;background:rgba(255,255,255,.92);color:#232322;border:1px solid rgba(0,0,0,.12);font-family:var(--ko);font-size:13px;font-weight:500;display:flex;align-items:center;gap:5px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
   .fsize b{font-weight:700;font-size:15px}
