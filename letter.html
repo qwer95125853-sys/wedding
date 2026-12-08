@@ -12,7 +12,7 @@
 <meta property="og:image" content="images/cover.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Comforter+Brush&family=Reenie+Beanie&family=Gaegu&family=Courier+Prime:ital,wght@0,400;0,700;1,700&family=Nanum+Gothic+Coding:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Comforter+Brush&family=Reenie+Beanie&family=Gaegu&family=Roboto+Condensed:wght@400&family=Courier+Prime:ital,wght@0,400;0,700;1,700&family=Nanum+Gothic+Coding:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/static/woff2/SUIT.css">
 <style>
   :root{
@@ -170,14 +170,19 @@ fitName();document.fonts.ready.then(fitName);addEventListener('resize',fitName);
   .tw-q input{flex:1;min-width:0;border:0;border-bottom:1px dashed #6b6560;border-radius:0;background:none;font-family:var(--tw);font-size:14px;padding:2px;color:#2a2826;-webkit-appearance:none}
   .paper textarea{display:block;width:100%;height:120px;margin:4px 0 2px;border:1px dashed #8a847c;background:rgba(255,255,255,.35);font-family:var(--tw);font-size:13.5px;line-height:1.7;padding:10px 12px;color:#2a2826;resize:none}
   .paper textarea::placeholder{font-family:var(--ko);font-weight:300;font-size:14px;color:#9c968e}
-  /* 마스킹테이프 버튼 */
-  .tw-send{position:relative;display:inline-block;margin-top:24px;padding:9px 26px 8px;border:0;color:#2a2826;font-family:var(--tw);font-weight:700;font-size:13px;letter-spacing:.05em;
-    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='t'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.6 .05' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45  0 0 0 0 .4  0 0 0 0 .32  0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23t)'/%3E%3C/svg%3E"),linear-gradient(180deg,rgba(255,255,255,.25),transparent 40%,rgba(0,0,0,.04)),rgba(222,210,186,.92);
-    clip-path:polygon(0 6%,4% 0,9% 9%,14% 1%,86% 0,91% 8%,96% 0,100% 7%,97% 30%,100% 52%,96% 74%,100% 95%,94% 100%,89% 92%,84% 100%,16% 100%,11% 93%,6% 100%,0 94%,3% 72%,0 50%,4% 28%);
-    transform:rotate(-2.5deg);filter:drop-shadow(0 2px 2px rgba(60,40,20,.25));transition:transform .12s}
-  .tw-send:active{transform:rotate(-2.5deg) translateY(2px) scale(.97)}
-  #gbForm .tw-send{transform:rotate(2deg)}
-  #gbForm .tw-send:active{transform:rotate(2deg) translateY(2px) scale(.97)}
+  /* 마스킹테이프 버튼 (종이 테이프) */
+  .tw-send{position:relative;display:inline-block;margin-top:26px;padding:12px 38px 11px;border:0;color:#3b3732;font-family:'Roboto Condensed',var(--ko);font-weight:400;font-size:13px;letter-spacing:.04em;text-transform:uppercase;
+    background:
+      linear-gradient(112deg,transparent 4%,rgba(255,255,255,.55) 7%,rgba(120,105,80,.16) 10.5%,transparent 14%),
+      linear-gradient(104deg,transparent 12%,rgba(120,105,80,.12) 15%,rgba(255,255,255,.45) 18%,transparent 23%),
+      linear-gradient(97deg,transparent 20%,rgba(255,255,255,.3) 24%,rgba(120,105,80,.08) 28%,transparent 33%),
+      linear-gradient(180deg,rgba(255,255,255,.18),transparent 45%,rgba(90,75,50,.05)),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='60'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.02 .9' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35  0 0 0 0 .32  0 0 0 0 .25  0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3  0 0 0 0 .28  0 0 0 0 .22  0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"),#e8e2cf;
+    clip-path:polygon(2% 0.5%,10% 0.2%,20% 1.0%,32% 0.1%,45% 0.9%,58% 0.6%,70% 0.1%,82% 0.8%,90% 0.1%,97% 0.7%,96.5% 4%,98.3% 8%,99.3% 12%,99.8% 16%,98.4% 20%,96.4% 27%,96.4% 32%,97.3% 37%,98.3% 42%,98.3% 48%,96.6% 53%,97.6% 58%,98.3% 62%,98.1% 67%,99.2% 74%,98.4% 81%,97.6% 88%,99.2% 93%,97% 98.5%,88% 98.9%,76% 99.2%,63% 98.9%,50% 99.1%,37% 99.4%,24% 98.5%,12% 99.2%,4% 98.7%,1.4% 95%,1.8% 88%,3.2% 84%,1.4% 78%,2.5% 72%,0.3% 65%,4.0% 61%,2.9% 54%,0.3% 50%,2.7% 44%,1.2% 37%,3.7% 30%,0.1% 24%,1.5% 17%,2.1% 13%,3.2% 8%);
+    transform:rotate(-1deg);filter:drop-shadow(0 1px 1.5px rgba(40,30,15,.28));transition:transform .12s}
+  .tw-send:active{transform:rotate(-1deg) translateY(1px) scale(.98)}
+  #gbForm .tw-send{transform:rotate(1deg)}
+  #gbForm .tw-send:active{transform:rotate(1deg) translateY(1px) scale(.98)}
   .tw .notes-nav,.tw .notes-nav button{color:rgba(255,255,255,.85)}
   /* 방명록 메시지 카드 */
   .note{flex:0 0 calc(50% - 6px);scroll-snap-align:start;aspect-ratio:1/1.2;display:flex;flex-direction:column;text-align:left;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3  0 0 0 0 .28  0 0 0 0 .25  0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),#efede8;color:#2a2826;font-family:var(--tw);padding:11px 11px 10px;box-shadow:0 8px 18px rgba(40,0,0,.32),0 1px 3px rgba(0,0,0,.12);transform:rotate(var(--r,0deg))}
@@ -294,7 +299,7 @@ fitName();document.fonts.ready.then(fitName);addEventListener('resize',fitName);
       <div class="tw-q"><span>성함</span><input name="name" required maxlength="20" autocomplete="off"></div>
       <div class="tw-q"><span>인원</span><input class="cnt" name="count" type="number" inputmode="numeric" min="1" max="30" value="1" required><em class="unit">명 (본인 포함)</em></div>
       <div class="tw-q"><span>식사</span><div class="seg" data-name="meal"><button type="button" data-v="식사함" class="on">식사 예정</button><button type="button" data-v="식사안함">식사 안 함</button></div></div>
-      <button class="tw-send">참석 여부 보내기 →</button>
+      <button class="tw-send">참석 여부 보내기</button>
       <div class="row bot"><i>Location: GL컨벤션 가든홀</i><i>17:30</i></div>
     </form>
   </section>
@@ -306,7 +311,7 @@ fitName();document.fonts.ready.then(fitName);addEventListener('resize',fitName);
       <h3>Send us your love</h3>
       <textarea name="msg" placeholder="두 사람에게 축하의 말을 남겨주세요" required maxlength="300"></textarea>
       <div class="tw-q"><span>From.</span><input name="name" required maxlength="20" autocomplete="off"></div>
-      <button class="tw-send">SEND →</button>
+      <button class="tw-send">Send</button>
     </form>
     <div class="notes" id="notes"></div>
     <div class="notes-nav" id="notesNav" hidden><button id="nPrev" aria-label="이전 메시지">‹</button><span id="nCount"></span><button id="nNext" aria-label="다음 메시지">›</button></div>
