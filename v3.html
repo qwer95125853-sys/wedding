@@ -12,7 +12,7 @@
 <meta property="og:image" content="images/cover.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Comforter+Brush&family=Reenie+Beanie&family=Gaegu&family=IBM+Plex+Mono:wght@400;700&family=Roboto+Condensed:wght@400&family=Courier+Prime:ital,wght@0,400;0,700;1,700&family=Nanum+Gothic+Coding:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Comforter+Brush&family=Reenie+Beanie&family=Gaegu&family=Allison&family=IBM+Plex+Mono:wght@400;700&family=Roboto+Condensed:wght@400&family=Courier+Prime:ital,wght@0,400;0,700;1,700&family=Nanum+Gothic+Coding:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/static/woff2/SUIT.css">
 <style>
   :root{
@@ -48,18 +48,18 @@
   .dear[hidden]{display:none}
   .dear.two{line-height:1.05}
   .dear.two #dearName{display:block;padding-left:.8em;white-space:normal;width:max-content;max-width:9em}
-  .title{position:relative;font-family:'Comforter Brush',cursive;color:var(--red);line-height:.8;margin-top:1svh}
+  .title{position:relative;font-family:'Allison',cursive;color:var(--red);line-height:.74;margin-top:1svh}
   .title span{display:block;white-space:nowrap}
-  .title .l1{font-size:clamp(68px,21vw,92px);padding-left:20%}
-  .title .l2{font-size:clamp(44px,13vw,58px);padding-left:46%;margin-top:-4px}
-  .title .l3{font-size:clamp(76px,23vw,100px);padding-left:11%}
+  .title .l1{font-size:clamp(84px,25vw,110px);padding-left:22%}
+  .title .l2{font-size:clamp(56px,17vw,72px);padding-left:46%;margin-top:-8px}
+  .title .l3{font-size:clamp(84px,25vw,110px);padding-left:8%}
   .title .swash{display:block;width:70%;height:24px;margin:-10px 0 0 9%;overflow:visible}
   .title .swash path{fill:none;stroke:var(--red);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;animation:draw 1s ease 1.9s forwards}
-  .reel{position:relative;display:flex;gap:9px;width:152%;margin:2px 0 0 -26%}
-  .reel figure{flex:1;background:#fbfaf7;padding:6px;box-shadow:0 2px 8px rgba(0,0,0,.09),0 0 0 1px rgba(0,0,0,.035)}
+  .reel{position:relative;display:flex;gap:7px;margin:6px 14px 0}
+  .reel figure{flex:1;min-width:0;background:#fbfaf7;padding:4px;box-shadow:0 2px 8px rgba(0,0,0,.09),0 0 0 1px rgba(0,0,0,.035)}
   .reel figure:nth-child(2){margin-top:-5px}
   .reel i{display:block;aspect-ratio:1/1.05;background:#dcdad4 center/cover no-repeat;filter:grayscale(1) contrast(1.06)}
-  .reel .tape{position:absolute;left:19%;bottom:-8px;width:24%;height:24px;background:rgba(214,206,190,.78);transform:rotate(-2deg);clip-path:polygon(0 10%,5% 0,12% 8%,20% 0,82% 2%,90% 0,96% 9%,100% 4%,97% 35%,100% 60%,96% 100%,88% 92%,80% 100%,16% 98%,9% 100%,3% 90%,0 100%,2% 64%,0 38%);box-shadow:0 1px 1px rgba(0,0,0,.05)}
+  .reel .tape{position:absolute;left:4%;bottom:-9px;width:26%;height:20px;background:rgba(214,206,190,.78);transform:rotate(-2deg);clip-path:polygon(0 10%,5% 0,12% 8%,20% 0,82% 2%,90% 0,96% 9%,100% 4%,97% 35%,100% 60%,96% 100%,88% 92%,80% 100%,16% 98%,9% 100%,3% 90%,0 100%,2% 64%,0 38%);box-shadow:0 1px 1px rgba(0,0,0,.05)}
   .quote{margin:38px 26px 0 28px;font-family:'IBM Plex Mono','Nanum Gothic Coding',monospace;font-size:13px;line-height:1.75;letter-spacing:.02em;text-transform:uppercase;color:#1c1c1a}
   .quote .circ{position:relative;white-space:nowrap}
   .quote .circ:after{content:'';position:absolute;inset:-6px -8px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40' preserveAspectRatio='none'%3E%3Cpath d='M8 24C5 9 38 3 62 5S98 14 93 26 56 39 31 36 2 28 14 12' fill='none' stroke='%23d72a2a' stroke-width='1.8' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center/100% 100% no-repeat;transform:rotate(-2deg)}
@@ -268,7 +268,7 @@ fitName();document.fonts.ready.then(fitName);addEventListener('resize',fitName);
     <div class="v3sig">Jeonghwan &amp; Youngae</div>
     <div class="dear" id="dear" hidden>Dear. <span id="dearName"></span></div>
     <div class="title">
-      <span class="l1">we're</span><span class="l2">getting</span><span class="l3">married</span>
+      <span class="l1">life</span><span class="l2">is</span><span class="l3">movement</span>
       <svg class="swash" viewBox="0 0 300 30" preserveAspectRatio="none"><path d="M8 20C70 10 160 4 296 2M290 4C240 10 150 18 60 24"/></svg>
     </div>
     <div class="reel">
